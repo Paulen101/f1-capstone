@@ -35,6 +35,9 @@ from integration.pit_network import FEATURES, POSITION_TIE, PitNetwork, feature_
 
 TWO_STOP = ROOT / "integration/output/two_stop"
 COMPOUND_RUNS = ROOT / "integration/output/compound_runs"
+# runs with every other driver on their real strategy, or reacting through TUM's VSE (--rivals tum of the generators)
+RUN_DIRS = {"real": (TWO_STOP, COMPOUND_RUNS),
+            "tum": (ROOT / "integration/output/two_stop_rivals_tum", ROOT / "integration/output/compound_runs_rivals_tum")}
 
 
 def first_stint_decisions(network, x1, t1, stored_only=False) -> np.ndarray:
@@ -96,13 +99,16 @@ def main():
     parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
                         help="train and replay with tyre inputs from a wrong tyre model, drawn per run "
                              "(integration/tyre_uncertainty.py); outcomes stay those of the true model")
+    parser.add_argument("--rivals", choices=sorted(RUN_DIRS), default="real",
+                        help="train on the runs with real-strategy rivals or with rivals reacting through TUM's VSE")
     args = parser.parse_args()
 
     started = time.perf_counter()
-    folders = sorted(p for track in args.tracks for p in TWO_STOP.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
+    two_stop, compound_runs = RUN_DIRS[args.rivals]
+    folders = sorted(p for track in args.tracks for p in two_stop.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
                      if (p / "manifest.json").is_file())
     tracks = sorted({p.name.split("_")[0] for p in folders})
-    t1, t2 = load_folders(folders, COMPOUND_RUNS if args.compounds == "all" else None)
+    t1, t2 = load_folders(folders, compound_runs if args.compounds == "all" else None)
     x1, x2 = features(t1, args.tyre_error), features(t2, args.tyre_error)
     has2 = t2.HasSituation.to_numpy()
     first_val = int(args.runs * 0.8)

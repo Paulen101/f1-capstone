@@ -65,6 +65,17 @@ def check_background(original_vse, driver: str) -> None:
         raise ValueError("Background drivers must use realstrategy or supervised")
 
 
+def set_rivals(pars: dict, driver: str, rivals: str) -> None:
+    """rivals "real": every other driver keeps their real strategy (as loaded); "tum": they react through TUM's
+    supervised VSE. Call after loading the parameters, before building the Race."""
+    if rivals not in ("real", "tum"):
+        raise ValueError("rivals must be real or tum")
+    if rivals == "tum":
+        for other in pars["race_pars"]["participants"]:
+            if other != driver:
+                pars["vse_pars"]["vse_type"][other] = "supervised"
+
+
 class FixedLapVSE:
     """Replace one driver's decisions; delegate other drivers to TUM's VSE (realstrategy or supervised).
 

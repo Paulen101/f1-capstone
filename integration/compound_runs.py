@@ -11,7 +11,9 @@ simulates one stop onto each such compound.
 Nothing differs from the stored runs before the stop, so the first-stint situations of the two-stop folders
 hold for these races as well and the replay stays exact (data_pipeline/two_stop_labels.py, `extra`).
 
-Output: integration/output/compound_runs/<Track>_2019_fitted_<driver>_mc<runs>/runs.csv (the columns of the
+With --rivals tum every other driver reacts through TUM's supervised VSE, as in the two-stop runs made with it.
+
+Output: integration/output/compound_runs/ (compound_runs_rivals_tum/ with --rivals tum) <Track>_2019_fitted_<driver>_mc<runs>/runs.csv (the columns of the
 two-stop runs.csv, L2 = 0) and manifest.json. Finished drivers are skipped, so the batch can be restarted.
 """
 import argparse
@@ -31,6 +33,7 @@ from integration.two_stop_generator import write_csv  # noqa: E402
 from integration.write_fitted_pars import parse_pars  # noqa: E402
 
 OUT = ROOT / "integration/output/compound_runs"
+OUT_DIRS = {"real": OUT, "tum": ROOT / "integration/output/compound_runs_rivals_tum"}
 YEAR = 2019
 
 
@@ -51,9 +54,10 @@ def simulate(task):
     setup()
     import numpy as np
     from racesim.src.race import Race
-    from integration.fixed_lap_policy import FixedLapVSE, PlannedStopsPolicy
+    from integration.fixed_lap_policy import FixedLapVSE, PlannedStopsPolicy, set_rivals
     args = argparse.Namespace(race=settings["race"], driver=driver, deterministic=False, events="sampled")
     _, pars, paths, _, _ = load(args)
+    set_rivals(pars, driver, settings["rivals"])
     rows, invalid = [], 0
     for l1 in laps:
         policy = PlannedStopsPolicy(((l1, compound),))
@@ -91,7 +95,10 @@ def main():
     parser.add_argument("--runs", type=int, default=50)
     parser.add_argument("--jobs", type=int, default=28)
     parser.add_argument("--chunks", type=int, default=4, help="worker tasks per driver and compound")
+    parser.add_argument("--rivals", choices=sorted(OUT_DIRS), default="real",
+                        help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
     args = parser.parse_args()
+    out_dir = OUT_DIRS[args.rivals]
     if sys.version_info[:2] != (3, 8):
         parser.error("Run this script with the .venv-tum Python (3.8)")
     for track in args.tracks:
@@ -100,9 +107,9 @@ def main():
         pars = parse_pars(text)
         others = other_compounds(pars)
         tot = pars["race_pars"]["tot_no_laps"]
-        settings = {"race": str(race_file), "runs": args.runs}
+        settings = {"race": str(race_file), "runs": args.runs, "rivals": args.rivals}
         todo = [d for d in (args.drivers or sorted(others))
-                if d in others and not (OUT / ("%s_%d_fitted_%s_mc%d" % (track, YEAR, d, args.runs))
+                if d in others and not (out_dir / ("%s_%d_fitted_%s_mc%d" % (track, YEAR, d, args.runs))
                                         / "manifest.json").is_file()]
         tasks = [(settings, d, c, list(range(2, tot))[i::args.chunks])
                  for d in todo for c in others[d] for i in range(args.chunks)]
@@ -114,12 +121,13 @@ def main():
         for driver in todo:
             rows, invalid = results[driver]
             rows.sort(key=lambda r: (r["C1"], r["L1"], r["Run"]))
-            out = OUT / ("%s_%d_fitted_%s_mc%d" % (track, YEAR, driver, args.runs))
+            out = out_dir / ("%s_%d_fitted_%s_mc%d" % (track, YEAR, driver, args.runs))
             out.mkdir(parents=True, exist_ok=True)
             write_csv(out / "runs.csv", rows)
             manifest = {"race_file": race_file.name,
                         "race_file_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-                        "driver": driver, "compounds": others[driver], "runs": args.runs, "races": len(rows),
+                        "driver": driver, "compounds": others[driver], "runs": args.runs, "rivals": args.rivals,
+                        "races": len(rows),
                         "invalid_races_rerun": invalid}
             (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
             print("%s %s: %s, %d races, %d re-run" % (track, driver, " ".join(others[driver]), len(rows), invalid),

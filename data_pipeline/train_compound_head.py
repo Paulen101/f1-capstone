@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from data_pipeline.train_pit_network import TIME_CLIP_S, save, train  # noqa: E402
 from data_pipeline.train_stopping_network import decisions  # noqa: E402
-from data_pipeline.train_two_stop_network import (COMPOUND_RUNS, TWO_STOP, features,  # noqa: E402
+from data_pipeline.train_two_stop_network import (RUN_DIRS, features,  # noqa: E402
                                                   first_stint_decisions)
 from data_pipeline.two_stop_labels import G1, advantage, compare, load_folders, outcomes, stop_values  # noqa: E402
 from integration.pit_network import PitNetwork  # noqa: E402
@@ -81,12 +81,15 @@ def main():
     parser.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
                         help="tyre inputs from a wrong tyre model, drawn per run, as train_two_stop_network.py")
+    parser.add_argument("--rivals", choices=sorted(RUN_DIRS), default="real",
+                        help="runs with real-strategy rivals or with rivals reacting through TUM's VSE")
     args = parser.parse_args()
 
     started = time.perf_counter()
-    folders = sorted(p for track in args.tracks for p in TWO_STOP.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
+    two_stop, compound_runs = RUN_DIRS[args.rivals]
+    folders = sorted(p for track in args.tracks for p in two_stop.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
                      if (p / "manifest.json").is_file())
-    t1, t2 = load_folders(folders, COMPOUND_RUNS)
+    t1, t2 = load_folders(folders, compound_runs)
     x1, x2 = features(t1, args.tyre_error), features(t2, args.tyre_error)
     has2 = t2.HasSituation.to_numpy()
     first_val = int(args.runs * 0.8)

@@ -85,10 +85,8 @@ def simulate(task):
     _, pars, paths, _, _ = load(args)
     if policy == "real":
         complete_background_strategies(pars, target=None)   # a driver who really retired must now finish legally
-    if settings["rivals"] == "tum":
-        for other in pars["race_pars"]["participants"]:
-            if other != driver:
-                pars["vse_pars"]["vse_type"][other] = "supervised"
+    from integration.fixed_lap_policy import set_rivals
+    set_rivals(pars, driver, settings["rivals"])
     if policy == "tum":
         pars["vse_pars"]["vse_type"][driver] = "supervised"
     stop = stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
