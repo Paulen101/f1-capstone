@@ -1,6 +1,6 @@
 # Pit-timing network (methodology step 6)
 
-Status: first network trained and raced in the simulator, with TUM's compound choice; round 2 (labels that value waiting) and round 3 (two stops, Austin) and round 4 (one two-stop network for all four tracks) round 5 (lap and compound together) round 6 (v4's timing with a compound head: the best policy so far) and round 7 (safety-car headroom: not worth training) and round 8 (Barcelona as a fifth track: v6 + compound head is now the best policy on five tracks) done, 2026-11-18; round 9 (eight tracks: robust v9 level with TUM's VSE under tyre uncertainty, still no transfer to hidden tracks) done, 2026-11-19. Builds on the race situations of [situation_sampling.md](situation_sampling.md).
+Status: first network trained and raced in the simulator, with TUM's compound choice; round 2 (labels that value waiting) and round 3 (two stops, Austin) and round 4 (one two-stop network for all four tracks) round 5 (lap and compound together) round 6 (v4's timing with a compound head: the best policy so far) and round 7 (safety-car headroom: not worth training) and round 8 (Barcelona as a fifth track: v6 + compound head is now the best policy on five tracks) done, 2026-11-18; round 9 (eight tracks: robust v9 level with TUM's VSE under tyre uncertainty, still no transfer to hidden tracks) and round 10 (reacting rivals: every policy loses about 0.1 places to TUM's VSE, v9 now +0.11 behind) done, 2026-11-19. Builds on the race situations of [situation_sampling.md](situation_sampling.md).
 
 ## What it does
 
@@ -537,12 +537,35 @@ What this shows:
 - **With limits, the hidden network becomes the race-file plan.** +0.30 against the plan's +0.27 (paired difference +0.03 ± 0.01). The limits remove the implausible plans (Singapore +6.00 → +0.04), but whatever the network adds inside the window does not pay on a track it has not seen.
 - **Conclusion unchanged from round 8.** On a track with its own runs, the robust network is level with TUM's VSE under realistic tyre uncertainty and the best of our policies. On a track without runs, use the race-file plan (+0.27), which is still behind TUM's VSE. Going from five to eight tracks did not produce a network that transfers. That would need many more tracks, or inputs that describe a track by what the strategy depends on (pit loss, wear, overtaking) over a range the training tracks cover.
 
+## Round 10: reacting rivals
+
+Until now every other driver followed their real 2019 strategy: fixed pit laps and compounds, whatever happened in the simulated race. That is how the training runs were made, too. Real rivals react: they cover an undercut and stop under a safety car. `evaluate_pit_network.py --rivals tum` now hands every other driver to TUM's supervised VSE, which decides pit laps and compounds from the race situation, while the evaluated driver follows its policy. The policy wrappers (`check_background` in `integration/fixed_lap_policy.py`) accept supervised rivals; the evaluated driver must still be `realstrategy` inside TUM's VSE, since its decision is replaced. Within the same race, 19 of 20 rivals then stop on different laps than their real strategy.
+
+The policies of round 9 raced again on all eight tracks with reacting rivals, 100 races per driver-race on the same seeds, TUM's VSE and the real strategies included (about 27 minutes; [table](evidence/pit_network/reacting_rivals.csv)). Rivals running TUM's VSE make the simulation about 1.4 times slower.
+
+| Places minus TUM's VSE | Tyre error | Fixed rivals (round 9) | Reacting rivals | Green | SC/VSC | Sakhir | Singapore |
+|---|---|---:|---:|---:|---:|---:|---:|
+| v8 + head | exact | −0.11 | +0.01 ± 0.01 | −0.24 | +0.22 | +0.15 | −0.70 |
+| Race-file plan | exact | −0.07 | +0.00 ± 0.01 | −0.24 | +0.21 | +0.06 | −0.76 |
+| Robust v9 + head | exact | −0.04 | +0.08 ± 0.01 | −0.16 | +0.29 | +0.56 | −0.74 |
+| Race-file plan | moderate | +0.27 | +0.37 ± 0.02 | +0.17 | +0.54 | +0.67 | −0.11 |
+| **Robust v9 + head** | **moderate** | **−0.01** | **+0.11 ± 0.01** | −0.14 | +0.32 | +0.49 | −0.66 |
+
+v9 − plan under moderate error: −0.26 ± 0.01 (round 9: −0.28). Against the real strategies (now raced among reacting rivals as well): v9 −0.63 (moderate), plan −0.37.
+
+What this shows:
+
+- **Reacting rivals cost every policy about 0.1 places against TUM's VSE.** That includes the race-file plan, which does not use the simulator at all, so it is not only our network overfitting fixed rivals. TUM's VSE is now racing a field that decides the way it does, and it gains most in safety-car races: our policies' SC/VSC gap roughly doubles (v9 +0.16 → +0.32). Green races still go our way (v9 −0.14).
+- **The robust network keeps its lead over the race-file plan** (−0.26 under moderate error) and over the real strategies (−0.63). Its ranking among our policies is unchanged.
+- **Sakhir is where reacting rivals hurt most** (v9 +0.02 → +0.56 with exact tyres). v9 stops twice in 93 % of races, first on lap 13, against TUM's 75 % from lap 18. With fixed rivals that early two-stop paid; reacting rivals respond to it, and the network never saw them do so.
+- **The honest headline is now behind TUM's VSE: +0.11 ± 0.01 places with realistic tyre uncertainty and reacting rivals.** The networks were trained only on runs with fixed rivals. Whether runs with reacting rivals win the gap back is the next question.
+
 ## Next
 
-1. Reacting background drivers (TUM's VSE for everyone else), so safety-car and undercut reactions can pay. The SC/VSC races are where every policy still loses to TUM's VSE (Melbourne, Monza, Spielberg). Keep a race-file-plan baseline and the tyre-error rows in every table.
+1. Training runs with reacting rivals: two-stop and compound runs with TUM's VSE for every other driver (`two_stop_generator.py` and `compound_runs.py` need the same `--rivals tum` option), then retrain the robust network and race it with reacting rivals. At 1.4 times the simulation cost, about 2.2 hours per track (roughly 18 hours for all eight). The SC/VSC races are where every policy still loses to TUM's VSE (Melbourne, Monza, Spielberg, and now Sakhir). Keep a race-file-plan baseline and the tyre-error rows in every table.
 2. If a track has to be raced without runs: the race-file plan, not the network (round 9: the hidden-track network with limits only matches it).
 3. More tracks only if they widen the input range (a high-pit-loss track like Singapore, a low-wear one like Melbourne). Round 9 shows three more tracks of similar character do not produce transfer.
-4. Seminar write-up: the robust network is level with TUM's VSE on eight tracks with realistic tyre uncertainty, beats the real 2019 strategies by 0.62 places and beats every exact-tyre policy, but it does not transfer to tracks without their own runs.
+4. Seminar write-up: the robust network is level with TUM's VSE on eight tracks with realistic tyre uncertainty and fixed rivals, and 0.11 places behind it when the rivals react. In both cases it beats the real 2019 strategies by about 0.6 places and every exact-tyre policy, but it does not transfer to tracks without their own runs.
 
 ## Reproduce
 
@@ -622,4 +645,9 @@ What this shows:
 .venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v9_noX.npz --tracks X --policies network_limited --tyre-error moderate --widths notes/evidence/pit_network/plausibility_widths_eight.json --out integration/output/evaluation/loo8_limited_noX_moderate_mc100
 # leave-one-out table: compare_policies.py with --policy seen_v9=..., hidden_of_8=<loo8_robust folders>, hidden_of_8_limited=<loo8_limited folders>,
 # hidden_of_5=<loo_robust folders + new_tracks_unseen_v7 folders>, plan=... --out notes/evidence/pit_network/leave_one_track_out_eight.csv
+# round 10 (reacting rivals)
+.venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v9_robust_eight.npz --compound-head integration/models/pit_compound_head_v5_robust.npz --tracks $T --policies real tum network_head race_file_plan --rivals tum --out integration/output/evaluation/rivals_v9_exact_mc100
+.venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v9_robust_eight.npz --compound-head integration/models/pit_compound_head_v5_robust.npz --tracks $T --policies network_head race_file_plan --rivals tum --tyre-error moderate --out integration/output/evaluation/rivals_v9_moderate_mc100
+.venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v8_eight_tracks.npz --compound-head integration/models/pit_compound_head_v4.npz --tracks $T --policies network_head --rivals tum --out integration/output/evaluation/rivals_v8_exact_mc100
+.venv-data/Scripts/python.exe data_pipeline/compare_policies.py --base rivals_v9_exact_mc100:tum --real rivals_v9_exact_mc100:real --policy v8=rivals_v8_exact_mc100:network_head --policy v9=rivals_v9_exact_mc100:network_head rivals_v9_moderate_mc100:network_head --policy plan=rivals_v9_exact_mc100:race_file_plan rivals_v9_moderate_mc100:race_file_plan --diff v9-plan v9-v8 --out notes/evidence/pit_network/reacting_rivals.csv
 ```

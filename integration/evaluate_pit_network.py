@@ -4,7 +4,8 @@
 
 For every driver of the fitted 2019 races it simulates the same Monte Carlo runs (same seeds: same random
 safety cars, retirements and lap-time noise) once per policy for that driver; every other driver keeps their
-real strategy, as in the training data:
+real strategy, as in the training data, or with --rivals tum reacts through TUM's supervised VSE (pit timing and
+compound from the race situation, so rivals can cover an undercut or stop under a safety car):
 
     network   integration/pit_network.py decides each lap; one stop onto the driver's training stop compound
     network_tum  the same network for the timing, the compound from TUM's compound-choice network
@@ -84,6 +85,10 @@ def simulate(task):
     _, pars, paths, _, _ = load(args)
     if policy == "real":
         complete_background_strategies(pars, target=None)   # a driver who really retired must now finish legally
+    if settings["rivals"] == "tum":
+        for other in pars["race_pars"]["participants"]:
+            if other != driver:
+                pars["vse_pars"]["vse_type"][other] = "supervised"
     if policy == "tum":
         pars["vse_pars"]["vse_type"][driver] = "supervised"
     stop = stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
@@ -168,7 +173,7 @@ def simulate(task):
         stops = [(s[0], s[1]) for s in race.drivers_list[idx].strategy_info[1:]]
         laps = float(race.progress[idx])
         rows.append({"Track": track, "Driver": driver, "Policy": policy, "Run": run, "Seed": seed,
-                     "TyreError": level if uses_tyre_model else "exact",
+                     "TyreError": level if uses_tyre_model else "exact", "Rivals": settings["rivals"],
                      "Position": int(race.positions[-1, idx]), "SimulatedLaps": laps, "TotLaps": tot,
                      "RaceTime_s": round(float(race.racetimes[int(laps), idx]), 3),
                      "Finished": bool(race.bool_driving[-1, idx]), "Stops": len(stops),
@@ -199,6 +204,8 @@ def main():
     parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
                         help="network and race_file_plan policies believe a wrong tyre model "
                              "(integration/tyre_uncertainty.py); the simulator keeps the true one")
+    parser.add_argument("--rivals", choices=["real", "tum"], default="real",
+                        help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 8):
@@ -207,7 +214,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     settings = {"model": str(args.model.resolve()), "seed": args.seed, "min_stint": args.min_stint,
                 "compound_head": str(args.compound_head.resolve()), "widths": str(args.widths.resolve()),
-                "tyre_error": args.tyre_error}
+                "tyre_error": args.tyre_error, "rivals": args.rivals}
     tasks = []
     for track in args.tracks:
         drivers = sorted(stop_compounds(parse_pars(race_file(track).read_bytes().decode("utf-8"))))
@@ -232,7 +239,7 @@ def main():
         writer.writerows(rows)
     manifest = {"model": str(args.model), "model_sha256": hashlib.sha256(args.model.read_bytes()).hexdigest(),
                 "tracks": args.tracks, "drivers": args.drivers, "policies": args.policies, "runs": args.runs,
-                "seed": args.seed, "tyre_error": args.tyre_error, "invalid_attempts": invalid, "races": len(rows),
+                "seed": args.seed, "tyre_error": args.tyre_error, "rivals": args.rivals, "invalid_attempts": invalid, "races": len(rows),
                 "seconds": round(time.perf_counter() - started)}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print("wrote %s: %d races, %d invalid attempts re-run (%.0f s)"

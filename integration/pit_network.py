@@ -159,7 +159,8 @@ class FixedHead:
 
 
 class NetworkVSE:
-    """One driver's single stop is timed by the network; other drivers delegate to TUM's realstrategy.
+    """One driver's single stop is timed by the network; other drivers delegate to TUM's VSE (their real strategy,
+    or TUM's supervised VSE when they react).
 
     Install after Race construction, before simulate_race(), through the public Race.vse property, like
     FixedLapVSE. The adapter keeps the Race object to read the situation the way situations.py does. It
@@ -200,8 +201,8 @@ class NetworkVSE:
             raise ValueError("Give either a fixed stop compound or a compound choice")
         if original_vse is None:
             raise ValueError("Enable the original VSE before attaching this adapter")
-        if any(kind != "realstrategy" for kind in original_vse.vse_pars["vse_type"].values()):
-            raise ValueError("Background drivers must use realstrategy")
+        from integration.fixed_lap_policy import check_background
+        check_background(original_vse, driver)
         self.original_vse = original_vse
         self.race = race
         self.driver = driver
