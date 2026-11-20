@@ -11,16 +11,20 @@ The project builds on TUM's open-source race simulation and its Virtual Strategy
 ([TUMFTM/race-simulation](https://github.com/TUMFTM/race-simulation)). TUM's supervised VSE was
 trained on what teams actually did, so it imitates teams. This project trains the pit-timing
 decision on simulator-optimal labels instead: for sampled race situations, every candidate pit
-lap is simulated and the one that gives the best finishing position becomes the label.
+lap is simulated in Monte Carlo races, and each lap gets a score (finishing position first, race
+time on a tie) rather than one best lap being picked.
 
-Scope: dry races only; pit timing only (compound choice uses TUM's existing network); two
-regulation eras with separate parameters (2022-2025 and 2026). Reinforcement learning is out
-of scope for now.
+Scope: dry races of the 2019 season, the season TUM ships race files for, with our own fitted
+tyre, pace, pit-loss and traffic parameters. Up to two stops; the network times the stops and
+a compound head of our own picks the tyre (the first round used TUM's compound-choice network).
+Workbooks for 2022-2026 are downloaded, but fitting those regulation eras is future work.
+Reinforcement learning is out of scope.
 
-Tracks: Barcelona (high tyre wear), Monza (low wear), Singapore (frequent safety cars) and
-Austin (in between).
+Tracks: eight 2019 races. The four study circuits were Barcelona (high tyre wear), Monza (low
+wear), Singapore (frequent safety cars, high pit loss) and Austin (in between); Spielberg,
+Melbourne, Sakhir and Suzuka were added later.
 
-## Status (October 2026)
+## Status (November 2026)
 
 | Work | Status |
 |---|---|
@@ -42,6 +46,12 @@ Austin (in between).
 | Lap and compound chosen together (`notes/pit_network.md`, round 5) | Done: helps at Spielberg (0.15 places) and Monza, costs as much at Austin and Singapore; no overall change, v4 stays best |
 | v4's timing with a compound head (`notes/pit_network.md`, round 6) | Done: best policy so far, beats TUM's VSE by 0.20 places and 2.2 s and the real strategies by 0.78 places; TUM still leads in safety-car races at Monza and Spielberg |
 | Safety-car headroom (`notes/pit_network.md`, round 7) | Done: hindsight bound −0.45 places in safety-car races, but no rule that only knows the present gains on held-out runs; not worth a training round |
+| Barcelona as a fifth track, and leave-one-track-out (`notes/pit_network.md`, round 8) | Done: five-track network beats TUM's VSE by 0.18 places; no transfer, unseen tracks lose 0.5-1.5 places to TUM |
+| Race-file plan (no learning) and a wrong tyre model as extra baselines (round 8) | Done: the plan alone matches the network with exact tyres, so the lead over TUM came from knowing the tyre model |
+| Robust training on a wrong tyre model (round 8) | Done: lead holds under realistic tyre error, beats the race-file plan by 0.26 places |
+| Eight tracks: Melbourne, Sakhir, Suzuka added (round 9) | Done: robust network level with TUM's VSE (-0.01 places) under realistic tyre error, 0.62 places ahead of the real strategies; still no transfer to unseen tracks |
+| Rivals that react through TUM's VSE (round 10) | Done: every policy loses about 0.1 places; robust network 0.11 behind TUM's VSE, still ahead of the plan and the real strategies |
+| Training runs with reacting rivals, all eight tracks (round 10) | In progress: 47 of 160 drivers; a two-track preview (Sakhir, Melbourne) cuts the gap to TUM's VSE from +0.45 to +0.22 places |
 
 ## Layout
 
