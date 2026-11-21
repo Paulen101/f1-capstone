@@ -17,3 +17,7 @@ __pycache__/
 integration/output/
 notes/evidence/*download*.log
 notes/evidence/data_download.log
+
+# Notebook output (derived from the workbooks)
+notebooks/output/
+notebooks/.ipynb_checkpoints/

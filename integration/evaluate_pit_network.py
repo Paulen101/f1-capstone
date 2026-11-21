@@ -79,7 +79,7 @@ def simulate(task):
     import numpy as np
     from racesim.src.race import Race
     from integration.fixed_lap_policy import FixedLapPolicy, FixedLapVSE
-    from integration.pit_network import NetworkVSE, PitNetwork
+    from integration.pit_network import NetworkVSE, PitNetwork, load_model
     source = race_file(track)
     args = argparse.Namespace(race=str(source), driver=driver, deterministic=False, events="sampled")
     _, pars, paths, _, _ = load(args)
@@ -94,7 +94,7 @@ def simulate(task):
     track_pars = pars["track_pars"]
     pit_loss = round(track_pars["t_pitdrive_inlap"] + track_pars["t_pitdrive_outlap"]
                      + track_pars["t_pit_tirechange_min"] + pars["car_pars"][team]["t_pit_tirechange_add"], 3)
-    network = PitNetwork(settings["model"]) if policy.startswith("network") else None
+    network = load_model(settings["model"]) if policy.startswith("network") else None
     choice, second, others, head = None, None, None, None
     file_pars = parse_pars(source.read_bytes().decode("utf-8"))
     level = settings["tyre_error"]

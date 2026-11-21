@@ -128,6 +128,16 @@ class PitNetwork:
         return h * self.y_scale
 
 
+def load_model(path):
+    """PitNetwork for an MLP file; integration.tree_models.TreeModel for a tree or logistic model (its "kind")."""
+    with np.load(str(path), allow_pickle=False) as data:
+        kind = str(data["kind"]) if "kind" in data.files else "mlp"
+    if kind == "mlp":
+        return PitNetwork(path)
+    from integration.tree_models import TreeModel
+    return TreeModel(path)
+
+
 def pit_now(advantage_position: float, advantage_time: float) -> bool:
     """DECISION_RULE: the project's label rule. Position first; a near-tie in position is decided by time."""
     if advantage_position < -POSITION_TIE:
