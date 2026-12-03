@@ -138,7 +138,7 @@ def main():
     parser.add_argument("--runs", type=int, default=50)
     parser.add_argument("--first-stop-min", type=int, default=5)
     parser.add_argument("--min-stint", type=int, default=10)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
     parser.add_argument("--rivals", choices=sorted(OUT_DIRS), default="real",
                         help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
     args = parser.parse_args()
@@ -164,7 +164,8 @@ def main():
                     "rivals": args.rivals}
         # balance the work: first stops with many second stops are spread over the workers
         firsts = sorted(tree, key=lambda l1: -len(tree[l1]))
-        jobs = max(1, min(args.jobs, len(firsts)))
+        from integration.workers import worker_count
+        jobs = max(1, min(worker_count(args.jobs), len(firsts)))
         tasks = [(settings, firsts[i::jobs]) for i in range(jobs)]
         started = time.perf_counter()
         rows, situations, invalid = [], [], 0

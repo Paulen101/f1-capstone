@@ -35,7 +35,7 @@ from data_pipeline.train_stopping_network import decisions  # noqa: E402
 from data_pipeline.train_two_stop_network import (RUN_DIRS, features,  # noqa: E402
                                                   first_stint_decisions)
 from data_pipeline.two_stop_labels import G1, advantage, compare, load_folders, outcomes, stop_values  # noqa: E402
-from integration.pit_network import PitNetwork  # noqa: E402
+from integration.pit_network import PitNetwork, load_model  # noqa: E402
 
 
 def pairs(t1: pd.DataFrame) -> tuple:
@@ -97,7 +97,7 @@ def main():
     print("%d driver-races, %d laps with a compound choice (%.0f s)" % (len(folders), len(stored),
                                                                           time.perf_counter() - started), flush=True)
 
-    timing = PitNetwork(args.timing)
+    timing = load_model(args.timing)
     pit2 = decisions(timing, x2, has2)
     pit1 = first_stint_decisions(timing, x1, t1, stored_only=True)
     values = stop_values(t1, t2, pit2)

@@ -93,7 +93,7 @@ def main():
     parser.add_argument("--tracks", nargs="+", default=["Austin", "Monza", "Singapore", "Spielberg"])
     parser.add_argument("--drivers", nargs="+", help="default: every driver of the race")
     parser.add_argument("--runs", type=int, default=50)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
     parser.add_argument("--chunks", type=int, default=4, help="worker tasks per driver and compound")
     parser.add_argument("--rivals", choices=sorted(OUT_DIRS), default="real",
                         help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
@@ -115,7 +115,8 @@ def main():
                  for d in todo for c in others[d] for i in range(args.chunks)]
         started = time.perf_counter()
         results = {d: ([], 0) for d in todo}
-        with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        from integration.workers import worker_count
+        with ProcessPoolExecutor(max_workers=worker_count(args.jobs)) as pool:
             for driver, rows, bad in pool.map(simulate, tasks):
                 results[driver] = (results[driver][0] + rows, results[driver][1] + bad)
         for driver in todo:

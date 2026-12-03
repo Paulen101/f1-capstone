@@ -25,6 +25,7 @@ FEATURES = [
     "LocationCat", "PitLoss_s",
     "TyreDelta_s", "WearRate_s", "StopWearRate_s", "StayCost_s",
     "StopsMade",
+    "PitLossNow_s",
 ]
 TARGETS = ["AdvantagePosition", "AdvantageTime_s"]
 
@@ -60,6 +61,15 @@ def tyre_features(tire_pars: dict, compound: str, stop_compound: str, age: int, 
             "StopWearRate_s": (degradation(tire_pars, stop_compound, remaining)
                                - degradation(tire_pars, stop_compound, 0)) / remaining,
             "StayCost_s": stay}
+
+
+def neutral_pit_savings(track) -> dict:
+    """How much cheaper a stop is under SC and under VSC than under green, from the race file's pit-lane times
+    (TUM's t_pitdrive_* and *_sc / *_fcy). `track`: the race file's track_pars dict or racesim's Track object."""
+    get = (lambda k: track[k]) if isinstance(track, dict) else (lambda k: getattr(track, k))
+    green = get("t_pitdrive_inlap") + get("t_pitdrive_outlap")
+    return {"PitSaveSC_s": green - get("t_pitdrive_inlap_sc") - get("t_pitdrive_outlap_sc"),
+            "PitSaveVSC_s": green - get("t_pitdrive_inlap_fcy") - get("t_pitdrive_outlap_fcy")}
 
 
 def _flag(value) -> float:
@@ -98,14 +108,19 @@ def feature_vector(situation: dict, features: list = FEATURES) -> list:
         values[name] = situation[name]
     stops = situation.get("StopsMade", 0)
     values["StopsMade"] = 0.0 if stops is None or (isinstance(stops, float) and math.isnan(stops)) else float(stops)
+    # pit loss at the current flag: the green loss minus the race file's SC/VSC saving (none if not given)
+    saving = situation.get("PitSaveSC_s", 0.0) if flag == "SC" else situation.get("PitSaveVSC_s", 0.0) if flag == "VSC" else 0.0
+    values["PitLossNow_s"] = float(situation["PitLoss_s"]) - float(saving)
     return [float(values[name]) for name in features]
 
 
 class PitNetwork:
     """Multilayer perceptron with ReLU, standardized inputs; outputs TARGETS in their own units."""
 
-    def __init__(self, path):
-        data = np.load(str(path), allow_pickle=False)
+    def __init__(self, path=None, data=None):
+        """From an .npz file, or from `data`: a mapping with the same entries (a member of an ensemble)."""
+        if data is None:
+            data = np.load(str(path), allow_pickle=False)
         self.features = [str(x) for x in data["features"]]
         if any(name not in FEATURES for name in self.features):
             raise ValueError("Network was trained on unknown features: retrain it")
@@ -128,12 +143,44 @@ class PitNetwork:
         return h * self.y_scale
 
 
+class EnsembleNetwork:
+    """Several PitNetworks with the same inputs (e.g. one recipe trained with different seeds); predicts the mean
+    of their outputs, so the decision rule sees one averaged (position, time) advantage. Saved by save_ensemble
+    as one .npz with kind "ensemble" and each member's entries prefixed "m<i>_"."""
+
+    def __init__(self, path):
+        with np.load(str(path), allow_pickle=False) as data:
+            n = int(data["n_members"])
+            self.members = [PitNetwork(data={k[len("m%d_" % i):]: data[k] for k in data.files
+                                             if k.startswith("m%d_" % i)}) for i in range(n)]
+        self.features = self.members[0].features
+        if any(m.features != self.features for m in self.members):
+            raise ValueError("%s: ensemble members have different inputs" % path)
+
+    def predict(self, x) -> np.ndarray:
+        return np.mean([m.predict(x) for m in self.members], axis=0)
+
+
+def save_ensemble(member_paths, path):
+    """Write an EnsembleNetwork file from MLP .npz files (copies their weights, so the members can be deleted)."""
+    entries = {"kind": np.array("ensemble"), "n_members": np.array(len(member_paths))}
+    for i, member in enumerate(member_paths):
+        with np.load(str(member), allow_pickle=False) as data:
+            if "kind" in data.files and str(data["kind"]) != "mlp":
+                raise ValueError("%s: only MLP networks can be ensemble members" % member)
+            entries.update({"m%d_%s" % (i, k): data[k] for k in data.files})
+    np.savez(str(path), **entries)
+
+
 def load_model(path):
-    """PitNetwork for an MLP file; integration.tree_models.TreeModel for a tree or logistic model (its "kind")."""
+    """PitNetwork for an MLP file; EnsembleNetwork for an ensemble; integration.tree_models.TreeModel for a tree
+    or logistic model (its "kind")."""
     with np.load(str(path), allow_pickle=False) as data:
         kind = str(data["kind"]) if "kind" in data.files else "mlp"
     if kind == "mlp":
         return PitNetwork(path)
+    if kind == "ensemble":
+        return EnsembleNetwork(path)
     from integration.tree_models import TreeModel
     return TreeModel(path)
 
@@ -201,19 +248,26 @@ class NetworkVSE:
 
     With `believed_tires` (integration/tyre_uncertainty.py) the tyre inputs come from that tyre model instead of
     the one the simulator races on: the strategy's estimate of its tyres.
+
+    With `tum_when_neutral` the driver must be "supervised" in TUM's VSE: on SC/VSC laps (before the last lap, with
+    fewer than two stops made) the driver does what TUM's supervised VSE decides for it, the network decides on
+    every other lap. A diagnostic of how much TUM's SC/VSC calls are worth on top of the network.
     """
 
     def __init__(self, original_vse, race, driver: str, network: PitNetwork, stop_compound: Optional[str],
                  location_cat: int, pit_loss_s: float, first_lap: int = 2, compound_choice=None,
                  second_compound: Optional[str] = None, min_stint: int = 10, other_compounds=None,
-                 compound_head=None, limits: Optional[dict] = None, believed_tires: Optional[dict] = None):
+                 compound_head=None, limits: Optional[dict] = None, believed_tires: Optional[dict] = None,
+                 tum_when_neutral: bool = False):
         if (stop_compound is None) == (compound_choice is None):
             raise ValueError("Give either a fixed stop compound or a compound choice")
         if original_vse is None:
             raise ValueError("Enable the original VSE before attaching this adapter")
         from integration.fixed_lap_policy import check_background
-        check_background(original_vse, driver)
+        check_background(original_vse, driver, "supervised" if tum_when_neutral else "realstrategy")
         self.original_vse = original_vse
+        self.tum_when_neutral = tum_when_neutral
+        self.live_flag = None   # the driver's SC/VSC state while deciding (see decide_pitstop)
         self.race = race
         self.driver = driver
         self.idx = next(i for i, d in enumerate(race.drivers_list) if d.initials == driver)
@@ -256,6 +310,9 @@ class NetworkVSE:
         tire_pars = self.believed_tires or self.race.drivers_list[self.idx].tireset_pars
         situation.update(tyre_features(tire_pars, situation["Compound"], stop_compound or self.compound_for(lap),
                                        situation["TyreAge"], situation["LapsRemaining"]))
+        situation.update(neutral_pit_savings(self.race.track))
+        if self.live_flag is not None:
+            situation["FlagState"] = self.live_flag
         return situation
 
     def decide(self, lap: int, tot_no_laps: int) -> Optional[str]:
@@ -330,7 +387,27 @@ class NetworkVSE:
     def decide_pitstop(self, **state):
         decisions = list(self.original_vse.decide_pitstop(**state))
         idx = state["driver_initials"].index(self.driver)
+        decision, stops, lap = None, state["no_past_tirechanges"][idx], state["cur_lap"]
+        # The race writes flagstates[lap] only after the strategy decisions of that lap, so during the decision it
+        # still reads "G". The training rows were recorded after the race, with the lap's real flag (the leader's FCY
+        # phase). Live, take the driver's own active FCY phase, which TUM's VSE also uses: the simulator charges the
+        # SC/VSC pit loss by the driver's own phase. The leader's phase would equal the recorded flag on every lap,
+        # but for lapped cars it is the wrong one on about 10 % of SC/VSC laps; raced, it is 0.07 places worse
+        # (notes/pit_network.md, round 14).
+        self.live_flag = state["fcy_types"][idx] or "G"
+        try:
+            return self._decide_pitstop(decisions, idx, stops, lap, state)
+        finally:
+            self.live_flag = None
+
+    def _decide_pitstop(self, decisions, idx, stops, lap, state):
         decision = None
+        if (self.tum_when_neutral and bool(state["bool_driving"][idx]) and stops <= 1
+                and lap < state["tot_no_laps"] - 1 and self.live_flag in ("SC", "VSC")):
+            decisions[idx] = decisions[idx] or None
+            self.decisions.append({"Lap": lap, "Pit": decisions[idx] is not None, "Compound": decisions[idx] or "",
+                                   "StopsMade": stops, "Source": "TUM"})
+            return decisions
         if bool(state["bool_driving"][idx]) and state["no_past_tirechanges"][idx] == 0:
             decision = self.decide(state["cur_lap"], state["tot_no_laps"])
         elif bool(state["bool_driving"][idx]) and state["no_past_tirechanges"][idx] == 1:

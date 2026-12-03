@@ -223,7 +223,7 @@ def parse_args():
     parser.add_argument("--first-lap", type=int, default=2)
     parser.add_argument("--last-lap", type=int, help="default: second-to-last lap of the race")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--jobs", type=int, default=1, help="worker processes; results do not depend on it")
+    parser.add_argument("--jobs", type=int, default=1, help="worker processes, 0 = as many as fit in free memory; results do not depend on it")
     parser.add_argument("--situations", action="store_true",
                         help="also write situations.csv: the race situation at every candidate lap of every "
                              "run (notes/situation_sampling.md)")
@@ -332,7 +332,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     laps = list(range(args.first_lap, last_lap + 1))
-    jobs = max(1, min(args.jobs, len(laps)))
+    from integration.workers import worker_count
+    jobs = max(1, min(worker_count(args.jobs), len(laps)))
     settings = dict(vars(args))
     tasks = [(settings, laps[i::jobs]) for i in range(jobs)]     # interleaved: early and late laps mixed
     started = time.perf_counter()

@@ -17,6 +17,7 @@ compound from the race situation, so rivals can cover an undercut or stop under 
     network_head  as network_two for the timing; when it stops, --compound-head picks the compound
               (data_pipeline/train_compound_head.py)
     network_rule  as network_head with the head's per-driver rule (always or never the other compound)
+    network_head_tumsc  as network_head, but on SC/VSC laps the driver does what TUM's supervised VSE decides
     network_limited  as network_two, inside the plausibility limits of integration/race_file_plan.py (windows
               around the race file's plan, widths per track from --widths)
     race_file_plan  the race file's best one- or two-stop plan (integration/race_file_plan.py) as fixed stops
@@ -49,7 +50,7 @@ from integration.run_situations import stop_compounds  # noqa: E402
 from integration.write_fitted_pars import parse_pars  # noqa: E402
 
 POLICIES = ["network", "network_tum", "network_two", "network_choice", "network_head", "network_rule",
-            "network_limited", "race_file_plan", "real", "tum", "fixed"]
+            "network_head_tumsc", "network_limited", "race_file_plan", "real", "tum", "fixed"]
 YEAR = 2019
 SITUATIONS = ROOT / "integration/output/situations"
 
@@ -87,7 +88,7 @@ def simulate(task):
         complete_background_strategies(pars, target=None)   # a driver who really retired must now finish legally
     from integration.fixed_lap_policy import set_rivals
     set_rivals(pars, driver, settings["rivals"])
-    if policy == "tum":
+    if policy in ("tum", "network_head_tumsc"):
         pars["vse_pars"]["vse_type"][driver] = "supervised"
     stop = stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
     team = pars["driver_pars"][driver]["team"]
@@ -116,14 +117,15 @@ def simulate(task):
 
     limits, planned = race_file_setup(file_pars["tireset_pars"])
     believed = None
-    if policy in ("network_two", "network_choice", "network_head", "network_rule", "network_limited"):
+    if policy in ("network_two", "network_choice", "network_head", "network_rule", "network_limited",
+                  "network_head_tumsc"):
         from integration.two_stop_generator import second_stop_compounds
         second = second_stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
-    if policy in ("network_choice", "network_head", "network_rule"):
+    if policy in ("network_choice", "network_head", "network_rule", "network_head_tumsc"):
         from integration.compound_runs import other_compounds
         others = other_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
-    if policy == "network_head":
-        head = PitNetwork(settings["compound_head"])
+    if policy in ("network_head", "network_head_tumsc"):
+        head = load_model(settings["compound_head"])
     if policy == "network_rule":
         from integration.pit_network import FixedHead
         report = ROOT / "notes/evidence/pit_network" / (Path(settings["compound_head"]).stem + ".json")
@@ -154,7 +156,8 @@ def simulate(task):
                                       pars["vse_pars"]["location_cat"], pit_loss, compound_choice=choice,
                                       second_compound=second, min_stint=settings["min_stint"],
                                       other_compounds=others, compound_head=head, limits=limits,
-                                      believed_tires=believed)
+                                      believed_tires=believed,
+                                      tum_when_neutral=policy == "network_head_tumsc")
             elif policy == "race_file_plan":
                 from integration.fixed_lap_policy import PlannedStopsPolicy
                 race.vse = FixedLapVSE(race.vse, driver, PlannedStopsPolicy(planned))
@@ -192,7 +195,7 @@ def main():
     parser.add_argument("--policies", nargs="+", choices=POLICIES, default=POLICIES)
     parser.add_argument("--runs", type=int, default=100)
     parser.add_argument("--seed", type=int, default=500000)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
     parser.add_argument("--chunk", type=int, default=25, help="runs per worker task")
     parser.add_argument("--min-stint", type=int, default=10, help="network_two: laps between stops and after the last")
     parser.add_argument("--compound-head", type=Path, default=ROOT / "integration/models/pit_compound_head_v1.npz",
@@ -225,7 +228,10 @@ def main():
                                   list(range(first, min(first + args.chunk, args.runs)))))
     started = time.perf_counter()
     rows, invalid = [], 0
-    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+    from integration.workers import worker_count
+    jobs = worker_count(args.jobs)
+    print("%d worker processes" % jobs, flush=True)
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
         for i, (part, bad) in enumerate(pool.map(simulate, tasks), 1):
             rows += part
             invalid += bad

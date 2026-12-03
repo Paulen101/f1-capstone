@@ -560,12 +560,246 @@ What this shows:
 - **Sakhir is where reacting rivals hurt most** (v9 +0.02 → +0.56 with exact tyres). v9 stops twice in 93 % of races, first on lap 13, against TUM's 75 % from lap 18. With fixed rivals that early two-stop paid; reacting rivals respond to it, and the network never saw them do so.
 - **The honest headline is now behind TUM's VSE: +0.11 ± 0.01 places with realistic tyre uncertainty and reacting rivals.** The networks were trained only on runs with fixed rivals. Whether runs with reacting rivals win the gap back is the next question.
 
+### Preview: training on runs with reacting rivals (Sakhir and Melbourne)
+
+The batch of training runs with reacting rivals (`--rivals tum`) stopped after Sakhir and Melbourne (20 drivers each) and 7 Spielberg drivers; the other tracks and all compound runs are still to come. As a preview, two robust networks were trained on Sakhir and Melbourne alone, with the same settings as v9 (start v1, stored compounds, 4 iterations, moderate tyre errors, about 70 s each): `pit_network_v10p_rivals_two` on the runs with reacting rivals, and a control `pit_network_v10p_fixed_two` on the old runs with fixed rivals. Both race with v9's compound head v5 (trained on fixed rivals) against reacting rivals, on the seeds of the round-10 table, so v9, TUM's VSE, the real strategies and the race-file plan are paired with them (4 × about 70 s; [table](evidence/pit_network/reacting_rivals_preview.csv)).
+
+| Sakhir + Melbourne, reacting rivals | Tyre error | Places minus TUM's VSE | Time | Green | SC/VSC | Melbourne | Sakhir | vs real |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Robust v9 + head (eight tracks, fixed-rival runs) | exact | +0.48 ± 0.03 | +2.6 s | +0.27 | +0.65 | +0.39 | +0.56 | −0.78 |
+| Control: two tracks, fixed-rival runs | exact | +0.53 ± 0.03 | +3.1 s | +0.36 | +0.68 | +0.65 | +0.42 | −0.72 |
+| **Two tracks, reacting-rival runs** | exact | **+0.16 ± 0.03** | +3.8 s | −0.15 | +0.42 | −0.02 | +0.34 | −1.10 |
+| Race-file plan | exact | +0.32 ± 0.03 | +0.7 s | +0.14 | +0.47 | +0.59 | +0.06 | −0.93 |
+| Robust v9 + head | moderate | +0.45 ± 0.03 | +2.7 s | +0.21 | +0.65 | +0.41 | +0.49 | −0.81 |
+| Control | moderate | +0.66 ± 0.04 | +4.0 s | +0.49 | +0.80 | +0.81 | +0.50 | −0.60 |
+| **Two tracks, reacting-rival runs** | moderate | **+0.22 ± 0.04** | +3.8 s | −0.03 | +0.42 | +0.14 | +0.29 | −1.04 |
+| Race-file plan | moderate | +0.75 ± 0.04 | +3.9 s | +0.67 | +0.81 | +0.82 | +0.67 | −0.51 |
+
+Paired differences: reacting-rival runs minus control −0.37 ± 0.03 places (exact) / −0.44 ± 0.03 (moderate); minus v9 −0.32 / −0.23; minus race-file plan −0.17 / −0.53.
+
+- **The runs with reacting rivals are what helps.** The same training on the same two tracks with fixed-rival runs gains nothing over v9, so the 0.4 places come from the new runs and not from specialising on two tracks. The gap to TUM's VSE on these two tracks shrinks by about two thirds (+0.45 → +0.22 with moderate tyre errors), and green races are now level or better.
+- **Melbourne is level with TUM's VSE** (−0.02, was +0.39 for v9). The network now makes its first stop on lap 23 (median; v9 lap 30, TUM lap 28): it stops earlier because the rivals react.
+- **Sakhir improves (+0.56 → +0.34) but is not fixed.** The network still stops twice in 93 % of races from lap 14 (TUM 75 %, lap 16), and the race-file plan is still better there with exact tyres (+0.06).
+- **Places improve, race time does not**: +3.8 s against TUM's VSE, 1.4 s slower than v9. The labels score finishing places, so the network buys track position (the earlier Melbourne stop) at a cost in total time. Report both metrics.
+- **SC/VSC races remain the gap** (+0.42, was +0.65).
+- Caveats: two tracks only; the compound head is still trained on fixed rivals; no hidden-track test. The full round (all eight tracks, compound runs, new head) needs the rest of the batch, about 27 more hours of simulation.
+
+### Round 11: all eight tracks trained on reacting-rival runs (v10)
+
+The batch finished on 2026-12-01 (160 two-stop and 160 compound runs with `--rivals tum`). Robust network `pit_network_v10_rivals` (start v1, stored compounds, 4 iterations, moderate tyre errors, best iteration 2, 4 min) and compound head `pit_compound_head_v6_rivals` (moderate, 2 min) were trained on them and raced with reacting rivals on the round-10 seeds ([table](evidence/pit_network/reacting_rivals_v10.csv)).
+
+| Reacting rivals, 8 tracks | Tyre error | Places minus TUM's VSE | Time | Green | SC/VSC | Two-stop | vs real |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Robust v9 + head v5 | moderate | +0.11 ± 0.01 | +0.7 s | −0.14 | +0.32 | 38 % | −0.63 |
+| **v10 + head v6 (reacting-rival runs)** | moderate | **+0.10 ± 0.01** | +1.2 s | −0.19 | +0.35 | 24 % | −0.64 |
+| Race-file plan | moderate | +0.37 ± 0.02 | +2.5 s | +0.17 | +0.54 | 35 % | −0.37 |
+| v9 + head v5 | exact | +0.08 ± 0.01 | +0.3 s | −0.16 | +0.29 | 39 % | −0.66 |
+| v10 + head v6 | exact | +0.09 ± 0.01 | +1.1 s | −0.21 | +0.33 | 23 % | −0.65 |
+
+By track, v10 minus v9 (moderate): Melbourne −0.49, Singapore −0.15, Sakhir −0.09, Monza −0.04, Spielberg −0.01, Catalunya 0.00, Suzuka +0.18, Austin +0.45.
+
+- **No overall gain**: −0.01 places vs v9, and 0.5 s slower. The preview's gain on Sakhir and Melbourne holds for Melbourne (now ahead of TUM, −0.08) but is cancelled by Austin and Suzuka.
+- **v10 two-stops far less** (24 % vs 38 %): Austin 41 % (TUM 64 %, v9 88 %), Suzuka 30 % (v9 78 %, TUM 19 %). Losing Austin's two-stops costs 0.45 places there. Iterations 3–4 had more two-stops (43–47 %) but lower training score.
+- The new compound head adds little (−0.014 vs stored compound on held-out runs; per-driver rule −0.093).
+- Still beats the race-file plan by 0.27 under moderate tyre error, and real strategies by 0.64. SC/VSC races remain the gap (+0.35).
+
+**Why Austin dropped: training seed, not the reacting rivals.**
+- The data still favours two-stops at Austin: in the reacting-rival runs the best fixed two-stop plan beats the best one-stop by 0.69 places (19 of 20 drivers; fixed rivals 0.61, 20 of 20). Lap-to-lap noise in the runs is about the same as with fixed rivals (Austin sd 0.61 vs 0.56).
+- Retraining the same recipe with `--seed 1` and `--seed 2` (best iteration 2 each time) and replaying on the held-out stored runs: Austin minus the fixed best plan is +0.34 (seed 0), +0.06 (seed 1), +0.08 (seed 2), with two-stop shares of 44 %, 76 % and 84 %. Melbourne (+0.12 / +0.44 / +0.22) and Sakhir (+0.22 / +0.67 / +0.34) swing just as much. The overall training score barely moves (−0.215 / −0.218 / −0.257 vs fixed one-stop). So **per-track results from a single training run are not reliable**: the network trades tracks against each other from seed to seed.
+- Seed 2 has the best training score, so it was kept by the same rule as the best iteration: `pit_network_v10_rivals_seed2` + `pit_compound_head_v6_rivals_seed2`, raced on the same seeds ([table](evidence/pit_network/reacting_rivals_v10.csv)):
+
+| Reacting rivals, 8 tracks | Tyre error | Places minus TUM's VSE | Time | Green | SC/VSC | Two-stop | vs real |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **v10 seed 2 + head** | moderate | **+0.06 ± 0.01** | +0.9 s | −0.23 | +0.30 | 27 % | −0.68 |
+| v10 seed 2 + head | exact | +0.06 ± 0.02 | +0.7 s | −0.24 | +0.31 | 27 % | −0.69 |
+
+Paired, moderate: v10 seed 2 minus v9 −0.05 ± 0.01 places (+0.3 s), minus v10 seed 0 −0.04 ± 0.01, minus race-file plan −0.31 ± 0.01. By track vs v9: Melbourne −0.43, Singapore −0.23, Austin +0.12 (was +0.45), Suzuka +0.19.
+
+- Training on reacting-rival runs does help, by about 0.05 places when the rivals react, but less than the two-track preview suggested (0.23). It is the best policy so far with reacting rivals: +0.06 behind TUM's VSE, ahead in green races (−0.23), behind under SC/VSC (+0.30).
+- Austin and Suzuka stay a little worse than v9 with every seed. Melbourne is better with every seed.
+**Seed ensemble (does not help).** `integration/pit_network.py` now has `EnsembleNetwork` / `save_ensemble` (kind "ensemble", the mean of the members' predicted advantages; `load_model` and `train_compound_head.py --timing` accept it; unit test in `test_pit_network.py`). `pit_network_v10_rivals_ens3` averages seeds 0, 1 and 2, with its own head `pit_compound_head_v6_rivals_ens3`:
+
+| Reacting rivals, 8 tracks | Tyre error | Places minus TUM's VSE | Time | Green | SC/VSC | Austin | Melbourne | Suzuka |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| v10 seed 2 + head | moderate | +0.06 ± 0.01 | +0.9 s | −0.23 | +0.30 | +0.18 | −0.02 | +0.17 |
+| v10 3-seed ensemble + head | moderate | +0.09 ± 0.01 | +0.8 s | −0.22 | +0.35 | +0.36 | +0.01 | +0.18 |
+
+Paired, moderate: ensemble minus seed 2 +0.03 ± 0.01 (Austin +0.18, the rest within ±0.05); ensemble minus v9 −0.02 ± 0.01. On the stored runs the ensemble ties seed 2 overall (+0.12 vs the fixed best plan each) but is worse at Austin (+0.20 vs +0.08).
+
+- Averaging puts every track between the seeds; it does not combine each seed's best tracks. Austin is the track that depends on the seed (fewer two-stops whenever seed 0 has a say).
+- What holds for every seed and the ensemble: **Melbourne about 0.4 places better than v9, Suzuka about 0.2 worse**, everything else within ±0.1 apart from Austin.
+- **Fair summary of round 11**: training on reacting-rival runs gains 0.02–0.05 places over v9 when the rivals react (ensemble −0.02, seed 2 −0.05, seed 0 −0.01). Seed 2 + head stays the best single policy (+0.06 behind TUM's VSE, moderate tyre error), with the caveat that it was picked from three seeds.
+- Report seed spread (or several seeds) in future tables; a single training run can move a track by ±0.3 places.
+
+**Safety-car races with reacting rivals.** In the round-11 races, 57 % of races have an SC/VSC. TUM's VSE makes its first stop under SC/VSC in 19.5 % of them, v10 seed 2 in 8.7 %. Where TUM stops under SC and v10 does not (15 % of SC races), v10 finishes 1.16 places worse; that alone is 0.17 of its 0.26-place SC deficit (exact tyres). Where both stop under SC, v10 is still 0.38 worse.
+
+The round-7 test (`data_pipeline/safety_car_headroom.py`, now with `--rivals`, `--timing`, `--head`, `--suffix`) on the reacting-rival runs, against v10 seed 2 + head, held-out runs 40-49 ([table](evidence/pit_network/safety_car_headroom_rivals_v10s2.csv), [grid](evidence/pit_network/safety_car_headroom_rivals_v10s2_grid.json)):
+
+| Minus v10 seed 2 + head, SC/VSC races | Places | Time |
+|---|---:|---:|
+| Hindsight, changing only what it does on SC laps | −0.40 ± 0.04 | −3.1 s |
+| ... of which: an SC stop before its planned stop | −0.27 ± 0.04 | −1.3 s |
+| ... an SC stop after its planned stop (waiting) | −0.10 ± 0.02 | −0.9 s |
+| ... a second stop under SC | −0.06 ± 0.02 | −1.0 s |
+| Stop under SC once progress ≥ 0.2 (best on training runs) | 0.00 | 0.0 s |
+| Second stop under SC (best: ≥ 40 laps left, i.e. never) | 0.00 | 0.0 s |
+| Hold up to 1 lap for an SC | +0.05 ± 0.04 | 0.0 s |
+| SC lowers the bar to 0.5 places | +0.09 ± 0.03 | +1.2 s |
+
+- Same answer as round 7: **no blanket rule helps**, even with reacting rivals. Stopping under every early SC loses (+0.15 held-out at progress ≥ 0.1); later SCs come after the network has already stopped.
+- The headroom is real (−0.40 places in SC races, two thirds of it from taking an SC that comes before the planned stop), but it needs a selective decision: which SC to take. TUM's VSE makes that call per situation.
+- Next: a learned SC decision. (1) Upweight SC/VSC rows in training or train a separate SC head on them (no new simulation); (2) clone TUM's VSE's choice on SC laps; (3) SC-specific inputs (laps since the SC came out, rivals pitting this lap), which need new runs.
+
+### Round 12: pit loss at the current flag as an input (v11)
+
+TUM's race files already make a stop cheaper under SC/VSC (`t_pitdrive_*_sc`, `*_fcy`): green 19–26 s, SC 4–22 s, on average about 40 % cheaper (16 % at Singapore, 77 % at Spielberg). The network's `PitLoss_s` input was always the green value, with only a yes/no SC/VSC flag. New input `PitLossNow_s` = green pit loss minus the race file's SC or VSC saving (`neutral_pit_savings` in `integration/pit_network.py`; built from the race file in training, from `race.track` live; unit tests in `test_pit_network.py`, the live-equals-recorded test passes). Old networks ignore it (they keep their own input list).
+
+`pit_network_v11_pitlossnow_seed{0,1,2}` = v10's recipe with the new input, three seeds, each with its own head `pit_compound_head_v7_pitlossnow_seed{0,1,2}`, raced with reacting rivals on the round-10 seeds ([table](evidence/pit_network/reacting_rivals_v11.csv)):
+
+| Reacting rivals, moderate tyre error | Training score | Places vs TUM | Time | Green | SC/VSC | Stop under SC (exact) |
+|---|---:|---:|---:|---:|---:|---:|
+| v10 seed 0 | −0.248 | +0.10 ± 0.01 | +1.2 s | −0.19 | +0.35 | 8.6 % |
+| v10 seed 2 | −0.257 | +0.06 ± 0.01 | +0.9 s | −0.23 | +0.30 | 8.7 % |
+| v11 seed 0 | −0.224 | +0.11 ± 0.01 | +1.1 s | −0.18 | +0.35 | 8.9 % |
+| **v11 seed 1** | **−0.266** | **+0.01 ± 0.01** | **+0.2 s** | −0.24 | **+0.22** | 9.2 % |
+| v11 seed 2 | −0.179 | +0.15 ± 0.01 | +1.4 s | −0.13 | +0.39 | 7.0 % |
+| TUM's VSE | | 0 | 0 | 0 | 0 | 19.5 % |
+
+(Training score: held-out stored races, places vs the fixed one-stop, lower is better.) With exact tyres v11 seed 1 is −0.02 ± 0.01 (ahead of TUM). Paired, moderate: v11 seed 1 − v10 seed 2 −0.05 ± 0.01; − v9 −0.10 ± 0.01. Same seed: v11 s0 − v10 s0 +0.01, v11 s2 − v10 s2 +0.09.
+
+- **v11 seed 1 is the first policy level with TUM's VSE when the rivals react** (+0.01 moderate, −0.02 exact), with the smallest SC gap so far (+0.22) and +0.2 s race time.
+- **The new input is not the reason.** Averaged over seeds v11 (+0.09) is no better than v10, and the network stops under SC no more often (7–9 % for every seed, TUM 19.5 %). It could already infer the saving from the SC flag and the track's green pit loss. The missing SC stops are a decision problem, not missing information.
+- **Seed selection works**: in v10 and in v11 the seed with the best training score raced best. Training several seeds and keeping the best training score is worth about 0.05–0.1 places; report the spread (v11: +0.01 to +0.15).
+- v11 seed 1 is kept as the best policy (it also uses the more informative input). Next for SC: a learned SC decision (upweight SC rows / SC head / clone TUM on SC laps), see above.
+
+### Round 13: safety-car laps weighted up in training (v12)
+
+Option 1 from round 11: SC/VSC rows are rare in the training data, so the network might be ignoring them. New option `--sc-weight W` in `train_two_stop_network.py` repeats every SC/VSC training row W times (validation rows are not repeated); otherwise v11's recipe (same inputs, moderate tyre error, reacting-rival runs). `pit_network_v12_scw{5,10}_seed{0,1,2}`; the seed with the best training score (W = 5, seed 1) got its head `pit_compound_head_v8_w5s1` and was raced ([table](evidence/pit_network/reacting_rivals_v12.csv)).
+
+Replay on held-out stored runs (exact tyres, places vs the fixed best plan, lower is better, mean of three seeds):
+
+| Weight | Training score | Stop under SC (replay) | SC races | Green races | All |
+|---|---:|---:|---:|---:|---:|
+| 1 (v11) | −0.223 | 4.9 % | +0.05 | +0.18 | +0.13 |
+| 5 | −0.211 | 14.2 % | +0.11 | +0.16 | +0.14 |
+| 10 | −0.213 | 15.4 % | +0.11 | +0.13 | +0.12 |
+
+Raced with reacting rivals (places vs TUM's VSE):
+
+| | Exact | Moderate | Time (moderate) | Green | SC/VSC | Stop under SC (race) | Two-stop |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v11 seed 1 | −0.02 ± 0.01 | +0.01 ± 0.01 | +0.2 s | −0.24 | +0.22 | 8.8–9.2 % | 39 % |
+| v12 W5 seed 1 | −0.03 ± 0.01 | +0.00 ± 0.01 | +0.5 s | −0.28 | +0.24 | 9.0–9.6 % | 35 % |
+
+Paired v12 − v11: −0.01 ± 0.01 places with both tyre settings, +0.2 s.
+
+- **Weighting changes the replay behaviour but not the race result.** On the stored runs the network stops under SC about three times as often, yet SC races get worse (+0.05 → +0.11): the early SC stops push it into a second stop that costs the saving back. In full races the SC stop rate does not move at all (9 %).
+- **v12 W5 seed 1 is level with v11 seed 1** (the gains are in green races, within seed noise). Neither weight beats v11 on average.
+- **Conclusion for SC:** the gap to TUM is not the network ignoring rare SC rows. Pitting under every SC is not right either; the network cannot tell which SC stops pay off. Remaining options: learn from TUM's decisions on SC laps (needs recorded TUM decisions, a few hours of simulation), or new SC inputs (laps since the SC came out, rivals that just pitted; needs a new ~28 h batch).
+
+### Round 14: the live safety-car flag (bug fix)
+
+Found while building a "TUM decides on SC laps" hybrid for option 3 (learn from TUM). The simulator writes the flag of lap L (`race.flagstates[L]`) only after the strategy decisions of lap L (`Race.__handle_vse` runs before the FCY handling sets it). The training rows are recorded after the race (`integration/situations.py`), so their SC/VSC laps carry the real flag; but `NetworkVSE` read `flagstates[L]` while deciding and **always saw "G"**. Every race evaluation of rounds 1–13 had a network that was never told a safety car was out (the flag one-hot and, since round 12, `PitLossNow_s`). The existing live-equals-recorded test used a race without an SC on the decision laps.
+
+Fix: `NetworkVSE.decide_pitstop` takes the flag from the driver's active FCY phase (`fcy_types`, what TUM's VSE uses) while deciding; after the race `situation()` still reads `flagstates`. New test `test_live_flag_under_safety_car_equals_the_recorded_one` (seed 5, SC on laps 45–51) fails on the old code and passes now. No network was retrained.
+
+Also new: race policy `network_head_tumsc` (`evaluate_pit_network.py`; `NetworkVSE(tum_when_neutral=True)`): the driver is "supervised" in TUM's VSE and on SC/VSC laps (fewer than two stops, before the last lap) does what TUM decides; the network decides every other lap.
+
+Reacting rivals, same seeds as round 10 ([table](evidence/pit_network/reacting_rivals_flagfix.csv)); places vs TUM's VSE, lower is better:
+
+| | Exact | Moderate | Time (moderate) | Green | SC/VSC (moderate) | Stop under SC (exact) | Two-stop | vs real (moderate) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| v11 seed 1, before fix | −0.02 | +0.01 | +0.2 s | −0.24 | +0.22 | 9.2 % | 39 % | −0.74 |
+| **v11 seed 1, flag fix** | **−0.28** | **−0.24** | **−1.6 s** | −0.24 | **−0.25** | 20.4 % | 44 % | −0.99 |
+| v12 SC ×5 seed 1, before fix | −0.03 | +0.00 | +0.5 s | −0.28 | +0.24 | 9.0 % | 35 % | −0.74 |
+| **v12 SC ×5 seed 1, flag fix** | **−0.29** | **−0.26** | **−1.4 s** | −0.28 | **−0.23** | 22.6 % | 41 % | −1.00 |
+| hybrid (v12 + TUM on SC laps) | −0.19 | −0.16 | −0.7 s | −0.28 | −0.06 | 16.7 % | 37 % | −0.90 |
+| TUM's VSE | 0 | 0 | 0 | 0 | 0 | 19.5 % | 24 % | |
+
+All ± 0.01. Paired: fix − before −0.26 ± 0.01 (v11 and v12, both tyre settings), entirely in SC/VSC races (−0.47; green ±0.00), every track better (−0.11 to −0.42). v12 − v11 (both fixed) −0.01 ± 0.01. Hybrid − v12 fixed +0.10 ± 0.01 (SC races +0.18).
+
+- **The SC gap of rounds 1–13 was this bug, not a learning problem.** With the flag the network stops under SC/VSC as often as TUM (20–23 % vs 19.5 %) and wins the SC races by about 0.25 places.
+- **Best result so far: about 0.25 places ahead of TUM's VSE with reacting rivals and realistic tyre errors**, 1.4–1.6 s faster per race, about 1.0 place ahead of the real 2019 strategies; ahead on seven tracks, level at Monza.
+- **Round 13's weighting adds nothing** (v12 = v11 once both see the flag); its replay gain came from the recorded flags.
+- **Copying TUM's SC calls would make it worse** (hybrid +0.18 in SC races), so option 3 is dropped.
+- **Earlier race tables (rounds 1–13) understate every network** in SC races; the training labels are unaffected (replays use the recorded flags). The tables the write-up uses are re-raced below.
+- **Own phase, not the leader's.** The leader's FCY phase equals the recorded flag on every lap (measured on 40 seeds each at Spielberg, Monza and Melbourne, every lap of the races with an SC/VSC: 100 % vs 98 % for the driver's own phase, which differs for lapped cars), but raced it is 0.07 ± 0.00 worse (v12, exact: −0.22 vs −0.29; SC races +0.13): the simulator charges the cheap SC/VSC pit stop by the driver's own phase (`Race` pit-loss code, `idxs_act_phase[idx]`). The adapter keeps the driver's own phase. The hybrid also gates on the driver's own phase.
+- The races are deterministic: v11 seed 1 raced twice with the same code gives byte-identical `runs.csv`.
+- Also fixed: the race and data scripts started 28 workers by default, about 1 GB each; with other programs open Windows then failed to load TensorFlow in some workers ("paging file too small") and the run died. `--jobs` now defaults to 0 = as many as fit in free memory (`integration/workers.py`).
+
+#### Round 14 tables: every write-up table re-raced with the fix
+
+Same networks, heads, tracks, policies and seeds as the original folders (`integration/output/refix_races.sh`, folders named `…fix…`); TUM, the race-file plan and the real strategies are unchanged. Places vs TUM's VSE, lower is better, all ± 0.01 (hidden tracks ± 0.02).
+
+Fixed rivals, eight tracks ([table](evidence/pit_network/eight_tracks_fix.csv); before: [eight_tracks.csv](evidence/pit_network/eight_tracks.csv)):
+
+| | Exact, before → fixed | Moderate, before → fixed | SC/VSC (moderate, fixed) | vs real (moderate, fixed) |
+|---|---:|---:|---:|---:|
+| v8 (exact tyres) | −0.11 → −0.31 | +0.50 → +0.31 | +0.34 | −0.30 |
+| **v9 (robust)** | −0.04 → **−0.24** | −0.01 → **−0.20** | −0.19 | −0.82 |
+| race-file plan | −0.07 | +0.27 | +0.40 | −0.34 |
+
+v9 − plan (moderate) −0.47 ± 0.01 (before −0.28); v9 − v8 (moderate) −0.51.
+
+Reacting rivals ([table](evidence/pit_network/reacting_rivals_fix.csv)):
+
+| | Exact, before → fixed | Moderate, before → fixed | Time (moderate, fixed) | Green | SC/VSC | Stop under SC (exact, fixed) | vs real |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v9 | +0.08 → −0.15 | +0.11 → −0.12 | −1.1 s | −0.14 | −0.10 | 16.8 % | −0.87 |
+| v10 seed 2 | +0.06 → −0.26 | +0.06 → −0.24 | −1.2 s | −0.23 | −0.25 | 19.6 % | −0.99 |
+| v11 seed 1 | −0.02 → −0.28 | +0.01 → −0.24 | −1.6 s | −0.24 | −0.25 | 20.4 % | −0.99 |
+| **v12 SC ×5 seed 1** | −0.03 → **−0.29** | +0.00 → **−0.26** | −1.4 s | −0.28 | −0.23 | 22.6 % | −1.00 |
+| race-file plan | +0.00 | +0.37 | +2.5 s | +0.17 | +0.54 | | −0.37 |
+
+v12 − v9 −0.13 ± 0.01 (moderate): training on reacting-rival runs is worth about 0.12 places. v12 − v11 −0.01 ± 0.01. v12 − plan −0.63 ± 0.01.
+
+Hidden tracks, fixed rivals ([table](evidence/pit_network/leave_one_track_out_eight_fix.csv); before: [leave_one_track_out_eight.csv](evidence/pit_network/leave_one_track_out_eight.csv)):
+
+| Moderate tyre error | Before | Fixed |
+|---|---:|---:|
+| seen v9 | −0.01 | −0.20 |
+| hidden of 8 | +1.28 | +0.84 (Singapore +4.75; other seven about +0.28, before about +0.60) |
+| hidden of 8 + limits | +0.30 | **+0.18** |
+| hidden of 5 | +0.71 | +0.45 |
+| race-file plan | +0.27 | +0.27 |
+
+Hidden of 8 + limits − plan −0.09 ± 0.01 (before +0.03): with the fix the limited hidden-track network is slightly better than the race-file plan, but still behind TUM. Hidden of 8 − hidden of 5 is −0.23 without Singapore (before −0.14): seven training tracks beat four or five on six of eight hidden tracks, not at Austin (+0.17) or Singapore (+4.72).
+
+What the fix is worth, paired race by race on the same seeds ([fixed rivals](evidence/pit_network/flagfix_effect_fixed_rivals.csv), [reacting rivals](evidence/pit_network/flagfix_effect_reacting_rivals.csv)):
+
+| Fixed − before, places | Rivals | Exact | Moderate | Green | SC/VSC (moderate) | Time (moderate) |
+|---|---|---:|---:|---:|---:|---:|
+| v8 | fixed | −0.20 | −0.19 | +0.00 | −0.35 | −1.4 s |
+| v9 | fixed | −0.19 | −0.20 | +0.00 | −0.36 | −1.6 s |
+| v9 | reacting | −0.23 | −0.23 | +0.00 | −0.42 | −1.6 s |
+| v10 seed 2 | reacting | −0.32 | −0.30 | +0.00 | −0.55 | −2.0 s |
+
+All ± 0.01; every track better for every network. Green races are identical race by race, so the fix changes nothing outside SC/VSC laps. Rebuilding the old leave-one-out table from the old folders with the same `compare_policies.py` command reproduces it exactly. The round 8 five-track tables (v4–v7 seen, wrong tyre model) were not re-raced.
+
+#### Step-9 model comparison re-raced with the fix (2026-12-02)
+
+`notebooks/4_9_model_comparison.ipynb`, Part B was raced on 2026-11-20, before the fix. Same exported models (`integration/models/compare_*.npz`), head v4, seeds and fixed rivals; now with exact and moderate tyre error (`integration/output/compare_fix_races.sh`, folders `compare_*fix_{exact,moderate}_mc100`, 45 min). Part A (replay) is unaffected. Places vs TUM's VSE:
+
+| Model | Before fix (exact) | Fix, exact | Fix, SC/VSC races | Fix, moderate |
+|---|---:|---:|---:|---:|
+| Gradient boosting | −0.02 | **−0.25** | −0.25 | +0.37 |
+| MLP (retrained in the notebook) | −0.02 | −0.22 | −0.21 | +0.45 |
+| Random forest | −0.07 | −0.21 | −0.16 | +0.48 |
+| Decision tree | +0.03 | −0.11 | −0.06 | +0.41 |
+| Logistic regression | +0.52 | +0.18 | +0.09 | +0.84 |
+| v9 robust (reference) | | −0.23 | −0.22 | −0.20 |
+
+All ± 0.02–0.04. Fix − before: green exactly 0.00, SC/VSC −0.23 to −0.60. Gradient boosting − MLP −0.03 (p 0.02) exact, −0.08 (p 0.009) moderate; random forest = MLP. Every step-9 model is exact-trained and loses to TUM with moderate tyre error, while v9 (moderate-trained MLP) stays at −0.20: the training on tyre error matters more than the model family. Tables: `notebooks/output/model_comparison/simulator_vs_tum_fix.csv`, `flagfix_effect_model_comparison.csv`.
+
+Robust step-9 models (notebook Part C, 2026-12-02): gradient boosting and the MLP retrained with moderate tyre errors (tyre inputs from a wrong tyre model per run, as v9; same 3-round protocol), head v5 robust, models `compare_{gradient_boosting,mlp}_moderate.npz`, runs `compare_*_moderatefix_{exact,moderate}_mc100`. Vs TUM, exact / moderate: gradient boosting −0.24 / −0.18, MLP −0.23 / −0.21, v9 −0.23 / −0.20 (all ± 0.02). Gradient boosting − MLP +0.03 (p 0.06) moderate, −0.01 exact; both level with v9; robust − exact-trained −0.55 (GB) and −0.66 (MLP) under moderate error, ±0.01 with exact tyres. So with robust training the model family makes no difference; the MLP stays the choice. Tables `simulator_vs_tum_robust.csv`, `head_to_head_robust.csv`.
+
+
 ## Next
 
-1. Training runs with reacting rivals: two-stop and compound runs with TUM's VSE for every other driver (`two_stop_generator.py` and `compound_runs.py` need the same `--rivals tum` option), then retrain the robust network and race it with reacting rivals. At 1.4 times the simulation cost, about 2.2 hours per track (roughly 18 hours for all eight). The SC/VSC races are where every policy still loses to TUM's VSE (Melbourne, Monza, Spielberg, and now Sakhir). Keep a race-file-plan baseline and the tyre-error rows in every table.
-2. If a track has to be raced without runs: the race-file plan, not the network (round 9: the hidden-track network with limits only matches it).
+1. ~~Training runs with reacting rivals~~ done (rounds 10–11). ~~SC/VSC races~~ explained and fixed (round 14: the live flag). Keep a race-file-plan baseline and the tyre-error rows in every table.
+2. If a track has to be raced without runs: the hidden-track network with plausibility limits (round 14: +0.18 vs TUM, 0.09 ahead of the race-file plan; before the fix it only matched the plan). Both stay behind TUM's VSE.
 3. More tracks only if they widen the input range (a high-pit-loss track like Singapore, a low-wear one like Melbourne). Round 9 shows three more tracks of similar character do not produce transfer.
-4. Seminar write-up: the robust network is level with TUM's VSE on eight tracks with realistic tyre uncertainty and fixed rivals, and 0.11 places behind it when the rivals react. In both cases it beats the real 2019 strategies by about 0.6 places and every exact-tyre policy, but it does not transfer to tracks without their own runs.
+4. Seminar write-up (after round 14): with realistic tyre uncertainty the robust network is about 0.20 places ahead of TUM's VSE on eight tracks with fixed rivals, and about 0.25 ahead (v11/v12, 1.4–1.6 s faster per race) when the rivals react through TUM's VSE; it wins the SC/VSC races too and beats the real 2019 strategies by 0.8–1.0 places and the race-file plan by about 0.5–0.6. It does not reach TUM on tracks without their own runs (hidden of 8 + limits +0.18, slightly ahead of the race-file plan). Every earlier table (rounds 1–13) was raced with the green-flag bug.
 
 ## Reproduce
 
@@ -650,4 +884,21 @@ What this shows:
 .venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v9_robust_eight.npz --compound-head integration/models/pit_compound_head_v5_robust.npz --tracks $T --policies network_head race_file_plan --rivals tum --tyre-error moderate --out integration/output/evaluation/rivals_v9_moderate_mc100
 .venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v8_eight_tracks.npz --compound-head integration/models/pit_compound_head_v4.npz --tracks $T --policies network_head --rivals tum --out integration/output/evaluation/rivals_v8_exact_mc100
 .venv-data/Scripts/python.exe data_pipeline/compare_policies.py --base rivals_v9_exact_mc100:tum --real rivals_v9_exact_mc100:real --policy v8=rivals_v8_exact_mc100:network_head --policy v9=rivals_v9_exact_mc100:network_head rivals_v9_moderate_mc100:network_head --policy plan=rivals_v9_exact_mc100:race_file_plan rivals_v9_moderate_mc100:race_file_plan --diff v9-plan v9-v8 --out notes/evidence/pit_network/reacting_rivals.csv
+# round 10 preview (Sakhir + Melbourne); R = rivals (two_stop_rivals_tum) or fixed (two_stop), E = exact, moderate
+bash integration/output/rivals_runs.sh                                                # the batch; resumes, skips finished drivers
+.venv-train/Scripts/python.exe data_pipeline/train_two_stop_network.py --tracks Sakhir Melbourne --start integration/models/pit_network_v1.npz --compounds stored --iterations 4 --tyre-error moderate --rivals tum --name pit_network_v10p_rivals_two   # --rivals real --name pit_network_v10p_fixed_two
+.venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v10p_R_two.npz --compound-head integration/models/pit_compound_head_v5_robust.npz --tracks Sakhir Melbourne --policies network_head --rivals tum --tyre-error E --out integration/output/evaluation/preview_R_E_mc100
+.venv-data/Scripts/python.exe data_pipeline/compare_policies.py --tracks Sakhir Melbourne --base rivals_v9_exact_mc100:tum --real rivals_v9_exact_mc100:real --policy v9=rivals_v9_exact_mc100:network_head rivals_v9_moderate_mc100:network_head --policy fixed2=preview_fixed_exact_mc100:network_head preview_fixed_moderate_mc100:network_head --policy rivals2=preview_rivals_exact_mc100:network_head preview_rivals_moderate_mc100:network_head --policy plan=rivals_v9_exact_mc100:race_file_plan rivals_v9_moderate_mc100:race_file_plan --diff rivals2-fixed2 rivals2-v9 rivals2-plan --out notes/evidence/pit_network/reacting_rivals_preview.csv
+# round 13 (SC weighting); W = 5, 10; S = 0, 1, 2 (batch: bash integration/output/sc_weight_train.sh; race: bash integration/output/v12_race.sh w5s1 pit_network_v12_scw5_seed1)
+.venv-train/Scripts/python.exe data_pipeline/train_two_stop_network.py --tracks $T --start integration/models/pit_network_v1.npz --compounds stored --tyre-error moderate --rivals tum --seed S --sc-weight W --name pit_network_v12_scwW_seedS
+.venv-data/Scripts/python.exe data_pipeline/compare_policies.py --base rivals_v9_exact_mc100:tum --real rivals_v9_exact_mc100:real --policy v11s1=rivals_v11s1_exact_mc100:network_head rivals_v11s1_moderate_mc100:network_head --policy v12w5s1=rivals_v12w5s1_exact_mc100:network_head rivals_v12w5s1_moderate_mc100:network_head --diff v12w5s1-v11s1 --out notes/evidence/pit_network/reacting_rivals_v12.csv
+# round 14 (flag fix): bash integration/output/flagfix_races.sh (races v11 s1, v12 w5 s1 and the hybrid, exact and moderate, 14 workers)
+.venv-tum/Scripts/python.exe integration/evaluate_pit_network.py --model integration/models/pit_network_v12_scw5_seed1.npz --compound-head integration/models/pit_compound_head_v8_w5s1.npz --tracks $T --policies network_head_tumsc --runs 100 --jobs 14 --tyre-error LEVEL --rivals tum --out integration/output/evaluation/rivals_v12w5s1tumsc_LEVEL_mc100
+# round 14 tables (live flag fix): bash integration/output/refix_races.sh (resumes; builds every …fix… folder), then compare_policies.py as above with the fix folders
+# for the network rows (baselines stay the original folders):
+#   eight_tracks_fix.csv: v8=eight_v8fix_*, v9=eight_v9fix_*, plan; --diff v9-v8 v9-plan
+#   reacting_rivals_fix.csv: v9, v10s2, v11s1, v12w5s1 = rivals_*fix_*, plan; --diff v12w5s1-v9 v12w5s1-v11s1 v12w5s1-plan
+#   leave_one_track_out_eight_fix.csv: seen_v9=eight_v9fix_*, hidden_of_8=loo8fix_robust_*, hidden_of_8_limited=loo8fix_limited_*,
+#     hidden_of_5=loofix_robust_* + new_tracks_unseen_v7fix_*, plan; --diff hidden_of_8-hidden_of_5 hidden_of_8_limited-plan
+#   flagfix_effect_fixed_rivals.csv / flagfix_effect_reacting_rivals.csv: X_before = old folder, X_fix = fix folder; --diff X_fix-X_before
 ```

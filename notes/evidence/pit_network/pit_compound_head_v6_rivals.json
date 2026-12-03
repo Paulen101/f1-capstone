@@ -1,0 +1,579 @@
+{
+ "Name": "pit_compound_head_v6_rivals",
+ "Timing": "integration\\models\\pit_network_v10_rivals.npz",
+ "Rows": {
+  "Train": 316732,
+  "Val": 82800
+ },
+ "Epochs": 40,
+ "Policies": [
+  {
+   "Policy": "v4 (stored compound)",
+   "OtherCompoundShare": 0.0,
+   "TwoStopShare": 0.320625,
+   "Vs v4": {
+    "all": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 1600
+    },
+    "Austin": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Catalunya": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Melbourne": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Monza": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Sakhir": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Singapore": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Spielberg": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Suzuka": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    }
+   },
+   "OtherByTrack": {
+    "all": 0.0,
+    "Austin": 0.0,
+    "Catalunya": 0.0,
+    "Melbourne": 0.0,
+    "Monza": 0.0,
+    "Sakhir": 0.0,
+    "Singapore": 0.0,
+    "Spielberg": 0.0,
+    "Suzuka": 0.0
+   }
+  },
+  {
+   "Policy": "v4 + per-driver rule",
+   "OtherCompoundShare": 0.335625,
+   "TwoStopShare": 0.235,
+   "Vs v4": {
+    "all": {
+     "PosDiff": -0.09307065217391304,
+     "PosDiff_SE": 0.014610931323389212,
+     "TimeDiff_s": -0.8498317107093166,
+     "TimeDiff_s_SE": 0.12222132296035917,
+     "Runs": 1600
+    },
+    "Austin": {
+     "PosDiff": 0.05434782608695652,
+     "PosDiff_SE": 0.032449918345284906,
+     "TimeDiff_s": 0.31191304347823523,
+     "TimeDiff_s_SE": 0.15617966267729702,
+     "Runs": 200
+    },
+    "Catalunya": {
+     "PosDiff": -0.15760869565217392,
+     "PosDiff_SE": 0.04305860371984781,
+     "TimeDiff_s": -1.3360173410404694,
+     "TimeDiff_s_SE": 0.345549690812589,
+     "Runs": 200
+    },
+    "Melbourne": {
+     "PosDiff": -0.33152173913043476,
+     "PosDiff_SE": 0.0613601025552089,
+     "TimeDiff_s": -2.79599999999997,
+     "TimeDiff_s_SE": 0.426185301100495,
+     "Runs": 200
+    },
+    "Monza": {
+     "PosDiff": -0.08152173913043478,
+     "PosDiff_SE": 0.03167212469674233,
+     "TimeDiff_s": -0.8176704545454434,
+     "TimeDiff_s_SE": 0.49449381776519485,
+     "Runs": 200
+    },
+    "Sakhir": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Singapore": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": -0.051239130434781975,
+     "TimeDiff_s_SE": 0.039150966967478856,
+     "Runs": 200
+    },
+    "Spielberg": {
+     "PosDiff": -0.20108695652173914,
+     "PosDiff_SE": 0.05704152457047044,
+     "TimeDiff_s": -2.472604519773995,
+     "TimeDiff_s_SE": 0.47902506843472403,
+     "Runs": 200
+    },
+    "Suzuka": {
+     "PosDiff": -0.02717391304347826,
+     "PosDiff_SE": 0.04651815022027777,
+     "TimeDiff_s": 0.22174725274724372,
+     "TimeDiff_s_SE": 0.35497834567655867,
+     "Runs": 200
+    }
+   },
+   "OtherByTrack": {
+    "all": 0.335625,
+    "Austin": 0.1,
+    "Catalunya": 0.195,
+    "Melbourne": 0.38,
+    "Monza": 0.82,
+    "Sakhir": 0.0,
+    "Singapore": 0.045,
+    "Spielberg": 0.86,
+    "Suzuka": 0.285
+   }
+  },
+  {
+   "Policy": "v4 + head",
+   "OtherCompoundShare": 0.171875,
+   "TwoStopShare": 0.288125,
+   "Vs v4": {
+    "all": {
+     "PosDiff": -0.01358695652173913,
+     "PosDiff_SE": 0.01052202613113948,
+     "TimeDiff_s": -0.22913121546961085,
+     "TimeDiff_s_SE": 0.07500083885245093,
+     "Runs": 1600
+    },
+    "Austin": {
+     "PosDiff": 0.021739130434782608,
+     "PosDiff_SE": 0.021739130434782608,
+     "TimeDiff_s": 0.23053551912568362,
+     "TimeDiff_s_SE": 0.13643847800882264,
+     "Runs": 200
+    },
+    "Catalunya": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.01334876749845192,
+     "TimeDiff_s": -0.15542541436463872,
+     "TimeDiff_s_SE": 0.16347149982068981,
+     "Runs": 200
+    },
+    "Melbourne": {
+     "PosDiff": -0.07065217391304347,
+     "PosDiff_SE": 0.07107127556109794,
+     "TimeDiff_s": -1.0200804597701183,
+     "TimeDiff_s_SE": 0.4867631121153723,
+     "Runs": 200
+    },
+    "Monza": {
+     "PosDiff": -0.05434782608695652,
+     "PosDiff_SE": 0.026393522181781752,
+     "TimeDiff_s": -0.26830681818180646,
+     "TimeDiff_s_SE": 0.11376817529003821,
+     "Runs": 200
+    },
+    "Sakhir": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Singapore": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Spielberg": {
+     "PosDiff": -0.021739130434782608,
+     "PosDiff_SE": 0.0188094850959653,
+     "TimeDiff_s": -0.5906483516483394,
+     "TimeDiff_s_SE": 0.21142109370325907,
+     "Runs": 200
+    },
+    "Suzuka": {
+     "PosDiff": 0.016304347826086956,
+     "PosDiff_SE": 0.018034086871161564,
+     "TimeDiff_s": -0.0740434782608734,
+     "TimeDiff_s_SE": 0.18038901675086433,
+     "Runs": 200
+    }
+   },
+   "OtherByTrack": {
+    "all": 0.171875,
+    "Austin": 0.025,
+    "Catalunya": 0.055,
+    "Melbourne": 0.355,
+    "Monza": 0.54,
+    "Sakhir": 0.0,
+    "Singapore": 0.02,
+    "Spielberg": 0.325,
+    "Suzuka": 0.055
+   }
+  },
+  {
+   "Policy": "v4 + hindsight compound",
+   "OtherCompoundShare": 0.221875,
+   "TwoStopShare": 0.270625,
+   "Vs v4": {
+    "all": {
+     "PosDiff": -0.12432065217391304,
+     "PosDiff_SE": 0.013181888107037264,
+     "TimeDiff_s": -1.1869636737491425,
+     "TimeDiff_s_SE": 0.11283838023725062,
+     "Runs": 1600
+    },
+    "Austin": {
+     "PosDiff": -0.005434782608695652,
+     "PosDiff_SE": 0.005434782608695652,
+     "TimeDiff_s": -0.05362500000000597,
+     "TimeDiff_s_SE": 0.03157369142450616,
+     "Runs": 200
+    },
+    "Catalunya": {
+     "PosDiff": -0.16847826086956522,
+     "PosDiff_SE": 0.041423204339076675,
+     "TimeDiff_s": -1.4970847457627243,
+     "TimeDiff_s_SE": 0.31968660519863434,
+     "Runs": 200
+    },
+    "Melbourne": {
+     "PosDiff": -0.3532608695652174,
+     "PosDiff_SE": 0.0611809716628038,
+     "TimeDiff_s": -3.2006043956043717,
+     "TimeDiff_s_SE": 0.4119173370767935,
+     "Runs": 200
+    },
+    "Monza": {
+     "PosDiff": -0.13043478260869565,
+     "PosDiff_SE": 0.030278252053904157,
+     "TimeDiff_s": -1.2865494505494508,
+     "TimeDiff_s_SE": 0.4810276879820899,
+     "Runs": 200
+    },
+    "Sakhir": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": 0.0,
+     "TimeDiff_s_SE": 0.0,
+     "Runs": 200
+    },
+    "Singapore": {
+     "PosDiff": 0.0,
+     "PosDiff_SE": 0.0,
+     "TimeDiff_s": -0.051239130434781975,
+     "TimeDiff_s_SE": 0.039150966967478856,
+     "Runs": 200
+    },
+    "Spielberg": {
+     "PosDiff": -0.22282608695652173,
+     "PosDiff_SE": 0.05500170909102437,
+     "TimeDiff_s": -2.532890710382505,
+     "TimeDiff_s_SE": 0.4560000522077473,
+     "Runs": 200
+    },
+    "Suzuka": {
+     "PosDiff": -0.11413043478260869,
+     "PosDiff_SE": 0.03385926601614704,
+     "TimeDiff_s": -0.9143169398907187,
+     "TimeDiff_s_SE": 0.23528497317886868,
+     "Runs": 200
+    }
+   },
+   "OtherByTrack": {
+    "all": 0.221875,
+    "Austin": 0.025,
+    "Catalunya": 0.155,
+    "Melbourne": 0.395,
+    "Monza": 0.585,
+    "Sakhir": 0.0,
+    "Singapore": 0.01,
+    "Spielberg": 0.495,
+    "Suzuka": 0.11
+   }
+  },
+  {
+   "Policy": "v5",
+   "OtherCompoundShare": 0.340625,
+   "TwoStopShare": 0.125625,
+   "Vs v4": {
+    "all": {
+     "PosDiff": 1.908288043478261,
+     "PosDiff_SE": 0.0782272097957511,
+     "TimeDiff_s": 13.626184279476005,
+     "TimeDiff_s_SE": 0.6431318101013402,
+     "Runs": 1600
+    },
+    "Austin": {
+     "PosDiff": 1.7934782608695652,
+     "PosDiff_SE": 0.18026209221846662,
+     "TimeDiff_s": 20.552891156462632,
+     "TimeDiff_s_SE": 1.98031396862359,
+     "Runs": 200
+    },
+    "Catalunya": {
+     "PosDiff": 1.5380434782608696,
+     "PosDiff_SE": 0.19048194615751843,
+     "TimeDiff_s": 14.174121212121195,
+     "TimeDiff_s_SE": 1.4143634368621565,
+     "Runs": 200
+    },
+    "Melbourne": {
+     "PosDiff": 1.2826086956521738,
+     "PosDiff_SE": 0.20077247084863956,
+     "TimeDiff_s": 8.944109677419375,
+     "TimeDiff_s_SE": 1.4957401484165103,
+     "Runs": 200
+    },
+    "Monza": {
+     "PosDiff": 0.2717391304347826,
+     "PosDiff_SE": 0.09935839602770394,
+     "TimeDiff_s": 2.2454335260115608,
+     "TimeDiff_s_SE": 0.587183755468445,
+     "Runs": 200
+    },
+    "Sakhir": {
+     "PosDiff": 4.168478260869565,
+     "PosDiff_SE": 0.25161495336380074,
+     "TimeDiff_s": 30.054977528089918,
+     "TimeDiff_s_SE": 2.7193256122593517,
+     "Runs": 200
+    },
+    "Singapore": {
+     "PosDiff": 3.407608695652174,
+     "PosDiff_SE": 0.23097799882589637,
+     "TimeDiff_s": 28.159893939393946,
+     "TimeDiff_s_SE": 2.1879454690862037,
+     "Runs": 200
+    },
+    "Spielberg": {
+     "PosDiff": 0.02717391304347826,
+     "PosDiff_SE": 0.07369360568094072,
+     "TimeDiff_s": 0.3429152542373493,
+     "TimeDiff_s_SE": 0.503371129378878,
+     "Runs": 200
+    },
+    "Suzuka": {
+     "PosDiff": 2.777173913043478,
+     "PosDiff_SE": 0.2668565267506311,
+     "TimeDiff_s": 17.730214285714307,
+     "TimeDiff_s_SE": 2.1789528377279623,
+     "Runs": 200
+    }
+   },
+   "OtherByTrack": {
+    "all": 0.340625,
+    "Austin": 0.18,
+    "Catalunya": 0.425,
+    "Melbourne": 0.485,
+    "Monza": 0.645,
+    "Sakhir": 0.1,
+    "Singapore": 0.135,
+    "Spielberg": 0.35,
+    "Suzuka": 0.405
+   }
+  }
+ ],
+ "PerDriverRule": {
+  "Austin ALB": true,
+  "Austin BOT": false,
+  "Austin GAS": false,
+  "Austin GIO": false,
+  "Austin GRO": false,
+  "Austin HAM": false,
+  "Austin HUL": false,
+  "Austin KUB": false,
+  "Austin KVY": false,
+  "Austin LEC": false,
+  "Austin MAG": false,
+  "Austin NOR": false,
+  "Austin PER": false,
+  "Austin RAI": false,
+  "Austin RIC": false,
+  "Austin RUS": false,
+  "Austin SAI": false,
+  "Austin STR": false,
+  "Austin VER": false,
+  "Austin VET": true,
+  "Catalunya ALB": false,
+  "Catalunya BOT": false,
+  "Catalunya GAS": false,
+  "Catalunya GIO": true,
+  "Catalunya GRO": false,
+  "Catalunya HAM": false,
+  "Catalunya HUL": false,
+  "Catalunya KUB": false,
+  "Catalunya KVY": false,
+  "Catalunya LEC": true,
+  "Catalunya MAG": false,
+  "Catalunya NOR": false,
+  "Catalunya PER": false,
+  "Catalunya RAI": true,
+  "Catalunya RIC": true,
+  "Catalunya RUS": false,
+  "Catalunya SAI": false,
+  "Catalunya STR": false,
+  "Catalunya VER": false,
+  "Catalunya VET": false,
+  "Melbourne ALB": false,
+  "Melbourne BOT": false,
+  "Melbourne GAS": false,
+  "Melbourne GIO": false,
+  "Melbourne GRO": false,
+  "Melbourne HAM": false,
+  "Melbourne HUL": true,
+  "Melbourne KUB": true,
+  "Melbourne KVY": true,
+  "Melbourne LEC": true,
+  "Melbourne MAG": false,
+  "Melbourne NOR": true,
+  "Melbourne PER": true,
+  "Melbourne RAI": false,
+  "Melbourne RIC": true,
+  "Melbourne RUS": false,
+  "Melbourne SAI": false,
+  "Melbourne STR": true,
+  "Melbourne VER": false,
+  "Melbourne VET": false,
+  "Monza ALB": true,
+  "Monza BOT": true,
+  "Monza GAS": true,
+  "Monza GIO": true,
+  "Monza GRO": true,
+  "Monza HAM": true,
+  "Monza HUL": true,
+  "Monza KUB": true,
+  "Monza KVY": false,
+  "Monza LEC": true,
+  "Monza MAG": true,
+  "Monza NOR": true,
+  "Monza PER": false,
+  "Monza RAI": true,
+  "Monza RIC": true,
+  "Monza RUS": true,
+  "Monza SAI": true,
+  "Monza STR": true,
+  "Monza VER": true,
+  "Monza VET": false,
+  "Sakhir ALB": false,
+  "Sakhir BOT": false,
+  "Sakhir GAS": false,
+  "Sakhir GIO": false,
+  "Sakhir GRO": false,
+  "Sakhir HAM": false,
+  "Sakhir HUL": false,
+  "Sakhir KUB": false,
+  "Sakhir KVY": false,
+  "Sakhir LEC": false,
+  "Sakhir MAG": false,
+  "Sakhir NOR": false,
+  "Sakhir PER": false,
+  "Sakhir RAI": false,
+  "Sakhir RIC": false,
+  "Sakhir RUS": false,
+  "Sakhir SAI": false,
+  "Sakhir STR": false,
+  "Sakhir VER": false,
+  "Sakhir VET": false,
+  "Singapore ALB": false,
+  "Singapore BOT": false,
+  "Singapore GAS": true,
+  "Singapore GIO": false,
+  "Singapore GRO": false,
+  "Singapore HAM": false,
+  "Singapore HUL": false,
+  "Singapore KUB": false,
+  "Singapore KVY": false,
+  "Singapore LEC": false,
+  "Singapore MAG": false,
+  "Singapore NOR": false,
+  "Singapore PER": false,
+  "Singapore RAI": false,
+  "Singapore RIC": false,
+  "Singapore RUS": false,
+  "Singapore SAI": false,
+  "Singapore STR": false,
+  "Singapore VER": false,
+  "Singapore VET": false,
+  "Spielberg ALB": true,
+  "Spielberg BOT": true,
+  "Spielberg GAS": false,
+  "Spielberg GIO": true,
+  "Spielberg GRO": true,
+  "Spielberg HAM": true,
+  "Spielberg HUL": true,
+  "Spielberg KUB": true,
+  "Spielberg KVY": true,
+  "Spielberg LEC": true,
+  "Spielberg MAG": true,
+  "Spielberg NOR": true,
+  "Spielberg PER": true,
+  "Spielberg RAI": true,
+  "Spielberg RIC": false,
+  "Spielberg RUS": true,
+  "Spielberg SAI": true,
+  "Spielberg STR": true,
+  "Spielberg VER": true,
+  "Spielberg VET": true,
+  "Suzuka ALB": false,
+  "Suzuka BOT": false,
+  "Suzuka GAS": false,
+  "Suzuka GIO": true,
+  "Suzuka GRO": true,
+  "Suzuka HAM": false,
+  "Suzuka HUL": false,
+  "Suzuka KUB": true,
+  "Suzuka KVY": false,
+  "Suzuka LEC": false,
+  "Suzuka MAG": true,
+  "Suzuka NOR": false,
+  "Suzuka PER": false,
+  "Suzuka RAI": true,
+  "Suzuka RIC": false,
+  "Suzuka RUS": true,
+  "Suzuka SAI": false,
+  "Suzuka STR": false,
+  "Suzuka VER": false,
+  "Suzuka VET": false
+ },
+ "Seconds": 131
+}

@@ -55,12 +55,13 @@ class PlannedStopsPolicy:
 BACKGROUND_VSE = ("realstrategy", "supervised")
 
 
-def check_background(original_vse, driver: str) -> None:
-    """The adapted driver must be realstrategy inside TUM's VSE (its decision is replaced anyway); the others may
-    keep their real strategy or react through TUM's supervised VSE (evaluate_pit_network.py --rivals tum)."""
+def check_background(original_vse, driver: str, own: str = "realstrategy") -> None:
+    """The adapted driver must be realstrategy inside TUM's VSE (its decision is replaced anyway; `own` =
+    "supervised" when the adapter uses TUM's decision on some laps); the others may keep their real strategy or
+    react through TUM's supervised VSE (evaluate_pit_network.py --rivals tum)."""
     kinds = original_vse.vse_pars["vse_type"]
-    if kinds.get(driver) != "realstrategy":
-        raise ValueError("The adapted driver must be realstrategy in TUM's VSE")
+    if kinds.get(driver) != own:
+        raise ValueError("The adapted driver must be %s in TUM's VSE" % own)
     if any(kind not in BACKGROUND_VSE for kind in kinds.values()):
         raise ValueError("Background drivers must use realstrategy or supervised")
 
