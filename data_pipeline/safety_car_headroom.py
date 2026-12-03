@@ -24,6 +24,7 @@ car or VSC before the last lap:
 The SC-only hindsight bound is also split by where its stop is: an SC lap before the base plan's first stop
 (reacting), after it (waiting for a safety car that has not come yet), or a second stop.
 """
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -35,9 +36,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from data_pipeline.train_compound_head import pairs, pit_now_vec, switch  # noqa: E402
 from data_pipeline.train_stopping_network import decisions  # noqa: E402
-from data_pipeline.train_two_stop_network import COMPOUND_RUNS, TWO_STOP, features, first_stint_decisions  # noqa: E402
+from data_pipeline.train_two_stop_network import RUN_DIRS, features, first_stint_decisions  # noqa: E402
 from data_pipeline.two_stop_labels import G1, OUTCOME, TERMINAL, compare, load_folders, outcomes, stop_values  # noqa: E402
-from integration.pit_network import PitNetwork  # noqa: E402
+from integration.pit_network import PitNetwork, load_model  # noqa: E402
 
 MODELS = ROOT / "integration/models"
 NEUTRAL = ["SC", "VSC"]
@@ -52,12 +53,24 @@ def best_per_run(frames: list) -> pd.DataFrame:
 
 
 def main():
-    folders = sorted(TWO_STOP.glob("*_2019_fitted_*_mc50"))
-    t1, t2 = load_folders(folders, COMPOUND_RUNS)
-    x1, x2 = features(t1), features(t2)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--rivals", choices=sorted(RUN_DIRS), default="real",
+                        help="stored runs with real-strategy rivals (round 7) or rivals reacting through TUM's VSE")
+    parser.add_argument("--timing", type=Path, default=MODELS / "pit_network_v4_two_stop.npz")
+    parser.add_argument("--head", type=Path, default=MODELS / "pit_compound_head_v1.npz")
+    parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
+                        help="network inputs from a wrong tyre model, as in training; outcomes stay exact")
+    parser.add_argument("--suffix", default="", help="appended to the evidence file names")
+    args = parser.parse_args()
+    two_stop, compound_runs = RUN_DIRS[args.rivals]
+    folders = sorted(p for p in two_stop.glob("*_2019_fitted_*_mc50") if (p / "manifest.json").is_file())
+    t1, t2 = load_folders(folders, compound_runs)
+    x1, x2 = features(t1, args.tyre_error), features(t2, args.tyre_error)
     has2 = t2.HasSituation.to_numpy()
-    timing = PitNetwork(MODELS / "pit_network_v4_two_stop.npz")
-    head = PitNetwork(MODELS / "pit_compound_head_v1.npz")
+    timing = load_model(args.timing)
+    head = PitNetwork(args.head)
+    print("%d driver-races, rivals %s, timing %s, head %s" % (len(folders), args.rivals, args.timing.name,
+                                                              args.head.name), flush=True)
     stored, other = pairs(t1)
     use_head = pit_now_vec(head.predict(x1[other]))
     pit2 = decisions(timing, x2, has2)
@@ -83,7 +96,7 @@ def main():
     second_sc = t2[sc2].merge(base_stop, on=G1 + ["L1"])
     first_sc["StopLap"] = t1.Lap.to_numpy()[sc1]
     first_sc = first_sc.merge(base[G1 + ["StopLap"]].rename(columns={"StopLap": "BaseLap"}), on=G1)
-    policies = {"base: v4 + compound head": base,
+    policies = {"base: %s + %s" % (args.timing.stem, args.head.stem): base,
                 "hindsight, SC laps only": best_per_run([base, first_sc, second_sc]),
                 "  ... SC stop before the base stop": best_per_run([base, first_sc[first_sc.StopLap < first_sc.BaseLap]]),
                 "  ... SC stop after the base stop": best_per_run([base, first_sc[first_sc.StopLap > first_sc.BaseLap]]),
@@ -151,8 +164,8 @@ def main():
     print(show[["Policy", "Track", "Races", "Places", "Time", "Runs"]].to_string(index=False))
     print("share of held-out runs with SC/VSC before the last lap: %.2f" % sc_race[held].mean())
     evidence = ROOT / "notes/evidence/pit_network"
-    table.round(4).to_csv(evidence / "safety_car_headroom.csv", index=False)
-    (evidence / "safety_car_headroom_grid.json").write_text(json.dumps(grids, indent=1))
+    table.round(4).to_csv(evidence / ("safety_car_headroom%s.csv" % args.suffix), index=False)
+    (evidence / ("safety_car_headroom%s_grid.json" % args.suffix)).write_text(json.dumps(grids, indent=1))
 
 
 if __name__ == "__main__":

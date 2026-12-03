@@ -17,8 +17,11 @@ the history is shared: first-stint situations (L1 = 0 in situations.csv) at ever
 latest; second-stint situations after a stop on L1, at every lap a second stop is allowed, in the run with
 only that stop.
 
-Output: integration/output/two_stop/<Track>_2019_fitted_<driver>_mc<runs>/ with runs.csv (L2 = 0: one stop),
-situations.csv and manifest.json. Finished drivers are skipped, so the batch can be restarted.
+Every other driver keeps their real strategy, or with --rivals tum reacts through TUM's supervised VSE. TUM's
+VSE decides from the race state alone, so the replay stays exact: plans of run r share the race until they differ.
+
+Output: integration/output/two_stop/<Track>_2019_fitted_<driver>_mc<runs>/ (two_stop_rivals_tum/ with
+--rivals tum) with runs.csv (L2 = 0: one stop), situations.csv and manifest.json. Finished drivers are skipped, so the batch can be restarted.
 """
 import argparse
 from collections import Counter
@@ -38,6 +41,7 @@ from integration.run_situations import stop_compounds  # noqa: E402
 from integration.write_fitted_pars import parse_pars  # noqa: E402
 
 OUT = ROOT / "integration/output/two_stop"
+OUT_DIRS = {"real": OUT, "tum": ROOT / "integration/output/two_stop_rivals_tum"}
 YEAR = 2019
 
 
@@ -65,11 +69,12 @@ def simulate(task):
     setup()
     import numpy as np
     from racesim.src.race import Race
-    from integration.fixed_lap_policy import FixedLapVSE, PlannedStopsPolicy
+    from integration.fixed_lap_policy import FixedLapVSE, PlannedStopsPolicy, set_rivals
     from integration.situations import features
     args = argparse.Namespace(race=settings["race"], driver=settings["driver"], deterministic=False,
                               events="sampled")
     _, pars, paths, _, _ = load(args)
+    set_rivals(pars, settings["driver"], settings["rivals"])
     driver, c1, c2 = settings["driver"], settings["c1"], settings["c2"]
     tot = pars["race_pars"]["tot_no_laps"]
     team = pars["driver_pars"][driver]["team"]
@@ -133,7 +138,9 @@ def main():
     parser.add_argument("--runs", type=int, default=50)
     parser.add_argument("--first-stop-min", type=int, default=5)
     parser.add_argument("--min-stint", type=int, default=10)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
+    parser.add_argument("--rivals", choices=sorted(OUT_DIRS), default="real",
+                        help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 8):
         parser.error("Run this script with the .venv-tum Python (3.8)")
@@ -143,19 +150,22 @@ def main():
     c1s, c2s = stop_compounds(pars), second_stop_compounds(pars)
     tot = pars["race_pars"]["tot_no_laps"]
     tree = plans(tot, args.first_stop_min, args.min_stint)
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir = OUT_DIRS[args.rivals]
+    out_dir.mkdir(parents=True, exist_ok=True)
     for driver in args.drivers or sorted(c1s):
         name = "%s_%d_fitted_%s_mc%d" % (args.track, YEAR, driver, args.runs)
-        out = OUT / name
+        out = out_dir / name
         if (out / "manifest.json").is_file():
             print("%s: already done" % name, flush=True)
             continue
         out.mkdir(parents=True, exist_ok=True)
         settings = {"race": str(race_file), "driver": driver, "c1": c1s[driver], "c2": c2s[driver],
-                    "runs": args.runs, "first_stop_min": args.first_stop_min, "min_stint": args.min_stint}
+                    "runs": args.runs, "first_stop_min": args.first_stop_min, "min_stint": args.min_stint,
+                    "rivals": args.rivals}
         # balance the work: first stops with many second stops are spread over the workers
         firsts = sorted(tree, key=lambda l1: -len(tree[l1]))
-        jobs = max(1, min(args.jobs, len(firsts)))
+        from integration.workers import worker_count
+        jobs = max(1, min(worker_count(args.jobs), len(firsts)))
         tasks = [(settings, firsts[i::jobs]) for i in range(jobs)]
         started = time.perf_counter()
         rows, situations, invalid = [], [], 0
@@ -169,7 +179,7 @@ def main():
         write_csv(out / "runs.csv", rows)
         write_csv(out / "situations.csv", situations)
         manifest = {"race_file": race_file.name, "race_file_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-                    "driver": driver, "c1": c1s[driver], "c2": c2s[driver], "runs": args.runs,
+                    "driver": driver, "c1": c1s[driver], "c2": c2s[driver], "runs": args.runs, "rivals": args.rivals,
                     "first_stop_min": args.first_stop_min, "min_stint": args.min_stint,
                     "one_stop_plans": len(tree), "two_stop_plans": sum(len(v) for v in tree.values()),
                     "races": len(rows), "situations": len(situations), "invalid_races_rerun": invalid,

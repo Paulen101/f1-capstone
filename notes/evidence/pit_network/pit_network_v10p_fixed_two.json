@@ -1,0 +1,295 @@
+{
+ "Name": "pit_network_v10p_fixed_two",
+ "Tracks": [
+  "Melbourne",
+  "Sakhir"
+ ],
+ "DriverRaces": 40,
+ "HeldOutFirstRun": 40,
+ "Settings": {
+  "tracks": [
+   "Sakhir",
+   "Melbourne"
+  ],
+  "runs": 50,
+  "start": "integration\\models\\pit_network_v1.npz",
+  "name": "pit_network_v10p_fixed_two",
+  "compounds": "stored",
+  "iterations": 4,
+  "hidden": [
+   64,
+   64
+  ],
+  "epochs": 40,
+  "patience": 5,
+  "batch": 4096,
+  "lr": 0.001,
+  "seed": 0,
+  "threads": 8,
+  "device": "auto",
+  "tyre_error": "moderate",
+  "rivals": "real"
+ },
+ "References": [
+  {
+   "Policy": "fixed one-stop, any compound",
+   "MeanStopLap": 29.2975,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 400
+   }
+  },
+  {
+   "Policy": "fixed best plan",
+   "MeanStopLap": 23.2125,
+   "TwoStopShare": 0.49,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.9538043478260869,
+    "PosDiff_SE": 0.07433185157268436,
+    "TimeDiff_s": -6.842456338028146,
+    "TimeDiff_s_SE": 0.5947576179381266,
+    "Runs": 400
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1)",
+   "MeanStopLap": 31.9525,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.2608695652173913,
+    "PosDiff_SE": 0.08067273020061394,
+    "TimeDiff_s": 2.957508928571439,
+    "TimeDiff_s_SE": 0.681988544208168,
+    "Runs": 400
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1), choosing compound",
+   "MeanStopLap": 31.9525,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.2608695652173913,
+    "PosDiff_SE": 0.08067273020061394,
+    "TimeDiff_s": 2.957508928571439,
+    "TimeDiff_s_SE": 0.681988544208168,
+    "Runs": 400
+   }
+  }
+ ],
+ "Iterations": [
+  {
+   "Policy": "iteration 1",
+   "MeanStopLap": 25.07,
+   "TwoStopShare": 0.475,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.11413043478260869,
+    "PosDiff_SE": 0.08558281042196655,
+    "TimeDiff_s": 0.46005882352945743,
+    "TimeDiff_s_SE": 0.7502642904041846,
+    "Runs": 400
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.11413043478260869,
+    "PosDiff_SE": 0.08558281042196655,
+    "TimeDiff_s": 0.46005882352945743,
+    "TimeDiff_s_SE": 0.7502642904041846,
+    "Runs": 400
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.8396739130434783,
+    "PosDiff_SE": 0.0860286906696416,
+    "TimeDiff_s": 7.5933976261127905,
+    "TimeDiff_s_SE": 0.6618630236808768,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.375,
+    "PosDiff_SE": 0.10609637963805296,
+    "TimeDiff_s": -2.0747621951219317,
+    "TimeDiff_s_SE": 0.8704687605901638,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.375,
+    "PosDiff_SE": 0.10609637963805296,
+    "TimeDiff_s": -2.0747621951219317,
+    "TimeDiff_s_SE": 0.8704687605901638,
+    "Runs": 400
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.8804347826086956,
+    "PosDiff_SE": 0.09776024848154928,
+    "TimeDiff_s": 14.92146296296298,
+    "TimeDiff_s_SE": 0.9283826352730578,
+    "Runs": 400
+   },
+   "Iteration": 1,
+   "TrainRows": 890560,
+   "Epochs": 22
+  },
+  {
+   "Policy": "iteration 2",
+   "MeanStopLap": 29.8725,
+   "TwoStopShare": 0.4875,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.5135869565217391,
+    "PosDiff_SE": 0.09712168154166823,
+    "TimeDiff_s": -4.33982089552238,
+    "TimeDiff_s_SE": 0.7770147519799572,
+    "Runs": 400
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.5135869565217391,
+    "PosDiff_SE": 0.09712168154166823,
+    "TimeDiff_s": -4.33982089552238,
+    "TimeDiff_s_SE": 0.7770147519799572,
+    "Runs": 400
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.44021739130434784,
+    "PosDiff_SE": 0.07284624164346727,
+    "TimeDiff_s": 3.1109411764705754,
+    "TimeDiff_s_SE": 0.5596714185838494,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.7744565217391305,
+    "PosDiff_SE": 0.10706999815531094,
+    "TimeDiff_s": -6.697142857142873,
+    "TimeDiff_s_SE": 0.8548070719181765,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.7744565217391305,
+    "PosDiff_SE": 0.10706999815531094,
+    "TimeDiff_s": -6.697142857142873,
+    "TimeDiff_s_SE": 0.8548070719181765,
+    "Runs": 400
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.4809782608695652,
+    "PosDiff_SE": 0.08456714877791674,
+    "TimeDiff_s": 10.132474777448056,
+    "TimeDiff_s_SE": 0.7662551484130984,
+    "Runs": 400
+   },
+   "Iteration": 2,
+   "TrainRows": 890560,
+   "Epochs": 14
+  },
+  {
+   "Policy": "iteration 3",
+   "MeanStopLap": 24.8475,
+   "TwoStopShare": 0.5225,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.6875,
+    "PosDiff_SE": 0.1037254209376986,
+    "TimeDiff_s": -5.596966565349522,
+    "TimeDiff_s_SE": 0.8892310804071125,
+    "Runs": 400
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.6875,
+    "PosDiff_SE": 0.1037254209376986,
+    "TimeDiff_s": -5.596966565349522,
+    "TimeDiff_s_SE": 0.8892310804071125,
+    "Runs": 400
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.266304347826087,
+    "PosDiff_SE": 0.06904830217577299,
+    "TimeDiff_s": 1.6349470588235282,
+    "TimeDiff_s_SE": 0.6763454673164644,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.9483695652173914,
+    "PosDiff_SE": 0.11226005825697621,
+    "TimeDiff_s": -8.165201892744488,
+    "TimeDiff_s_SE": 1.036240047190754,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.9483695652173914,
+    "PosDiff_SE": 0.11226005825697621,
+    "TimeDiff_s": -8.165201892744488,
+    "TimeDiff_s_SE": 1.036240047190754,
+    "Runs": 400
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.3070652173913044,
+    "PosDiff_SE": 0.0895194107583395,
+    "TimeDiff_s": 8.498458715596316,
+    "TimeDiff_s_SE": 0.6666795038293741,
+    "Runs": 400
+   },
+   "Iteration": 3,
+   "TrainRows": 890560,
+   "Epochs": 23
+  },
+  {
+   "Policy": "iteration 4",
+   "MeanStopLap": 26.3175,
+   "TwoStopShare": 0.49,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.6711956521739131,
+    "PosDiff_SE": 0.09709433155048397,
+    "TimeDiff_s": -5.240232628398764,
+    "TimeDiff_s_SE": 0.7856419858313414,
+    "Runs": 400
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.6711956521739131,
+    "PosDiff_SE": 0.09709433155048397,
+    "TimeDiff_s": -5.240232628398764,
+    "TimeDiff_s_SE": 0.7856419858313414,
+    "Runs": 400
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.2826086956521739,
+    "PosDiff_SE": 0.06745938984541344,
+    "TimeDiff_s": 2.032893491124267,
+    "TimeDiff_s_SE": 0.5024591177196345,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.9320652173913043,
+    "PosDiff_SE": 0.10557347688553456,
+    "TimeDiff_s": -7.754940809968848,
+    "TimeDiff_s_SE": 0.860268294776698,
+    "Runs": 400
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.9320652173913043,
+    "PosDiff_SE": 0.10557347688553456,
+    "TimeDiff_s": -7.754940809968848,
+    "TimeDiff_s_SE": 0.860268294776698,
+    "Runs": 400
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.3233695652173914,
+    "PosDiff_SE": 0.08450812324999897,
+    "TimeDiff_s": 8.996794561933545,
+    "TimeDiff_s_SE": 0.7320780358489554,
+    "Runs": 400
+   },
+   "Iteration": 4,
+   "TrainRows": 890560,
+   "Epochs": 23
+  }
+ ],
+ "Best": 3,
+ "Seconds": 71
+}

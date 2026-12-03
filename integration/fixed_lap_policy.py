@@ -52,8 +52,33 @@ class PlannedStopsPolicy:
         return None
 
 
+BACKGROUND_VSE = ("realstrategy", "supervised")
+
+
+def check_background(original_vse, driver: str, own: str = "realstrategy") -> None:
+    """The adapted driver must be realstrategy inside TUM's VSE (its decision is replaced anyway; `own` =
+    "supervised" when the adapter uses TUM's decision on some laps); the others may keep their real strategy or
+    react through TUM's supervised VSE (evaluate_pit_network.py --rivals tum)."""
+    kinds = original_vse.vse_pars["vse_type"]
+    if kinds.get(driver) != own:
+        raise ValueError("The adapted driver must be %s in TUM's VSE" % own)
+    if any(kind not in BACKGROUND_VSE for kind in kinds.values()):
+        raise ValueError("Background drivers must use realstrategy or supervised")
+
+
+def set_rivals(pars: dict, driver: str, rivals: str) -> None:
+    """rivals "real": every other driver keeps their real strategy (as loaded); "tum": they react through TUM's
+    supervised VSE. Call after loading the parameters, before building the Race."""
+    if rivals not in ("real", "tum"):
+        raise ValueError("rivals must be real or tum")
+    if rivals == "tum":
+        for other in pars["race_pars"]["participants"]:
+            if other != driver:
+                pars["vse_pars"]["vse_type"][other] = "supervised"
+
+
 class FixedLapVSE:
-    """Replace one driver's decisions; delegate other drivers to TUM's realstrategy.
+    """Replace one driver's decisions; delegate other drivers to TUM's VSE (realstrategy or supervised).
 
     Install after Race construction, before simulate_race(). This uses the public
     Race.vse property and requires no changes to LGPL simulator source files.
@@ -64,8 +89,7 @@ class FixedLapVSE:
             raise ValueError("Enable the original VSE before attaching this adapter")
         if any(c not in original_vse.param_dry_compounds for c in getattr(policy, "compounds", [policy.compound])):
             raise ValueError("The fixed compound is not parameterized for this race")
-        if any(kind != "realstrategy" for kind in original_vse.vse_pars["vse_type"].values()):
-            raise ValueError("This experiment requires realstrategy for all background drivers")
+        check_background(original_vse, driver)
         self.original_vse = original_vse
         self.driver = driver
         self.policy = policy

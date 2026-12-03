@@ -4,7 +4,8 @@
 
 For every driver of the fitted 2019 races it simulates the same Monte Carlo runs (same seeds: same random
 safety cars, retirements and lap-time noise) once per policy for that driver; every other driver keeps their
-real strategy, as in the training data:
+real strategy, as in the training data, or with --rivals tum reacts through TUM's supervised VSE (pit timing and
+compound from the race situation, so rivals can cover an undercut or stop under a safety car):
 
     network   integration/pit_network.py decides each lap; one stop onto the driver's training stop compound
     network_tum  the same network for the timing, the compound from TUM's compound-choice network
@@ -16,6 +17,7 @@ real strategy, as in the training data:
     network_head  as network_two for the timing; when it stops, --compound-head picks the compound
               (data_pipeline/train_compound_head.py)
     network_rule  as network_head with the head's per-driver rule (always or never the other compound)
+    network_head_tumsc  as network_head, but on SC/VSC laps the driver does what TUM's supervised VSE decides
     network_limited  as network_two, inside the plausibility limits of integration/race_file_plan.py (windows
               around the race file's plan, widths per track from --widths)
     race_file_plan  the race file's best one- or two-stop plan (integration/race_file_plan.py) as fixed stops
@@ -48,7 +50,7 @@ from integration.run_situations import stop_compounds  # noqa: E402
 from integration.write_fitted_pars import parse_pars  # noqa: E402
 
 POLICIES = ["network", "network_tum", "network_two", "network_choice", "network_head", "network_rule",
-            "network_limited", "race_file_plan", "real", "tum", "fixed"]
+            "network_head_tumsc", "network_limited", "race_file_plan", "real", "tum", "fixed"]
 YEAR = 2019
 SITUATIONS = ROOT / "integration/output/situations"
 
@@ -78,20 +80,22 @@ def simulate(task):
     import numpy as np
     from racesim.src.race import Race
     from integration.fixed_lap_policy import FixedLapPolicy, FixedLapVSE
-    from integration.pit_network import NetworkVSE, PitNetwork
+    from integration.pit_network import NetworkVSE, PitNetwork, load_model
     source = race_file(track)
     args = argparse.Namespace(race=str(source), driver=driver, deterministic=False, events="sampled")
     _, pars, paths, _, _ = load(args)
     if policy == "real":
         complete_background_strategies(pars, target=None)   # a driver who really retired must now finish legally
-    if policy == "tum":
+    from integration.fixed_lap_policy import set_rivals
+    set_rivals(pars, driver, settings["rivals"])
+    if policy in ("tum", "network_head_tumsc"):
         pars["vse_pars"]["vse_type"][driver] = "supervised"
     stop = stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
     team = pars["driver_pars"][driver]["team"]
     track_pars = pars["track_pars"]
     pit_loss = round(track_pars["t_pitdrive_inlap"] + track_pars["t_pitdrive_outlap"]
                      + track_pars["t_pit_tirechange_min"] + pars["car_pars"][team]["t_pit_tirechange_add"], 3)
-    network = PitNetwork(settings["model"]) if policy.startswith("network") else None
+    network = load_model(settings["model"]) if policy.startswith("network") else None
     choice, second, others, head = None, None, None, None
     file_pars = parse_pars(source.read_bytes().decode("utf-8"))
     level = settings["tyre_error"]
@@ -113,14 +117,15 @@ def simulate(task):
 
     limits, planned = race_file_setup(file_pars["tireset_pars"])
     believed = None
-    if policy in ("network_two", "network_choice", "network_head", "network_rule", "network_limited"):
+    if policy in ("network_two", "network_choice", "network_head", "network_rule", "network_limited",
+                  "network_head_tumsc"):
         from integration.two_stop_generator import second_stop_compounds
         second = second_stop_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
-    if policy in ("network_choice", "network_head", "network_rule"):
+    if policy in ("network_choice", "network_head", "network_rule", "network_head_tumsc"):
         from integration.compound_runs import other_compounds
         others = other_compounds(parse_pars(source.read_bytes().decode("utf-8")))[driver]
-    if policy == "network_head":
-        head = PitNetwork(settings["compound_head"])
+    if policy in ("network_head", "network_head_tumsc"):
+        head = load_model(settings["compound_head"])
     if policy == "network_rule":
         from integration.pit_network import FixedHead
         report = ROOT / "notes/evidence/pit_network" / (Path(settings["compound_head"]).stem + ".json")
@@ -151,7 +156,8 @@ def simulate(task):
                                       pars["vse_pars"]["location_cat"], pit_loss, compound_choice=choice,
                                       second_compound=second, min_stint=settings["min_stint"],
                                       other_compounds=others, compound_head=head, limits=limits,
-                                      believed_tires=believed)
+                                      believed_tires=believed,
+                                      tum_when_neutral=policy == "network_head_tumsc")
             elif policy == "race_file_plan":
                 from integration.fixed_lap_policy import PlannedStopsPolicy
                 race.vse = FixedLapVSE(race.vse, driver, PlannedStopsPolicy(planned))
@@ -168,7 +174,7 @@ def simulate(task):
         stops = [(s[0], s[1]) for s in race.drivers_list[idx].strategy_info[1:]]
         laps = float(race.progress[idx])
         rows.append({"Track": track, "Driver": driver, "Policy": policy, "Run": run, "Seed": seed,
-                     "TyreError": level if uses_tyre_model else "exact",
+                     "TyreError": level if uses_tyre_model else "exact", "Rivals": settings["rivals"],
                      "Position": int(race.positions[-1, idx]), "SimulatedLaps": laps, "TotLaps": tot,
                      "RaceTime_s": round(float(race.racetimes[int(laps), idx]), 3),
                      "Finished": bool(race.bool_driving[-1, idx]), "Stops": len(stops),
@@ -189,7 +195,7 @@ def main():
     parser.add_argument("--policies", nargs="+", choices=POLICIES, default=POLICIES)
     parser.add_argument("--runs", type=int, default=100)
     parser.add_argument("--seed", type=int, default=500000)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
     parser.add_argument("--chunk", type=int, default=25, help="runs per worker task")
     parser.add_argument("--min-stint", type=int, default=10, help="network_two: laps between stops and after the last")
     parser.add_argument("--compound-head", type=Path, default=ROOT / "integration/models/pit_compound_head_v1.npz",
@@ -199,6 +205,8 @@ def main():
     parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
                         help="network and race_file_plan policies believe a wrong tyre model "
                              "(integration/tyre_uncertainty.py); the simulator keeps the true one")
+    parser.add_argument("--rivals", choices=["real", "tum"], default="real",
+                        help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 8):
@@ -207,7 +215,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     settings = {"model": str(args.model.resolve()), "seed": args.seed, "min_stint": args.min_stint,
                 "compound_head": str(args.compound_head.resolve()), "widths": str(args.widths.resolve()),
-                "tyre_error": args.tyre_error}
+                "tyre_error": args.tyre_error, "rivals": args.rivals}
     tasks = []
     for track in args.tracks:
         drivers = sorted(stop_compounds(parse_pars(race_file(track).read_bytes().decode("utf-8"))))
@@ -220,7 +228,10 @@ def main():
                                   list(range(first, min(first + args.chunk, args.runs)))))
     started = time.perf_counter()
     rows, invalid = [], 0
-    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+    from integration.workers import worker_count
+    jobs = worker_count(args.jobs)
+    print("%d worker processes" % jobs, flush=True)
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
         for i, (part, bad) in enumerate(pool.map(simulate, tasks), 1):
             rows += part
             invalid += bad
@@ -232,7 +243,7 @@ def main():
         writer.writerows(rows)
     manifest = {"model": str(args.model), "model_sha256": hashlib.sha256(args.model.read_bytes()).hexdigest(),
                 "tracks": args.tracks, "drivers": args.drivers, "policies": args.policies, "runs": args.runs,
-                "seed": args.seed, "tyre_error": args.tyre_error, "invalid_attempts": invalid, "races": len(rows),
+                "seed": args.seed, "tyre_error": args.tyre_error, "rivals": args.rivals, "invalid_attempts": invalid, "races": len(rows),
                 "seconds": round(time.perf_counter() - started)}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print("wrote %s: %d races, %d invalid attempts re-run (%.0f s)"

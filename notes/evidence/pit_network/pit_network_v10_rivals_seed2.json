@@ -1,0 +1,307 @@
+{
+ "Name": "pit_network_v10_rivals_seed2",
+ "Tracks": [
+  "Austin",
+  "Catalunya",
+  "Melbourne",
+  "Monza",
+  "Sakhir",
+  "Singapore",
+  "Spielberg",
+  "Suzuka"
+ ],
+ "DriverRaces": 160,
+ "HeldOutFirstRun": 40,
+ "Settings": {
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Melbourne",
+   "Monza",
+   "Sakhir",
+   "Singapore",
+   "Spielberg",
+   "Suzuka"
+  ],
+  "runs": 50,
+  "start": "integration\\models\\pit_network_v1.npz",
+  "name": "pit_network_v10_rivals_seed2",
+  "compounds": "stored",
+  "iterations": 4,
+  "hidden": [
+   64,
+   64
+  ],
+  "epochs": 40,
+  "patience": 5,
+  "batch": 4096,
+  "lr": 0.001,
+  "seed": 2,
+  "threads": 16,
+  "device": "auto",
+  "tyre_error": "moderate",
+  "rivals": "tum"
+ },
+ "References": [
+  {
+   "Policy": "fixed one-stop, any compound",
+   "MeanStopLap": 28.730625,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "fixed best plan",
+   "MeanStopLap": 24.055,
+   "TwoStopShare": 0.444375,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.38315217391304346,
+    "PosDiff_SE": 0.030162135620479008,
+    "TimeDiff_s": -3.0039769949676605,
+    "TimeDiff_s_SE": 0.2136059354701401,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1)",
+   "MeanStopLap": 30.04125,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.3070652173913043,
+    "PosDiff_SE": 0.03685551793588586,
+    "TimeDiff_s": 1.8203180133432093,
+    "TimeDiff_s_SE": 0.3096316567758399,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1), choosing compound",
+   "MeanStopLap": 30.04125,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.3070652173913043,
+    "PosDiff_SE": 0.03685551793588586,
+    "TimeDiff_s": 1.8203180133432093,
+    "TimeDiff_s_SE": 0.3096316567758399,
+    "Runs": 1600
+   }
+  }
+ ],
+ "Iterations": [
+  {
+   "Policy": "iteration 1",
+   "MeanStopLap": 27.34125,
+   "TwoStopShare": 0.36125,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.10258152173913043,
+    "PosDiff_SE": 0.03466191271767357,
+    "TimeDiff_s": 0.47456975894813114,
+    "TimeDiff_s_SE": 0.28689373771397103,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": 0.10258152173913043,
+    "PosDiff_SE": 0.03466191271767357,
+    "TimeDiff_s": 0.47456975894813114,
+    "TimeDiff_s_SE": 0.28689373771397103,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.4857336956521739,
+    "PosDiff_SE": 0.034261150129666476,
+    "TimeDiff_s": 3.9170921149594737,
+    "TimeDiff_s_SE": 0.271565161216161,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.20448369565217392,
+    "PosDiff_SE": 0.042697072602628776,
+    "TimeDiff_s": -1.3632186081694369,
+    "TimeDiff_s_SE": 0.34482807620095934,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.20448369565217392,
+    "PosDiff_SE": 0.042697072602628776,
+    "TimeDiff_s": -1.3632186081694369,
+    "TimeDiff_s_SE": 0.34482807620095934,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.3763586956521738,
+    "PosDiff_SE": 0.04142363750609932,
+    "TimeDiff_s": 9.819178233438498,
+    "TimeDiff_s_SE": 0.35181993176410664,
+    "Runs": 1600
+   },
+   "Iteration": 1,
+   "TrainRows": 4017940,
+   "Epochs": 17
+  },
+  {
+   "Policy": "iteration 2",
+   "MeanStopLap": 25.11875,
+   "TwoStopShare": 0.314375,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.25679347826086957,
+    "PosDiff_SE": 0.03751207985576677,
+    "TimeDiff_s": -2.022349299926315,
+    "TimeDiff_s_SE": 0.2817869322809358,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.25679347826086957,
+    "PosDiff_SE": 0.03751207985576677,
+    "TimeDiff_s": -2.022349299926315,
+    "TimeDiff_s_SE": 0.2817869322809358,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.12635869565217392,
+    "PosDiff_SE": 0.028594821568821528,
+    "TimeDiff_s": 1.1259840810419706,
+    "TimeDiff_s_SE": 0.24837611208089047,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.563858695652174,
+    "PosDiff_SE": 0.04235251620791837,
+    "TimeDiff_s": -4.157999234889059,
+    "TimeDiff_s_SE": 0.3440603563586141,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.563858695652174,
+    "PosDiff_SE": 0.04235251620791837,
+    "TimeDiff_s": -4.157999234889059,
+    "TimeDiff_s_SE": 0.3440603563586141,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.0169836956521738,
+    "PosDiff_SE": 0.03500044999895906,
+    "TimeDiff_s": 7.0545349378882,
+    "TimeDiff_s_SE": 0.31821659514153655,
+    "Runs": 1600
+   },
+   "Iteration": 2,
+   "TrainRows": 4017940,
+   "Epochs": 11
+  },
+  {
+   "Policy": "iteration 3",
+   "MeanStopLap": 23.895625,
+   "TwoStopShare": 0.4325,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.24592391304347827,
+    "PosDiff_SE": 0.039713078801241405,
+    "TimeDiff_s": -2.3780587360594923,
+    "TimeDiff_s_SE": 0.3347006644907708,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.24592391304347827,
+    "PosDiff_SE": 0.039713078801241405,
+    "TimeDiff_s": -2.3780587360594923,
+    "TimeDiff_s_SE": 0.3347006644907708,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.13722826086956522,
+    "PosDiff_SE": 0.02932663510640484,
+    "TimeDiff_s": 0.8095462365591353,
+    "TimeDiff_s_SE": 0.26239386918205826,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.5529891304347826,
+    "PosDiff_SE": 0.044551900697950425,
+    "TimeDiff_s": -4.4023953667953695,
+    "TimeDiff_s_SE": 0.3355569460622687,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.5529891304347826,
+    "PosDiff_SE": 0.044551900697950425,
+    "TimeDiff_s": -4.4023953667953695,
+    "TimeDiff_s_SE": 0.3355569460622687,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.0278532608695652,
+    "PosDiff_SE": 0.03617668781891006,
+    "TimeDiff_s": 6.629355038759686,
+    "TimeDiff_s_SE": 0.2853789945518854,
+    "Runs": 1600
+   },
+   "Iteration": 3,
+   "TrainRows": 4017940,
+   "Epochs": 10
+  },
+  {
+   "Policy": "iteration 4",
+   "MeanStopLap": 24.819375,
+   "TwoStopShare": 0.350625,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.20923913043478262,
+    "PosDiff_SE": 0.03961165290275838,
+    "TimeDiff_s": -2.607850037119537,
+    "TimeDiff_s_SE": 0.3026756564891193,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.20923913043478262,
+    "PosDiff_SE": 0.03961165290275838,
+    "TimeDiff_s": -2.607850037119537,
+    "TimeDiff_s_SE": 0.3026756564891193,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.17391304347826086,
+    "PosDiff_SE": 0.03046361336110307,
+    "TimeDiff_s": 0.5493667870036059,
+    "TimeDiff_s_SE": 0.25102264792218865,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.5163043478260869,
+    "PosDiff_SE": 0.04463341651121608,
+    "TimeDiff_s": -4.436044581091475,
+    "TimeDiff_s_SE": 0.35179897604058036,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.5163043478260869,
+    "PosDiff_SE": 0.04463341651121608,
+    "TimeDiff_s": -4.436044581091475,
+    "TimeDiff_s_SE": 0.35179897604058036,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.064538043478261,
+    "PosDiff_SE": 0.03684086886150334,
+    "TimeDiff_s": 6.4554605263157825,
+    "TimeDiff_s_SE": 0.2822697504426251,
+    "Runs": 1600
+   },
+   "Iteration": 4,
+   "TrainRows": 4017940,
+   "Epochs": 10
+  }
+ ],
+ "Best": 2,
+ "Seconds": 225
+}

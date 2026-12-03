@@ -1,0 +1,1306 @@
+{
+ "FirstStop": {
+  "0.1": {
+   "train": {
+    "PosDiff": 0.04031255549635944,
+    "PosDiff_SE": 0.009320154343964287,
+    "TimeDiff_s": 0.37697146446518676,
+    "TimeDiff_s_SE": 0.06840788564899106,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.15217391304347827,
+    "PosDiff_SE": 0.02292420568371042,
+    "TimeDiff_s": 0.8935970464135026,
+    "TimeDiff_s_SE": 0.15987105337893862,
+    "Runs": 1600
+   }
+  },
+  "0.2": {
+   "train": {
+    "PosDiff": -0.015982951518380393,
+    "PosDiff_SE": 0.0035986711960701474,
+    "TimeDiff_s": -0.14757003199431137,
+    "TimeDiff_s_SE": 0.025218855530090446,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "0.3": {
+   "train": {
+    "PosDiff": -0.005505238856331024,
+    "PosDiff_SE": 0.0025788053410933536,
+    "TimeDiff_s": -0.03556331024684725,
+    "TimeDiff_s_SE": 0.013695345289180181,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "0.4": {
+   "train": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "0.5": {
+   "train": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "0.6": {
+   "train": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "0.7": {
+   "train": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  }
+ },
+ "SecondStop": {
+  "10": {
+   "train": {
+    "PosDiff": 0.0800923459421062,
+    "PosDiff_SE": 0.010013594330118655,
+    "TimeDiff_s": 0.17621267857142908,
+    "TimeDiff_s_SE": 0.04702152352582801,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.015625,
+    "PosDiff_SE": 0.008396046331147084,
+    "TimeDiff_s": -0.012838315217391398,
+    "TimeDiff_s_SE": 0.027911994629875595,
+    "Runs": 1600
+   }
+  },
+  "15": {
+   "train": {
+    "PosDiff": 0.06481974782454271,
+    "PosDiff_SE": 0.009386744582517361,
+    "TimeDiff_s": 0.12204568980903106,
+    "TimeDiff_s_SE": 0.04547496695562027,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0020380434782608695,
+    "PosDiff_SE": 0.0026314605222202067,
+    "TimeDiff_s": 0.01687839673912999,
+    "TimeDiff_s_SE": 0.012290014372885197,
+    "Runs": 1600
+   }
+  },
+  "20": {
+   "train": {
+    "PosDiff": 0.047771266204936956,
+    "PosDiff_SE": 0.007899190679386459,
+    "TimeDiff_s": 0.11912167707404032,
+    "TimeDiff_s_SE": 0.040827627104191605,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "25": {
+   "train": {
+    "PosDiff": 0.02770378263185935,
+    "PosDiff_SE": 0.005737680314319361,
+    "TimeDiff_s": 0.11997328108300705,
+    "TimeDiff_s_SE": 0.03136886293646226,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "30": {
+   "train": {
+    "PosDiff": 0.017581246670218435,
+    "PosDiff_SE": 0.003814395140252496,
+    "TimeDiff_s": 0.12974355784610062,
+    "TimeDiff_s_SE": 0.025914211849854586,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  "40": {
+   "train": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  }
+ },
+ "Hold": {
+  "1": {
+   "train": {
+    "PosDiff": 0.03427455158941573,
+    "PosDiff_SE": 0.012341103240471172,
+    "TimeDiff_s": -0.09372333454677817,
+    "TimeDiff_s_SE": 0.0684540205300911,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.07269021739130435,
+    "PosDiff_SE": 0.02152475981653286,
+    "TimeDiff_s": 0.24951224632610972,
+    "TimeDiff_s_SE": 0.12110570513439993,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.03409090909090909,
+     "PosDiff_SE": 0.02861284105711534,
+     "TimeDiff_s": 0.3947511111111103,
+     "TimeDiff_s_SE": 0.1356968478737999,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.059782608695652176,
+     "PosDiff_SE": 0.04698765884653364,
+     "TimeDiff_s": 1.2418352272727124,
+     "TimeDiff_s_SE": 0.23619531774376362,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.03125,
+     "PosDiff_SE": 0.02724293297708315,
+     "TimeDiff_s": -0.23433237410072055,
+     "TimeDiff_s_SE": 0.16868847607875426,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.03804347826086957,
+     "PosDiff_SE": 0.05837286843380445,
+     "TimeDiff_s": -0.3059491525423794,
+     "TimeDiff_s_SE": 0.23153015869573262,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.05823863636363636,
+     "PosDiff_SE": 0.04213418778884708,
+     "TimeDiff_s": -0.3163056768558868,
+     "TimeDiff_s_SE": 0.19427754772420344,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.10326086956521739,
+     "PosDiff_SE": 0.07649632770738886,
+     "TimeDiff_s": 0.08351912568304826,
+     "TimeDiff_s_SE": 0.4036707162888945,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": -0.022727272727272728,
+     "PosDiff_SE": 0.02642686959171884,
+     "TimeDiff_s": -0.2818869565217331,
+     "TimeDiff_s_SE": 0.11170107908299097,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.07065217391304347,
+     "PosDiff_SE": 0.045621263110009844,
+     "TimeDiff_s": -0.006576086956472508,
+     "TimeDiff_s_SE": 0.15296557437506791,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 0.12215909090909091,
+     "PosDiff_SE": 0.037702166325140375,
+     "TimeDiff_s": 0.7376017441860416,
+     "TimeDiff_s_SE": 0.1622877773471442,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.22826086956521738,
+     "PosDiff_SE": 0.052388043598601795,
+     "TimeDiff_s": 1.0715755813953736,
+     "TimeDiff_s_SE": 0.21809397823123441,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.05113636363636364,
+     "PosDiff_SE": 0.052769828778969595,
+     "TimeDiff_s": -0.6916290322580709,
+     "TimeDiff_s_SE": 0.3503870598101113,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.010869565217391304,
+     "PosDiff_SE": 0.09118590219705308,
+     "TimeDiff_s": -0.5521508379887762,
+     "TimeDiff_s_SE": 0.4591961210103138,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": -0.005689900426742532,
+     "PosDiff_SE": 0.02546322019829505,
+     "TimeDiff_s": -0.08092097701149283,
+     "TimeDiff_s_SE": 0.08828844207996475,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.016304347826086956,
+     "PosDiff_SE": 0.051397402733377916,
+     "TimeDiff_s": 0.023961325966828158,
+     "TimeDiff_s_SE": 0.17891076244497095,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.005681818181818182,
+     "PosDiff_SE": 0.029130564622241853,
+     "TimeDiff_s": -0.2733715124816462,
+     "TimeDiff_s_SE": 0.21486717336964628,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.05434782608695652,
+     "PosDiff_SE": 0.04857695840573304,
+     "TimeDiff_s": 0.4986214689265452,
+     "TimeDiff_s_SE": 0.5852123079851103,
+     "Runs": 200
+    }
+   }
+  },
+  "2": {
+   "train": {
+    "PosDiff": 0.0747646954359794,
+    "PosDiff_SE": 0.01410977732924778,
+    "TimeDiff_s": -0.1595822295805682,
+    "TimeDiff_s_SE": 0.08605495986494542,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.12160326086956522,
+    "PosDiff_SE": 0.027947404630540768,
+    "TimeDiff_s": 0.32642603129445297,
+    "TimeDiff_s_SE": 0.14175994698527192,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.09517045454545454,
+     "PosDiff_SE": 0.03218365005668047,
+     "TimeDiff_s": 0.8060551415797484,
+     "TimeDiff_s_SE": 0.2198621704805246,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.18478260869565216,
+     "PosDiff_SE": 0.05862257094293129,
+     "TimeDiff_s": 2.4826666666666584,
+     "TimeDiff_s_SE": 0.3175374659445347,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.041193181818181816,
+     "PosDiff_SE": 0.029193897199777743,
+     "TimeDiff_s": -0.7118959537572183,
+     "TimeDiff_s_SE": 0.29754142980497933,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.005434782608695652,
+     "PosDiff_SE": 0.05140996242633424,
+     "TimeDiff_s": -0.49112643678162565,
+     "TimeDiff_s_SE": 0.40270959195769596,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.20738636363636365,
+     "PosDiff_SE": 0.04861578033680994,
+     "TimeDiff_s": -0.3264296296296137,
+     "TimeDiff_s_SE": 0.24566219377129875,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.2608695652173913,
+     "PosDiff_SE": 0.10446754041975531,
+     "TimeDiff_s": 0.27446067415728953,
+     "TimeDiff_s_SE": 0.5273453737522984,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": -0.05397727272727273,
+     "PosDiff_SE": 0.029950390021650945,
+     "TimeDiff_s": -0.7205153284671438,
+     "TimeDiff_s_SE": 0.17423283755246505,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.005434782608695652,
+     "PosDiff_SE": 0.0484355404683815,
+     "TimeDiff_s": -0.2825792349726353,
+     "TimeDiff_s_SE": 0.186886520398526,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 0.22585227272727273,
+     "PosDiff_SE": 0.04510971045101508,
+     "TimeDiff_s": 1.4182496240601536,
+     "TimeDiff_s_SE": 0.22525331302536597,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.3967391304347826,
+     "PosDiff_SE": 0.073526962186649,
+     "TimeDiff_s": 2.1979526627218866,
+     "TimeDiff_s_SE": 0.3234856729671467,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.036931818181818184,
+     "PosDiff_SE": 0.06079216113027982,
+     "TimeDiff_s": -1.4517603550295943,
+     "TimeDiff_s_SE": 0.3108654848862657,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": -0.02717391304347826,
+     "PosDiff_SE": 0.12073861573504392,
+     "TimeDiff_s": -1.653841807909602,
+     "TimeDiff_s_SE": 0.5815532529714611,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": 0.015647226173541962,
+     "PosDiff_SE": 0.02770605860457571,
+     "TimeDiff_s": -0.06888824383163997,
+     "TimeDiff_s_SE": 0.15389882490270138,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.05434782608695652,
+     "PosDiff_SE": 0.06248224307960846,
+     "TimeDiff_s": -0.006703910614564771,
+     "TimeDiff_s_SE": 0.20076645861017095,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.029829545454545456,
+     "PosDiff_SE": 0.031860266451368885,
+     "TimeDiff_s": -0.16999853587115454,
+     "TimeDiff_s_SE": 0.25987655653654573,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.09239130434782608,
+     "PosDiff_SE": 0.07848752683955336,
+     "TimeDiff_s": 0.21954069767446335,
+     "TimeDiff_s_SE": 0.40244487788177224,
+     "Runs": 200
+    }
+   }
+  },
+  "3": {
+   "train": {
+    "PosDiff": 0.10868407032498668,
+    "PosDiff_SE": 0.015616528838298166,
+    "TimeDiff_s": -0.01777655813953471,
+    "TimeDiff_s_SE": 0.10251563547951768,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.203125,
+    "PosDiff_SE": 0.029121082236646924,
+    "TimeDiff_s": 0.5197489270386262,
+    "TimeDiff_s_SE": 0.21774392390731293,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.12926136363636365,
+     "PosDiff_SE": 0.035995264388477874,
+     "TimeDiff_s": 1.195475113122171,
+     "TimeDiff_s_SE": 0.2575640273662892,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.2608695652173913,
+     "PosDiff_SE": 0.06662766014135935,
+     "TimeDiff_s": 2.472389534883717,
+     "TimeDiff_s_SE": 0.7227994427490684,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.032670454545454544,
+     "PosDiff_SE": 0.03172919417939865,
+     "TimeDiff_s": -0.7074076809453363,
+     "TimeDiff_s_SE": 0.3192184233778364,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": -0.005434782608695652,
+     "PosDiff_SE": 0.05530605713097912,
+     "TimeDiff_s": -0.9393450292397962,
+     "TimeDiff_s_SE": 0.3901059425245408,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.2869318181818182,
+     "PosDiff_SE": 0.054722500926972686,
+     "TimeDiff_s": -0.10151510574016681,
+     "TimeDiff_s_SE": 0.31756843592345896,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.5434782608695652,
+     "PosDiff_SE": 0.10102412356562429,
+     "TimeDiff_s": 0.8957159090909489,
+     "TimeDiff_s_SE": 0.5610538343673422,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": -0.046875,
+     "PosDiff_SE": 0.03368160354626766,
+     "TimeDiff_s": -0.7235058823529498,
+     "TimeDiff_s_SE": 0.21374694961165033,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.005434782608695652,
+     "PosDiff_SE": 0.05140996242633424,
+     "TimeDiff_s": -0.5840439560439226,
+     "TimeDiff_s_SE": 0.4976866841977166,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 0.45170454545454547,
+     "PosDiff_SE": 0.0522348631762851,
+     "TimeDiff_s": 2.3672335877862576,
+     "TimeDiff_s_SE": 0.28090320911956385,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.6195652173913043,
+     "PosDiff_SE": 0.07733257292932459,
+     "TimeDiff_s": 3.9603154761904955,
+     "TimeDiff_s_SE": 0.40735183307154843,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": -0.032670454545454544,
+     "PosDiff_SE": 0.06235432686514086,
+     "TimeDiff_s": -1.8209541420118331,
+     "TimeDiff_s_SE": 0.3882173240967726,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": -0.04891304347826087,
+     "PosDiff_SE": 0.12833340845935876,
+     "TimeDiff_s": -1.4090397727272779,
+     "TimeDiff_s_SE": 0.8457768576170522,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": 0.007112375533428165,
+     "PosDiff_SE": 0.03042951169753527,
+     "TimeDiff_s": -0.2311810218978121,
+     "TimeDiff_s_SE": 0.18917381328684316,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.021739130434782608,
+     "PosDiff_SE": 0.06848170201070757,
+     "TimeDiff_s": -0.3356648044693389,
+     "TimeDiff_s_SE": 0.24253163957015728,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.041193181818181816,
+     "PosDiff_SE": 0.03667833930396184,
+     "TimeDiff_s": -0.016633677991148742,
+     "TimeDiff_s_SE": 0.2791269579822493,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.22826086956521738,
+     "PosDiff_SE": 0.0668356680083598,
+     "TimeDiff_s": 0.3067701149425375,
+     "TimeDiff_s_SE": 0.8615001465573054,
+     "Runs": 200
+    }
+   }
+  },
+  "4": {
+   "train": {
+    "PosDiff": 0.1768779968034097,
+    "PosDiff_SE": 0.016807609438778102,
+    "TimeDiff_s": 0.2070515328192636,
+    "TimeDiff_s_SE": 0.10973212201708253,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.24660326086956522,
+    "PosDiff_SE": 0.03141890860770555,
+    "TimeDiff_s": 0.8947975326560251,
+    "TimeDiff_s_SE": 0.2086514198944985,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.21306818181818182,
+     "PosDiff_SE": 0.037877154556578564,
+     "TimeDiff_s": 1.7983795731707373,
+     "TimeDiff_s_SE": 0.28401726869927574,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.27717391304347827,
+     "PosDiff_SE": 0.06825388349467375,
+     "TimeDiff_s": 3.4991329479769173,
+     "TimeDiff_s_SE": 0.3255259908516176,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.06676136363636363,
+     "PosDiff_SE": 0.03417025007775405,
+     "TimeDiff_s": -0.36884970238093373,
+     "TimeDiff_s_SE": 0.3281131619106048,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.010869565217391304,
+     "PosDiff_SE": 0.06584300392781284,
+     "TimeDiff_s": -1.0383273809523936,
+     "TimeDiff_s_SE": 0.4304825560616316,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.34375,
+     "PosDiff_SE": 0.05680191397141458,
+     "TimeDiff_s": -0.1075264750378102,
+     "TimeDiff_s_SE": 0.32692952334873393,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.6902173913043478,
+     "PosDiff_SE": 0.11679756995791479,
+     "TimeDiff_s": 1.4896878612716835,
+     "TimeDiff_s_SE": 0.6261839021484584,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": -0.01278409090909091,
+     "PosDiff_SE": 0.034377257610810445,
+     "TimeDiff_s": -0.7186607407407657,
+     "TimeDiff_s_SE": 0.2117832027269156,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": -0.005434782608695652,
+     "PosDiff_SE": 0.058439191839300623,
+     "TimeDiff_s": -0.1201348314606538,
+     "TimeDiff_s_SE": 0.18689947457462355,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 0.6363636363636364,
+     "PosDiff_SE": 0.059818310347847514,
+     "TimeDiff_s": 3.340829420970272,
+     "TimeDiff_s_SE": 0.33968975252189326,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.7065217391304348,
+     "PosDiff_SE": 0.09056070126034585,
+     "TimeDiff_s": 4.587700000000007,
+     "TimeDiff_s_SE": 0.7775992235215933,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.04971590909090909,
+     "PosDiff_SE": 0.06660072922538185,
+     "TimeDiff_s": -2.0071948640483397,
+     "TimeDiff_s_SE": 0.41682514015672656,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.08152173913043478,
+     "PosDiff_SE": 0.1228010642759108,
+     "TimeDiff_s": -1.8214827586206483,
+     "TimeDiff_s_SE": 0.9016579100891887,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": 0.004267425320056899,
+     "PosDiff_SE": 0.03377559753447382,
+     "TimeDiff_s": -0.588137829912007,
+     "TimeDiff_s_SE": 0.18978061956455125,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.016304347826086956,
+     "PosDiff_SE": 0.07166831461619014,
+     "TimeDiff_s": -0.29477653631291195,
+     "TimeDiff_s_SE": 0.2550937979311436,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.11363636363636363,
+     "PosDiff_SE": 0.038112987783264926,
+     "TimeDiff_s": 0.47802537313433385,
+     "TimeDiff_s_SE": 0.2903212575531083,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.1956521739130435,
+     "PosDiff_SE": 0.07530655685082076,
+     "TimeDiff_s": 1.1645028901733885,
+     "TimeDiff_s_SE": 0.6805728980257042,
+     "Runs": 200
+    }
+   }
+  },
+  "6": {
+   "train": {
+    "PosDiff": 0.2924880127863612,
+    "PosDiff_SE": 0.019169131485312536,
+    "TimeDiff_s": 0.8817077809798237,
+    "TimeDiff_s_SE": 0.1319438102051873,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.42934782608695654,
+    "PosDiff_SE": 0.03615621933083179,
+    "TimeDiff_s": 1.9044515418502117,
+    "TimeDiff_s_SE": 0.24876903773365405,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.3622159090909091,
+     "PosDiff_SE": 0.04284801674995726,
+     "TimeDiff_s": 2.968895638629272,
+     "TimeDiff_s_SE": 0.33519226434008637,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.34782608695652173,
+     "PosDiff_SE": 0.07058017604636588,
+     "TimeDiff_s": 4.673552941176481,
+     "TimeDiff_s_SE": 0.6765541590873078,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.14630681818181818,
+     "PosDiff_SE": 0.042972692835801546,
+     "TimeDiff_s": 0.22235508345977675,
+     "TimeDiff_s_SE": 0.32873769636771943,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.10869565217391304,
+     "PosDiff_SE": 0.06758970328325228,
+     "TimeDiff_s": -0.4589761904761969,
+     "TimeDiff_s_SE": 0.48832719208754566,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.5142045454545454,
+     "PosDiff_SE": 0.06172917843526356,
+     "TimeDiff_s": 0.5504475308642012,
+     "TimeDiff_s_SE": 0.3524358730572802,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.0326086956521738,
+     "PosDiff_SE": 0.12731630884923126,
+     "TimeDiff_s": 2.638678160919546,
+     "TimeDiff_s_SE": 0.6108576506547163,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": 0.004261363636363636,
+     "PosDiff_SE": 0.03946931565317586,
+     "TimeDiff_s": -0.41940634441088703,
+     "TimeDiff_s_SE": 0.2936312192030835,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.16847826086956522,
+     "PosDiff_SE": 0.06255840082428732,
+     "TimeDiff_s": 0.8046629834254357,
+     "TimeDiff_s_SE": 0.2619460830258486,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 0.9133522727272727,
+     "PosDiff_SE": 0.06902105830623026,
+     "TimeDiff_s": 5.157800653594754,
+     "TimeDiff_s_SE": 0.41672361995046836,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.2391304347826086,
+     "PosDiff_SE": 0.1291314467195463,
+     "TimeDiff_s": 7.578822368420967,
+     "TimeDiff_s_SE": 1.097154104359215,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.10795454545454546,
+     "PosDiff_SE": 0.07459364807944209,
+     "TimeDiff_s": -2.129273425499225,
+     "TimeDiff_s_SE": 0.5192395752748061,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.14673913043478262,
+     "PosDiff_SE": 0.14179864474293938,
+     "TimeDiff_s": -1.635329479768793,
+     "TimeDiff_s_SE": 0.934892955741663,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": 0.041251778093883355,
+     "PosDiff_SE": 0.036006188811768106,
+     "TimeDiff_s": -0.42662869822485455,
+     "TimeDiff_s_SE": 0.20474574297795337,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.043478260869565216,
+     "PosDiff_SE": 0.06393771050184122,
+     "TimeDiff_s": -0.1542203389830587,
+     "TimeDiff_s_SE": 0.26272180227487824,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.25,
+     "PosDiff_SE": 0.04417988398842363,
+     "TimeDiff_s": 1.4895679389313121,
+     "TimeDiff_s_SE": 0.3976637104919403,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.34782608695652173,
+     "PosDiff_SE": 0.07546071577746202,
+     "TimeDiff_s": 2.574377245508973,
+     "TimeDiff_s_SE": 0.7399991129888969,
+     "Runs": 200
+    }
+   }
+  },
+  "8": {
+   "train": {
+    "PosDiff": 0.4143136210264607,
+    "PosDiff_SE": 0.02166217474111624,
+    "TimeDiff_s": 1.726712334113967,
+    "TimeDiff_s_SE": 0.153683994319316,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.5903532608695652,
+    "PosDiff_SE": 0.03914504872453685,
+    "TimeDiff_s": 3.174612592592583,
+    "TimeDiff_s_SE": 0.27507541812778447,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.4900568181818182,
+     "PosDiff_SE": 0.04544087303868187,
+     "TimeDiff_s": 4.320184419713834,
+     "TimeDiff_s_SE": 0.3746932212853347,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.5760869565217391,
+     "PosDiff_SE": 0.07530227015340155,
+     "TimeDiff_s": 6.494100591715964,
+     "TimeDiff_s_SE": 0.7198261314560468,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.26420454545454547,
+     "PosDiff_SE": 0.045815675347652074,
+     "TimeDiff_s": 1.1763416536661593,
+     "TimeDiff_s_SE": 0.36569857304809245,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.2608695652173913,
+     "PosDiff_SE": 0.07696855446854169,
+     "TimeDiff_s": 1.0284277108433464,
+     "TimeDiff_s_SE": 0.5812453914324197,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.7230113636363636,
+     "PosDiff_SE": 0.07060239886897975,
+     "TimeDiff_s": 1.1241622464898593,
+     "TimeDiff_s_SE": 0.43025326500606315,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.2065217391304348,
+     "PosDiff_SE": 0.1317129698401878,
+     "TimeDiff_s": 3.5678662790697557,
+     "TimeDiff_s_SE": 0.7439373331641502,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": 0.026988636363636364,
+     "PosDiff_SE": 0.044781482677731035,
+     "TimeDiff_s": -0.0201981707317295,
+     "TimeDiff_s_SE": 0.3231129501459728,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.2554347826086957,
+     "PosDiff_SE": 0.07126178511392128,
+     "TimeDiff_s": 1.660109890109897,
+     "TimeDiff_s_SE": 0.3286234714772735,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 1.2400568181818181,
+     "PosDiff_SE": 0.08181056436869037,
+     "TimeDiff_s": 7.214571912013527,
+     "TimeDiff_s_SE": 0.5116936955880954,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.5108695652173914,
+     "PosDiff_SE": 0.1319186796462297,
+     "TimeDiff_s": 9.923729729729708,
+     "TimeDiff_s_SE": 1.1531965313009842,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.10795454545454546,
+     "PosDiff_SE": 0.08175330730815822,
+     "TimeDiff_s": -2.4796906584992526,
+     "TimeDiff_s_SE": 0.5509669211018936,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.30434782608695654,
+     "PosDiff_SE": 0.15384481294871874,
+     "TimeDiff_s": -0.9397692307691979,
+     "TimeDiff_s_SE": 0.9173003127462904,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": 0.01849217638691323,
+     "PosDiff_SE": 0.03895157147900174,
+     "TimeDiff_s": -0.38788639760837357,
+     "TimeDiff_s_SE": 0.21518245515634327,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.05434782608695652,
+     "PosDiff_SE": 0.0765775177925236,
+     "TimeDiff_s": -0.2794157303371086,
+     "TimeDiff_s_SE": 0.49848074834733863,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.4431818181818182,
+     "PosDiff_SE": 0.04794629932355255,
+     "TimeDiff_s": 3.546315217391292,
+     "TimeDiff_s_SE": 0.5071482180369304,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.5543478260869565,
+     "PosDiff_SE": 0.08744147853588438,
+     "TimeDiff_s": 5.0694999999999855,
+     "TimeDiff_s_SE": 0.8096606082361884,
+     "Runs": 200
+    }
+   }
+  },
+  "10": {
+   "train": {
+    "PosDiff": 0.5302788137098207,
+    "PosDiff_SE": 0.023083471738757057,
+    "TimeDiff_s": 2.798823144104799,
+    "TimeDiff_s_SE": 0.17394948728927284,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.8043478260869565,
+    "PosDiff_SE": 0.04172442865519159,
+    "TimeDiff_s": 5.228853898561713,
+    "TimeDiff_s_SE": 0.30402331912652397,
+    "Runs": 1600
+   },
+   "Austin": {
+    "train": {
+     "PosDiff": 0.6150568181818182,
+     "PosDiff_SE": 0.05047060467677949,
+     "TimeDiff_s": 5.884990369181381,
+     "TimeDiff_s_SE": 0.4289744179984634,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.75,
+     "PosDiff_SE": 0.08018525118130385,
+     "TimeDiff_s": 9.31381927710844,
+     "TimeDiff_s_SE": 0.4775274398481171,
+     "Runs": 200
+    }
+   },
+   "Catalunya": {
+    "train": {
+     "PosDiff": 0.3678977272727273,
+     "PosDiff_SE": 0.04722417501585659,
+     "TimeDiff_s": 2.7185675675675753,
+     "TimeDiff_s_SE": 0.40413104017688073,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.45652173913043476,
+     "PosDiff_SE": 0.08258493362215488,
+     "TimeDiff_s": 3.0452875000000064,
+     "TimeDiff_s_SE": 0.6625645466591025,
+     "Runs": 200
+    }
+   },
+   "Melbourne": {
+    "train": {
+     "PosDiff": 0.7982954545454546,
+     "PosDiff_SE": 0.07585025440948291,
+     "TimeDiff_s": 1.6993416149068143,
+     "TimeDiff_s_SE": 0.44028274730075095,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.3641304347826086,
+     "PosDiff_SE": 0.13510237190002972,
+     "TimeDiff_s": 5.226267857142894,
+     "TimeDiff_s_SE": 0.7620550263364311,
+     "Runs": 200
+    }
+   },
+   "Monza": {
+    "train": {
+     "PosDiff": 0.14488636363636365,
+     "PosDiff_SE": 0.04930702687242853,
+     "TimeDiff_s": 0.6762170542635572,
+     "TimeDiff_s_SE": 0.34583728932698693,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.5543478260869565,
+     "PosDiff_SE": 0.08397646608494415,
+     "TimeDiff_s": 3.2913722222222734,
+     "TimeDiff_s_SE": 0.421556630598313,
+     "Runs": 200
+    }
+   },
+   "Sakhir": {
+    "train": {
+     "PosDiff": 1.4275568181818181,
+     "PosDiff_SE": 0.084338559438942,
+     "TimeDiff_s": 8.471656249999995,
+     "TimeDiff_s_SE": 0.5668339495944607,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.6793478260869565,
+     "PosDiff_SE": 0.143158039707699,
+     "TimeDiff_s": 11.275089655172419,
+     "TimeDiff_s_SE": 1.2473969235019748,
+     "Runs": 200
+    }
+   },
+   "Singapore": {
+    "train": {
+     "PosDiff": 0.22727272727272727,
+     "PosDiff_SE": 0.08288047680943372,
+     "TimeDiff_s": -1.7558632075471703,
+     "TimeDiff_s_SE": 0.6267216495002447,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.47282608695652173,
+     "PosDiff_SE": 0.15470218809157235,
+     "TimeDiff_s": 1.5002890173410521,
+     "TimeDiff_s_SE": 1.1535507463582273,
+     "Runs": 200
+    }
+   },
+   "Spielberg": {
+    "train": {
+     "PosDiff": -0.01991465149359886,
+     "PosDiff_SE": 0.043960689808981115,
+     "TimeDiff_s": -0.6186015151515248,
+     "TimeDiff_s_SE": 0.27153912492157184,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 0.10869565217391304,
+     "PosDiff_SE": 0.08818038714485868,
+     "TimeDiff_s": 0.1399715909090715,
+     "TimeDiff_s_SE": 0.5278562467525088,
+     "Runs": 200
+    }
+   },
+   "Suzuka": {
+    "train": {
+     "PosDiff": 0.6803977272727273,
+     "PosDiff_SE": 0.05623485701876791,
+     "TimeDiff_s": 6.1423023999999975,
+     "TimeDiff_s_SE": 0.6179275455864371,
+     "Runs": 800
+    },
+    "held_out": {
+     "PosDiff": 1.048913043478261,
+     "PosDiff_SE": 0.10347946751054916,
+     "TimeDiff_s": 9.702241830065397,
+     "TimeDiff_s_SE": 0.9623786691706255,
+     "Runs": 200
+    }
+   }
+  }
+ },
+ "LowerBar": {
+  "0.0": {
+   "train": {
+    "PosDiff": -0.003019001953471852,
+    "PosDiff_SE": 0.0022391412854513232,
+    "TimeDiff_s": 0.03935909737029171,
+    "TimeDiff_s_SE": 0.025655173441521597,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.005434782608695652,
+    "PosDiff_SE": 0.003184355378837019,
+    "TimeDiff_s": -0.0184999999999998,
+    "TimeDiff_s_SE": 0.05118064120864109,
+    "Runs": 1600
+   }
+  },
+  "0.25": {
+   "train": {
+    "PosDiff": -0.004617297105309891,
+    "PosDiff_SE": 0.0038987237827600796,
+    "TimeDiff_s": 0.07436303689181983,
+    "TimeDiff_s_SE": 0.04291212062474341,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.02377717391304348,
+    "PosDiff_SE": 0.007930069021151863,
+    "TimeDiff_s": 0.11607377049180313,
+    "TimeDiff_s_SE": 0.07097203762534679,
+    "Runs": 1600
+   }
+  },
+  "0.5": {
+   "train": {
+    "PosDiff": -0.005150062155922571,
+    "PosDiff_SE": 0.0050760321943196605,
+    "TimeDiff_s": 0.09702288165892159,
+    "TimeDiff_s_SE": 0.04737608450600252,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.03192934782608696,
+    "PosDiff_SE": 0.010820022367083352,
+    "TimeDiff_s": 0.4160247422680417,
+    "TimeDiff_s_SE": 0.12503984521683154,
+    "Runs": 1600
+   }
+  },
+  "1.0": {
+   "train": {
+    "PosDiff": 0.026460664180429763,
+    "PosDiff_SE": 0.007599832379612303,
+    "TimeDiff_s": 0.29658456545257816,
+    "TimeDiff_s_SE": 0.06235188747982025,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.08220108695652174,
+    "PosDiff_SE": 0.01715251347208961,
+    "TimeDiff_s": 0.7048461538461499,
+    "TimeDiff_s_SE": 0.14196560899754443,
+    "Runs": 1600
+   }
+  },
+  "1.5": {
+   "train": {
+    "PosDiff": 0.07689575563843012,
+    "PosDiff_SE": 0.010205213994011515,
+    "TimeDiff_s": 0.6501466690869491,
+    "TimeDiff_s_SE": 0.07763041690839255,
+    "Runs": 6400
+   },
+   "held_out": {
+    "PosDiff": 0.16576086956521738,
+    "PosDiff_SE": 0.024003219449273222,
+    "TimeDiff_s": 1.0158378756114579,
+    "TimeDiff_s_SE": 0.14901077842951865,
+    "Runs": 1600
+   }
+  }
+ }
+}
