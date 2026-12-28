@@ -794,6 +794,55 @@ All ± 0.02–0.04. Fix − before: green exactly 0.00, SC/VSC −0.23 to −0.6
 Robust step-9 models (notebook Part C, 2026-12-02): gradient boosting and the MLP retrained with moderate tyre errors (tyre inputs from a wrong tyre model per run, as v9; same 3-round protocol), head v5 robust, models `compare_{gradient_boosting,mlp}_moderate.npz`, runs `compare_*_moderatefix_{exact,moderate}_mc100`. Vs TUM, exact / moderate: gradient boosting −0.24 / −0.18, MLP −0.23 / −0.21, v9 −0.23 / −0.20 (all ± 0.02). Gradient boosting − MLP +0.03 (p 0.06) moderate, −0.01 exact; both level with v9; robust − exact-trained −0.55 (GB) and −0.66 (MLP) under moderate error, ±0.01 with exact tyres. So with robust training the model family makes no difference; the MLP stays the choice. Tables `simulator_vs_tum_robust.csv`, `head_to_head_robust.csv`.
 
 
+### Round 15: the field closes up behind the safety car (re-check)
+
+Building Barcelona 2025 showed that TUM's safety car leaves every car that has not yet crossed the line up to a lap behind. All
+rounds before this one raced with it. Cars more than 40 s behind the leader when the safety car goes in, 2019:
+
+| Real races (10 periods, races without a red flag) | TUM's simulator (per track) | With `integration/safety_car_queue.py` |
+|---:|---:|---:|
+| 2.3 % | 27–43 % | 2–13 % |
+
+A second correction concerns Suzuka: `fit_traffic.py` ignored the quadratic part of the tyre wear, so the time a car loses while
+it is attacked (`t_duel`) was measured as 0.33 s instead of 0.05 s (also `t_gap_overtake` 1.42 → 1.63). Monza and Barcelona 2019
+move by about one standard error and were left alone.
+
+Same networks, heads, seeds and tracks as round 14, nothing retrained, 20 × 100 races per track. `evaluate_pit_network.py --safety-car closed_up`;
+the 54 % of races without a safety car are identical and copied with `--reuse`. Places vs TUM's VSE, lower is better, ± 0.01–0.02:
+
+| Moderate tyre error | Round 14 | + safety car | + Suzuka | SC/VSC races, round 14 → both | Time vs TUM (both) | vs real (both) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Reacting rivals** | | | | | | |
+| **v12 SC ×5 seed 1** | −0.26 | −0.26 | **−0.26** | −0.23 → −0.23 | −1.4 s | −1.01 |
+| v9 | −0.12 | −0.13 | −0.12 | −0.10 → −0.10 | −1.0 s | −0.87 |
+| race-file plan | +0.37 | +0.43 | +0.43 | +0.54 → +0.65 | +2.5 s | −0.32 |
+| **Fixed rivals** | | | | | | |
+| **v9** | −0.20 | −0.23 | **−0.22** | −0.19 → −0.24 | −2.2 s | −0.82 |
+| v8 (exact-trained) | +0.31 | +0.30 | +0.30 | +0.34 → +0.33 | +3.5 s | −0.29 |
+| race-file plan | +0.27 | +0.28 | +0.29 | +0.40 → +0.43 | +1.5 s | −0.31 |
+
+With exact tyres: v12 −0.29 → −0.29, v9 −0.15 → −0.15 (reacting) and −0.24 → −0.25 (fixed), v8 −0.31 → −0.34, plan +0.00 → +0.03 and −0.07 → −0.09.
+Suzuka, v12 moderate: −0.31 → −0.34 (safety car) → −0.30 (both).
+
+- **The conclusions of round 14 hold.** No network moves by more than 0.03 places over all tracks. The lead over TUM's VSE is not an artefact of the
+  safety car. Every policy raced under the same wrong safety car, so the error largely cancelled in the comparison.
+- The single races do change (in a quarter of the safety-car races the driver finishes in another place, v12 changes its plan in 12 %), only the average difference does not.
+- The largest track change for a network is 0.13 places (v9 at Barcelona with fixed rivals −0.47 → −0.60, v12 at Sakhir −0.15 → −0.06), so quote the
+  per-track numbers from the new tables.
+- The simple race-file plan gets worse in safety-car races, so the networks' lead over it grows (v12 −0.63 → −0.69).
+
+Not re-raced: v10, v11, the hidden-track tables and the step-9 model comparison. The networks were trained on runs with TUM's safety car; retraining
+was not tested. Tables: [reacting](evidence/pit_network/reacting_rivals_closed_up_suzuka.csv), [fixed](evidence/pit_network/eight_tracks_closed_up_suzuka.csv);
+safety car only: [reacting](evidence/pit_network/reacting_rivals_closed_up.csv), [fixed](evidence/pit_network/eight_tracks_closed_up.csv).
+The committed Suzuka race file is unchanged; the corrected one is made with the two commands below.
+
+```sh
+.venv-data/Scripts/python data_pipeline/fit_traffic.py --year 2019 --round 17 --out integration/output/parameters/suzuka_fixed_traffic/Suzuka_2019_traffic.json
+.venv-tum/Scripts/python integration/write_fitted_pars.py --fit notes/evidence/fitted_parameters/Suzuka_2019_fit.json --traffic integration/output/parameters/suzuka_fixed_traffic/Suzuka_2019_traffic.json --out integration/output/parameters/suzuka_fixed_traffic/pars_Suzuka_2019_fitted.ini
+# then evaluate_pit_network.py as in round 14 plus --safety-car closed_up --reuse <round 14 folder>; Suzuka again with --race-files integration/output/parameters/suzuka_fixed_traffic
+```
+
+
 ## Next
 
 1. ~~Training runs with reacting rivals~~ done (rounds 10–11). ~~SC/VSC races~~ explained and fixed (round 14: the live flag). Keep a race-file-plan baseline and the tyre-error rows in every table.

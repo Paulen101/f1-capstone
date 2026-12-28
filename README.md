@@ -52,6 +52,8 @@ Melbourne, Sakhir and Suzuka were added later.
 | Eight tracks: Melbourne, Sakhir, Suzuka added (round 9) | Done: robust network level with TUM's VSE (-0.01 places) under realistic tyre error, 0.62 places ahead of the real strategies; still no transfer to unseen tracks |
 | Rivals that react through TUM's VSE (round 10) | Done: every policy loses about 0.1 places; robust network 0.11 behind TUM's VSE, still ahead of the plan and the real strategies |
 | Training runs with reacting rivals, all eight tracks (round 10) | In progress: 47 of 160 drivers; a two-track preview (Sakhir, Melbourne) cuts the gap to TUM's VSE from +0.45 to +0.22 places |
+| Re-check of the 2019 results with a corrected safety car and Suzuka traffic (`notes/pit_network.md`, round 15) | Done: conclusions hold, best network 0.26 places ahead of TUM's VSE with reacting rivals |
+| Simulator check on 2022+ races: Monza, Barcelona, Singapore, Austin 2025 (`notes/simulator_check_2025.md`) | Done: pit loss carries over; plans made with old data cost 0.4 s in the median; finishing order beats the grid only at Monza; tyre wear is off in both directions |
 
 ## Layout
 

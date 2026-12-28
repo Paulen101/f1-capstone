@@ -14,6 +14,8 @@ from integration.pit_network import (FEATURES, EnsembleNetwork, FixedHead, Netwo
                                      degradation, feature_vector, load_model, neutral_pit_savings, pit_now, save_ensemble,
                                      tyre_features)
 
+from integration.safety_car_queue import SafetyCarQueue
+
 ROOT = Path(__file__).resolve().parents[1]
 QUAD = {"tire_deg_model": "quad", "A3": {"k_0": 0.0, "k_1_quad": 0.02, "k_2_quad": 0.001},
         "A4": {"k_0": -0.5, "k_1_quad": 0.05, "k_2_quad": 0.001}}
@@ -152,7 +154,7 @@ class SimulatorTests(unittest.TestCase):
         cls.tot = cls.pars["race_pars"]["tot_no_laps"]
 
     def race(self, network, seed=3, compound_choice=None, second_compound=None, other_compounds=None, head=None,
-             limits=None, driver="VER"):
+             limits=None, driver="VER", close_up=False):
         from racesim.src.race import Race
         random.seed(seed)
         np.random.seed(seed)
@@ -161,9 +163,12 @@ class SimulatorTests(unittest.TestCase):
                               self.pars["vse_pars"]["location_cat"], 20.0, compound_choice=compound_choice,
                               second_compound=second_compound, other_compounds=other_compounds,
                               compound_head=head, limits=limits)
+        vse = race.vse
+        if close_up:
+            race.vse = SafetyCarQueue(race)
         race.simulate_race()
         self.assertEqual(race.result_status, 0)
-        return race, race.vse
+        return race, vse
 
     def stops(self, race):
         idx = next(i for i, d in enumerate(race.drivers_list) if d.initials == "VER")
@@ -197,14 +202,23 @@ class SimulatorTests(unittest.TestCase):
             with self.subTest(driver=driver):
                 self.check_live_flag(driver)
 
-    def check_live_flag(self, driver):
+    def test_live_situation_with_the_closed_up_field(self):
+        """With the corrected safety car the network must see the same situation live as after the race, also for a car
+        that was far behind (KUB, last). KUB's own phase can start a lap before the leader's (see above), so the
+        values that follow the flag are compared for VER only."""
+        self.check_live_flag("VER", close_up=True)
+        self.check_live_flag("KUB", close_up=True, skip=("Flag", "PitLossNow_s"))
+
+    def check_live_flag(self, driver, close_up=False, skip=()):
         network = StubNetwork(self.tot, pit_from=10 ** 6)
-        race, vse = self.race(network, seed=5, driver=driver)
+        race, vse = self.race(network, seed=5, driver=driver, close_up=close_up)
         neutral = [lap for lap in range(2, self.tot - 1) if race.flagstates[lap] in ("SC", "VSC")]
         self.assertTrue(neutral)
         for lap, x in zip(range(2, self.tot - 1), network.inputs):
             recorded = feature_vector(vse.situation(lap))
             for name, a, b in zip(FEATURES, x, recorded):
+                if name.startswith(tuple(skip)):
+                    continue
                 self.assertTrue(math.isclose(a, b, abs_tol=1e-9), "lap %d %s: live %s, after %s" % (lap, name, a, b))
 
     def test_second_stop_after_min_stint(self):
@@ -304,6 +318,27 @@ class SimulatorTests(unittest.TestCase):
         expected = choice.choose(start, 29 / self.tot)
         self.assertEqual(self.stops(race), [(30, expected)])
         self.assertEqual(vse.decisions[-1]["Compound"], expected)
+
+
+class ReuseTests(unittest.TestCase):
+    def test_only_safe_races_are_copied(self):
+        """Copied: same tyre error and rivals, no safety car, first seed valid. Everything else is raced again."""
+        import csv
+        from integration.evaluate_pit_network import reusable
+        from integration.label_generator import run_seed
+        base = {"Track": "Monza", "Driver": "VER", "Policy": "network_head", "TyreError": "moderate", "Rivals": "tum",
+                "SCPhases": 0, "VSCPhases": 1}
+        rows = [dict(base, Run=0, Seed=run_seed(7, 0, 0)), dict(base, Run=1, Seed=run_seed(7, 1, 0), SCPhases=1),
+                dict(base, Run=2, Seed=run_seed(7, 2, 1)), dict(base, Run=3, Seed=run_seed(7, 3, 0), Rivals="real"),
+                dict(base, Run=4, Seed=run_seed(7, 4, 0), TyreError="exact"),
+                dict(base, Run=5, Seed=run_seed(7, 5, 0), TyreError="exact", Policy="tum")]
+        with tempfile.TemporaryDirectory() as folder:
+            with open(Path(folder) / "runs.csv", "w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            found = reusable([folder], 7, "moderate", "tum")
+        self.assertEqual(sorted((key[2], key[3]) for key in found), [("network_head", 0), ("tum", 5)])
 
 
 class RaceFilePlanTests(unittest.TestCase):

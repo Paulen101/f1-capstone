@@ -1,0 +1,56 @@
+{
+  "race_file": "pars_Austin_2025_forecast.ini",
+  "sha256": "459a74ee21339222275910c3d800c16702a0c6a026ff98d2937e06c000a2471c",
+  "variant": "forecast",
+  "measured_on_the_race_itself": [],
+  "training_years": [
+    2022,
+    2023,
+    2024
+  ],
+  "inputs": "notes/evidence/race_inputs/Austin_2025_inputs.json",
+  "inputs_sha256": "12a372091b49a53b9a26c7ed64e44157260bba6b31bbb6e2a9a9a384d29189fa",
+  "random_event_file": "pars_mcs_Austin_2025.ini",
+  "compounds": {
+    "HARD": "C1",
+    "MEDIUM": "C3",
+    "SOFT": "C4"
+  },
+  "kept_from_tum": {
+    "file": "pars_Austin_2019.ini",
+    "sha256": "6960d79eaeac0468aa4a56b87ddf6d0109a1d270c7dc023c767c4eb8b1e8f0c1",
+    "race_pars": [
+      "min_t_dist_sc",
+      "use_drs",
+      "drs_window",
+      "drs_allow_lap",
+      "drs_sc_delay"
+    ],
+    "track_pars": [
+      "t_pit_tirechange_min",
+      "pits_aft_finishline",
+      "t_gap_overtake_vel",
+      "t_drseffect",
+      "mult_t_lap_sc",
+      "mult_t_lap_fcy"
+    ],
+    "tireset_pars": [
+      "mult_tiredeg_sc",
+      "mult_tiredeg_fcy",
+      "t_add_coldtires"
+    ],
+    "vse_pars": [
+      "location_cat"
+    ],
+    "random_events": [
+      "p_accident",
+      "p_failure",
+      "p_fcy_phases"
+    ]
+  },
+  "assumed": {
+    "m_fuel": 110.0,
+    "vel_max": "equal for all cars",
+    "t_pit_tirechange_add": 4.0
+  }
+}

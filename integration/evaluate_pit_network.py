@@ -28,6 +28,10 @@ compound from the race situation, so rivals can cover an undercut or stop under 
 With --tyre-error moderate or large, the network and race_file_plan policies believe a wrong tyre model drawn
 per race (integration/tyre_uncertainty.py); the simulator, TUM's VSE and the other drivers keep the true one.
 
+With --safety-car closed_up the field catches the safety car (integration/safety_car_queue.py); the default is TUM's own,
+which leaves cars up to a lap behind. This changes races with a safety car only, so --reuse FOLDER copies the
+other races of an earlier run with the same settings instead of simulating them again.
+
 Seeds start at --seed (default 500000), far from the training runs' 0-199, so these are new random races.
 Output in --out (default integration/output/evaluation/<model>_mc<runs>/): runs.csv (one row per simulated
 race) and manifest.json. data_pipeline/summarise_evaluation.py compares the policies.
@@ -55,7 +59,11 @@ YEAR = 2019
 SITUATIONS = ROOT / "integration/output/situations"
 
 
-def race_file(track: str) -> Path:
+def race_file(track: str, folder: Path = None) -> Path:
+    """The fitted race file; one in `folder` (--race-files) goes first."""
+    name = "pars_%s_%d_fitted.ini" % (track, YEAR)
+    if folder and (Path(folder) / name).exists():
+        return Path(folder) / name
     return ROOT / "integration/parameters" / ("pars_%s_%d_fitted.ini" % (track, YEAR))
 
 
@@ -73,6 +81,20 @@ def label_lap(track: str, driver: str, runs: int = 200):
     return pick_label(rows)
 
 
+def reusable(folders: list, seed: int, tyre_error: str, rivals: str) -> dict:
+    """{(track, driver, policy, run): row} of earlier races without a safety car. A race counts only if its first seed
+    was valid: an earlier rejected attempt could have had a safety car."""
+    rows = {}
+    for folder in folders:
+        with open(Path(folder) / "runs.csv", newline="") as stream:
+            for row in csv.DictReader(stream):
+                error, others = row.setdefault("TyreError", "exact"), row.setdefault("Rivals", "real")
+                same = others == rivals and (error == tyre_error or row["Policy"] in ("tum", "real", "fixed"))
+                if same and int(row["SCPhases"]) == 0 and int(row["Seed"]) == run_seed(seed, int(row["Run"]), 0):
+                    rows[row["Track"], row["Driver"], row["Policy"], int(row["Run"])] = row
+    return rows
+
+
 def simulate(task):
     """All runs of one (track, driver, policy). Runs in a worker process."""
     settings, track, driver, policy, runs = task
@@ -81,7 +103,7 @@ def simulate(task):
     from racesim.src.race import Race
     from integration.fixed_lap_policy import FixedLapPolicy, FixedLapVSE
     from integration.pit_network import NetworkVSE, PitNetwork, load_model
-    source = race_file(track)
+    source = race_file(track, settings.get("race_files"))
     args = argparse.Namespace(race=str(source), driver=driver, deterministic=False, events="sampled")
     _, pars, paths, _, _ = load(args)
     if policy == "real":
@@ -163,6 +185,9 @@ def simulate(task):
                 race.vse = FixedLapVSE(race.vse, driver, PlannedStopsPolicy(planned))
             elif policy == "fixed":
                 race.vse = FixedLapVSE(race.vse, driver, FixedLapPolicy(fixed_lap, stop))
+            if settings.get("safety_car") == "closed_up":
+                from integration.safety_car_queue import SafetyCarQueue
+                race.vse = SafetyCarQueue(race)
             race.simulate_race()
             if race.result_status == 0:
                 break
@@ -207,6 +232,11 @@ def main():
                              "(integration/tyre_uncertainty.py); the simulator keeps the true one")
     parser.add_argument("--rivals", choices=["real", "tum"], default="real",
                         help="other drivers: their real strategy, or TUM's supervised VSE reacting to the race")
+    parser.add_argument("--safety-car", choices=["tum", "closed_up"], default="tum",
+                        help="closed_up: the field catches the safety car, as in reality")
+    parser.add_argument("--reuse", nargs="*", default=[], help="folders of earlier runs (same model, seeds, race "
+                        "files) whose races without a safety car are copied")
+    parser.add_argument("--race-files", type=Path, help="folder with race files that replace the committed ones")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 8):
@@ -215,19 +245,25 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     settings = {"model": str(args.model.resolve()), "seed": args.seed, "min_stint": args.min_stint,
                 "compound_head": str(args.compound_head.resolve()), "widths": str(args.widths.resolve()),
-                "tyre_error": args.tyre_error, "rivals": args.rivals}
+                "tyre_error": args.tyre_error, "rivals": args.rivals,
+                "safety_car": args.safety_car, "race_files": str(args.race_files.resolve()) if args.race_files else None}
+    done = reusable(args.reuse, args.seed, args.tyre_error, args.rivals)
+    rows = []
     tasks = []
     for track in args.tracks:
-        drivers = sorted(stop_compounds(parse_pars(race_file(track).read_bytes().decode("utf-8"))))
+        drivers = sorted(stop_compounds(parse_pars(race_file(track, args.race_files).read_bytes().decode("utf-8"))))
         for driver in args.drivers or drivers:
             if driver not in drivers:
                 continue
             for policy in args.policies:
-                for first in range(0, args.runs, args.chunk):
-                    tasks.append((settings, track, driver, policy,
-                                  list(range(first, min(first + args.chunk, args.runs)))))
+                old = {run: done[track, driver, policy, run] for run in range(args.runs)
+                       if (track, driver, policy, run) in done}
+                rows += old.values()
+                left = [run for run in range(args.runs) if run not in old]
+                for first in range(0, len(left), args.chunk):
+                    tasks.append((settings, track, driver, policy, left[first:first + args.chunk]))
     started = time.perf_counter()
-    rows, invalid = [], 0
+    invalid, reused = 0, len(rows)
     from integration.workers import worker_count
     jobs = worker_count(args.jobs)
     print("%d worker processes" % jobs, flush=True)
@@ -243,7 +279,9 @@ def main():
         writer.writerows(rows)
     manifest = {"model": str(args.model), "model_sha256": hashlib.sha256(args.model.read_bytes()).hexdigest(),
                 "tracks": args.tracks, "drivers": args.drivers, "policies": args.policies, "runs": args.runs,
-                "seed": args.seed, "tyre_error": args.tyre_error, "rivals": args.rivals, "invalid_attempts": invalid, "races": len(rows),
+                "seed": args.seed, "tyre_error": args.tyre_error, "rivals": args.rivals,
+                "safety_car": args.safety_car, "race_files": str(args.race_files) if args.race_files else None,
+                "reused_races": reused, "reused_from": args.reuse, "invalid_attempts": invalid, "races": len(rows),
                 "seconds": round(time.perf_counter() - started)}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print("wrote %s: %d races, %d invalid attempts re-run (%.0f s)"

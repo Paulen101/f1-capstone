@@ -1,0 +1,62 @@
+{
+  "race_file": "pars_Monza_2025_insample.ini",
+  "sha256": "8ee23014244a12db368682b3f4d54b72951d119b8c79f0ef807724ed218b1ba3",
+  "variant": "insample",
+  "measured_on_the_race_itself": [
+    "tyres",
+    "pace",
+    "pit",
+    "traffic",
+    "start"
+  ],
+  "training_years": [
+    2022,
+    2023,
+    2024
+  ],
+  "inputs": "notes/evidence/race_inputs/Monza_2025_inputs.json",
+  "inputs_sha256": "d1c5b51b060a6b580b88f8228674ad86f8c68d79371481462bfa81f1f22f8c0b",
+  "random_event_file": "pars_mcs_Monza_2025.ini",
+  "compounds": {
+    "HARD": "C3",
+    "MEDIUM": "C4",
+    "SOFT": "C5"
+  },
+  "kept_from_tum": {
+    "file": "pars_Monza_2019.ini",
+    "sha256": "9c1e8b56ea3d1ef8fdfd1e9c05e4bf54a503659bf0c0da8b6f2bb918f49ff5c9",
+    "race_pars": [
+      "min_t_dist_sc",
+      "use_drs",
+      "drs_window",
+      "drs_allow_lap",
+      "drs_sc_delay"
+    ],
+    "track_pars": [
+      "t_pit_tirechange_min",
+      "pits_aft_finishline",
+      "t_gap_overtake_vel",
+      "t_drseffect",
+      "mult_t_lap_sc",
+      "mult_t_lap_fcy"
+    ],
+    "tireset_pars": [
+      "mult_tiredeg_sc",
+      "mult_tiredeg_fcy",
+      "t_add_coldtires"
+    ],
+    "vse_pars": [
+      "location_cat"
+    ],
+    "random_events": [
+      "p_accident",
+      "p_failure",
+      "p_fcy_phases"
+    ]
+  },
+  "assumed": {
+    "m_fuel": 110.0,
+    "vel_max": "equal for all cars",
+    "t_pit_tirechange_add": 4.0
+  }
+}

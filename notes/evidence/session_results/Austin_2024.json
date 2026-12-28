@@ -1,0 +1,308 @@
+{
+ "source": "https://api.jolpi.ca/ergast/f1/2024/circuits/americas/results.json?limit=100",
+ "race": "United States Grand Prix",
+ "round": 19,
+ "date": "2024-10-20",
+ "drivers": [
+  {
+   "driver": "LEC",
+   "name": "Charles Leclerc",
+   "number": 16,
+   "position": 1,
+   "grid": 4,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5709.639,
+   "qualifying_s": [
+    93.241,
+    92.962,
+    92.74
+   ]
+  },
+  {
+   "driver": "SAI",
+   "name": "Carlos Sainz",
+   "number": 55,
+   "position": 2,
+   "grid": 3,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5718.201,
+   "qualifying_s": [
+    93.556,
+    92.836,
+    92.652
+   ]
+  },
+  {
+   "driver": "VER",
+   "name": "Max Verstappen",
+   "number": 1,
+   "position": 3,
+   "grid": 2,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5729.051,
+   "qualifying_s": [
+    93.046,
+    92.584,
+    92.361
+   ]
+  },
+  {
+   "driver": "NOR",
+   "name": "Lando Norris",
+   "number": 4,
+   "position": 4,
+   "grid": 1,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5729.993,
+   "qualifying_s": [
+    93.616,
+    92.851,
+    92.33
+   ]
+  },
+  {
+   "driver": "PIA",
+   "name": "Oscar Piastri",
+   "number": 81,
+   "position": 5,
+   "grid": 5,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5731.56,
+   "qualifying_s": [
+    93.864,
+    93.057,
+    92.95
+   ]
+  },
+  {
+   "driver": "RUS",
+   "name": "George Russell",
+   "number": 63,
+   "position": 6,
+   "grid": 20,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5765.934,
+   "qualifying_s": [
+    93.536,
+    93.142,
+    92.974
+   ]
+  },
+  {
+   "driver": "PER",
+   "name": "Sergio Pérez",
+   "number": 11,
+   "position": 7,
+   "grid": 9,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5768.711,
+   "qualifying_s": [
+    93.611,
+    93.02,
+    null
+   ]
+  },
+  {
+   "driver": "HUL",
+   "name": "Nico Hülkenberg",
+   "number": 27,
+   "position": 8,
+   "grid": 11,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5772.596,
+   "qualifying_s": [
+    93.601,
+    93.544,
+    null
+   ]
+  },
+  {
+   "driver": "LAW",
+   "name": "Liam Lawson",
+   "number": 30,
+   "position": 9,
+   "grid": 19,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5780.202,
+   "qualifying_s": [
+    93.339,
+    null,
+    null
+   ]
+  },
+  {
+   "driver": "COL",
+   "name": "Franco Colapinto",
+   "number": 43,
+   "position": 10,
+   "grid": 15,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5781.618,
+   "qualifying_s": [
+    94.062,
+    null,
+    null
+   ]
+  },
+  {
+   "driver": "MAG",
+   "name": "Kevin Magnussen",
+   "number": 20,
+   "position": 11,
+   "grid": 8,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5789.421,
+   "qualifying_s": [
+    93.564,
+    93.474,
+    93.481
+   ]
+  },
+  {
+   "driver": "GAS",
+   "name": "Pierre Gasly",
+   "number": 10,
+   "position": 12,
+   "grid": 6,
+   "laps": 56,
+   "status": "Finished",
+   "time_s": 5800.197,
+   "qualifying_s": [
+    93.55,
+    93.162,
+    93.018
+   ]
+  },
+  {
+   "driver": "ALO",
+   "name": "Fernando Alonso",
+   "number": 14,
+   "position": 13,
+   "grid": 7,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5711.365,
+   "qualifying_s": [
+    93.973,
+    93.429,
+    93.309
+   ]
+  },
+  {
+   "driver": "TSU",
+   "name": "Yuki Tsunoda",
+   "number": 22,
+   "position": 14,
+   "grid": 10,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5717.851,
+   "qualifying_s": [
+    93.795,
+    93.506,
+    null
+   ]
+  },
+  {
+   "driver": "STR",
+   "name": "Lance Stroll",
+   "number": 18,
+   "position": 15,
+   "grid": 13,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5726.622,
+   "qualifying_s": [
+    94.033,
+    93.759,
+    null
+   ]
+  },
+  {
+   "driver": "ALB",
+   "name": "Alexander Albon",
+   "number": 23,
+   "position": 16,
+   "grid": 14,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5727.731,
+   "qualifying_s": [
+    94.051,
+    null,
+    null
+   ]
+  },
+  {
+   "driver": "BOT",
+   "name": "Valtteri Bottas",
+   "number": 77,
+   "position": 17,
+   "grid": 16,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5743.972,
+   "qualifying_s": [
+    94.152,
+    null,
+    null
+   ]
+  },
+  {
+   "driver": "OCO",
+   "name": "Esteban Ocon",
+   "number": 31,
+   "position": 18,
+   "grid": 12,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5751.751,
+   "qualifying_s": [
+    93.986,
+    93.597,
+    null
+   ]
+  },
+  {
+   "driver": "ZHO",
+   "name": "Guanyu Zhou",
+   "number": 24,
+   "position": 19,
+   "grid": 18,
+   "laps": 55,
+   "status": "Lapped",
+   "time_s": 5758.879,
+   "qualifying_s": [
+    94.228,
+    null,
+    null
+   ]
+  },
+  {
+   "driver": "HAM",
+   "name": "Lewis Hamilton",
+   "number": 44,
+   "position": 20,
+   "grid": 17,
+   "laps": 1,
+   "status": "Retired",
+   "time_s": null,
+   "qualifying_s": [
+    94.154,
+    null,
+    null
+   ]
+  }
+ ]
+}

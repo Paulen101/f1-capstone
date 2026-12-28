@@ -47,7 +47,9 @@ def free_air_time(laps: pd.DataFrame, fit: dict) -> pd.Series:
     levels = laps.Driver.map(fit["driver_level_s"])
     k0 = laps.Compound.map({c: t["k0_s"] for c, t in fit["tyres"].items()})
     k1 = laps.Compound.map({c: t["k1_s_per_lap"] for c, t in fit["tyres"].items()})
-    return levels - fit["trend_s_per_lap"] * (laps.LapNumber - 1) + k0 + k1 * (laps.TyreLife - 1)
+    k2 = laps.Compound.map({c: t.get("k2_s_per_lap2", 0.0) for c, t in fit["tyres"].items()})
+    age = laps.TyreLife - 1
+    return levels - fit["trend_s_per_lap"] * (laps.LapNumber - 1) + k0 + k1 * age + k2 * age ** 2
 
 
 def pairs(laps: pd.DataFrame, fit: dict, top_speed: dict) -> pd.DataFrame:

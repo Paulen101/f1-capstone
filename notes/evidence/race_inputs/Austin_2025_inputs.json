@@ -1,0 +1,651 @@
+{
+ "track": "Austin",
+ "location": "Austin",
+ "train_years": [
+  2022,
+  2023,
+  2024
+ ],
+ "test_year": 2025,
+ "round": 19,
+ "total_laps": 56,
+ "pole_s": 92.51,
+ "entries": {
+  "VER": {
+   "name": "Max Verstappen",
+   "number": 1,
+   "grid": 1,
+   "team": "Red Bull Racing"
+  },
+  "NOR": {
+   "name": "Lando Norris",
+   "number": 4,
+   "grid": 2,
+   "team": "McLaren"
+  },
+  "LEC": {
+   "name": "Charles Leclerc",
+   "number": 16,
+   "grid": 3,
+   "team": "Ferrari"
+  },
+  "HAM": {
+   "name": "Lewis Hamilton",
+   "number": 44,
+   "grid": 5,
+   "team": "Ferrari"
+  },
+  "PIA": {
+   "name": "Oscar Piastri",
+   "number": 81,
+   "grid": 6,
+   "team": "McLaren"
+  },
+  "RUS": {
+   "name": "George Russell",
+   "number": 63,
+   "grid": 4,
+   "team": "Mercedes"
+  },
+  "TSU": {
+   "name": "Yuki Tsunoda",
+   "number": 22,
+   "grid": 13,
+   "team": "Red Bull Racing"
+  },
+  "HUL": {
+   "name": "Nico Hülkenberg",
+   "number": 27,
+   "grid": 11,
+   "team": "Kick Sauber"
+  },
+  "BEA": {
+   "name": "Oliver Bearman",
+   "number": 87,
+   "grid": 8,
+   "team": "Haas F1 Team"
+  },
+  "ALO": {
+   "name": "Fernando Alonso",
+   "number": 14,
+   "grid": 10,
+   "team": "Aston Martin"
+  },
+  "LAW": {
+   "name": "Liam Lawson",
+   "number": 30,
+   "grid": 12,
+   "team": "Racing Bulls"
+  },
+  "STR": {
+   "name": "Lance Stroll",
+   "number": 18,
+   "grid": 19,
+   "team": "Aston Martin"
+  },
+  "ANT": {
+   "name": "Andrea Kimi Antonelli",
+   "number": 12,
+   "grid": 7,
+   "team": "Mercedes"
+  },
+  "ALB": {
+   "name": "Alexander Albon",
+   "number": 23,
+   "grid": 18,
+   "team": "Williams"
+  },
+  "OCO": {
+   "name": "Esteban Ocon",
+   "number": 31,
+   "grid": 17,
+   "team": "Haas F1 Team"
+  },
+  "HAD": {
+   "name": "Isack Hadjar",
+   "number": 6,
+   "grid": 20,
+   "team": "Racing Bulls"
+  },
+  "COL": {
+   "name": "Franco Colapinto",
+   "number": 43,
+   "grid": 15,
+   "team": "Alpine"
+  },
+  "BOR": {
+   "name": "Gabriel Bortoleto",
+   "number": 5,
+   "grid": 16,
+   "team": "Kick Sauber"
+  },
+  "GAS": {
+   "name": "Pierre Gasly",
+   "number": 10,
+   "grid": 14,
+   "team": "Alpine"
+  },
+  "SAI": {
+   "name": "Carlos Sainz",
+   "number": 55,
+   "grid": 9,
+   "team": "Williams"
+  }
+ },
+ "did_not_start": [],
+ "retirements": {
+  "SAI": 5
+ },
+ "strategies": {
+  "ALB": [
+   [
+    0,
+    "HARD",
+    0
+   ],
+   [
+    7,
+    "MEDIUM",
+    0
+   ],
+   [
+    36,
+    "SOFT",
+    0
+   ]
+  ],
+  "ALO": [
+   [
+    0,
+    "MEDIUM",
+    1
+   ],
+   [
+    30,
+    "SOFT",
+    3
+   ]
+  ],
+  "ANT": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    31,
+    "SOFT",
+    3
+   ]
+  ],
+  "BEA": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    30,
+    "SOFT",
+    3
+   ]
+  ],
+  "BOR": [
+   [
+    0,
+    "SOFT",
+    0
+   ],
+   [
+    14,
+    "MEDIUM",
+    0
+   ],
+   [
+    36,
+    "SOFT",
+    0
+   ]
+  ],
+  "COL": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    32,
+    "SOFT",
+    2
+   ]
+  ],
+  "GAS": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    27,
+    "SOFT",
+    2
+   ]
+  ],
+  "HAD": [
+   [
+    0,
+    "HARD",
+    0
+   ],
+   [
+    28,
+    "SOFT",
+    0
+   ]
+  ],
+  "HAM": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    31,
+    "SOFT",
+    2
+   ]
+  ],
+  "HUL": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    33,
+    "SOFT",
+    3
+   ]
+  ],
+  "LAW": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    30,
+    "SOFT",
+    0
+   ]
+  ],
+  "LEC": [
+   [
+    0,
+    "SOFT",
+    3
+   ],
+   [
+    22,
+    "MEDIUM",
+    0
+   ]
+  ],
+  "NOR": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    32,
+    "SOFT",
+    6
+   ]
+  ],
+  "OCO": [
+   [
+    0,
+    "HARD",
+    0
+   ],
+   [
+    24,
+    "MEDIUM",
+    0
+   ]
+  ],
+  "PIA": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    30,
+    "SOFT",
+    3
+   ]
+  ],
+  "RUS": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    33,
+    "SOFT",
+    3
+   ]
+  ],
+  "SAI": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ]
+  ],
+  "STR": [
+   [
+    0,
+    "SOFT",
+    0
+   ],
+   [
+    28,
+    "MEDIUM",
+    1
+   ]
+  ],
+  "TSU": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    29,
+    "SOFT",
+    0
+   ]
+  ],
+  "VER": [
+   [
+    0,
+    "MEDIUM",
+    0
+   ],
+   [
+    33,
+    "SOFT",
+    2
+   ]
+  ]
+ },
+ "neutral_laps": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "neutral_phases": [
+  [
+   6.459,
+   8.099,
+   "VSC"
+  ]
+ ],
+ "forecast": {
+  "fit": {
+   "trend": 0.06178,
+   "tyres": {
+    "HARD": {
+     "k0": 0.0,
+     "k1": 0.04288
+    },
+    "MEDIUM": {
+     "k0": -0.43422,
+     "k1": 0.06253
+    },
+    "SOFT": {
+     "k0": -0.82016,
+     "k1": 0.07773,
+     "k2": 0.0
+    }
+   },
+   "rmse": 0.42379,
+   "cv": {
+    "lin": 0.5272,
+    "quad": 0.5273
+   },
+   "wear_model": "lin",
+   "laps": {
+    "HARD": 730,
+    "MEDIUM": 571
+   },
+   "borrowed_from_other_tracks": {
+    "SOFT": {
+     "k0": -0.38594,
+     "k1": 0.01519,
+     "races": 10
+    }
+   }
+  },
+  "levels": {
+   "VER": 100.82421,
+   "NOR": 100.82216,
+   "LEC": 101.16191,
+   "HAM": 101.27101,
+   "PIA": 100.92023,
+   "RUS": 101.23231,
+   "TSU": 101.8846,
+   "HUL": 101.83105,
+   "BEA": 101.6026,
+   "ALO": 101.77987,
+   "LAW": 101.76411,
+   "STR": 102.26089,
+   "ANT": 101.32404,
+   "ALB": 101.9179,
+   "OCO": 101.94282,
+   "HAD": 101.66736,
+   "COL": 102.22626,
+   "BOR": 101.85409,
+   "GAS": 102.01045,
+   "SAI": 101.89629
+  },
+  "traffic": {
+   "min_t_dist": 0.4643,
+   "t_duel": 0.12214,
+   "t_overtake_loser": 1.17197,
+   "t_gap_overtake": 0.51107,
+   "counts": {
+    "pairs": 2025,
+    "close_pairs": 557,
+    "passes": 95,
+    "duel_laps": 70,
+    "passes_clear_ahead": 57
+   }
+  },
+  "pit": {
+   "green_stops": 83,
+   "in": 0.867,
+   "out": 20.179,
+   "by_year": {
+    "2022": 20.72,
+    "2023": 21.08,
+    "2024": 21.91
+   },
+   "shift_fcy": [
+    -1.13175,
+    -2.28525
+   ],
+   "shift_sc": [
+    -1.176,
+    -3.19075
+   ]
+  },
+  "start": {
+   "t_loss_firstlap": 0.57735,
+   "t_loss_pergridpos": 0.487,
+   "sigma": 0.95495,
+   "laps": 18
+  }
+ },
+ "insample": {
+  "fit": {
+   "trend": 0.04812,
+   "tyres": {
+    "MEDIUM": {
+     "k0": 0.0,
+     "k1": 0.04598
+    },
+    "SOFT": {
+     "k0": -0.0,
+     "k1": 0.04598
+    },
+    "HARD": {
+     "k0": 0.43422,
+     "k1": 0.02633,
+     "k2": 0.0
+    }
+   },
+   "rmse": 0.36416,
+   "cv": {
+    "lin": 0.4108,
+    "quad": 0.4121
+   },
+   "wear_model": "lin",
+   "laps": {
+    "MEDIUM": 241,
+    "SOFT": 251
+   }
+  },
+  "levels": {
+   "VER": 99.82769,
+   "NOR": 99.68585,
+   "LEC": 99.92425,
+   "HAM": 100.2354,
+   "PIA": 100.2727,
+   "RUS": 100.33724,
+   "TSU": 100.80506,
+   "HUL": 100.65458,
+   "BEA": 100.7749,
+   "ALO": 100.91617,
+   "LAW": 101.13105,
+   "STR": 101.10171,
+   "ANT": 100.30278,
+   "ALB": 100.7789,
+   "OCO": 100.89103,
+   "HAD": 101.03052,
+   "COL": 101.42452,
+   "BOR": 100.97321,
+   "GAS": 101.74667,
+   "SAI": 100.89977
+  },
+  "traffic": {
+   "min_t_dist": 0.5032,
+   "t_duel": 0.03508,
+   "t_overtake_loser": 1.21872,
+   "t_gap_overtake": 0.61509,
+   "counts": {
+    "pairs": 785,
+    "close_pairs": 227,
+    "passes": 22,
+    "duel_laps": 42,
+    "passes_clear_ahead": 13
+   }
+  },
+  "pit": {
+   "green_stops": 18,
+   "in": 1.61925,
+   "out": 19.69012,
+   "by_year": {
+    "2025": 21.95
+   },
+   "shift_fcy": [
+    -1.13175,
+    -2.28525
+   ],
+   "shift_sc": [
+    -1.176,
+    -3.19075
+   ]
+  },
+  "start": {
+   "t_loss_firstlap": 2.16194,
+   "t_loss_pergridpos": 0.44985,
+   "sigma": 0.89217,
+   "laps": 19
+  },
+  "levels_with_forecast_tyres": {
+   "VER": 100.50754,
+   "NOR": 100.19863,
+   "LEC": 100.46221,
+   "HAM": 101.06903,
+   "PIA": 100.99163,
+   "RUS": 101.16073,
+   "TSU": 101.40524,
+   "HUL": 101.3003,
+   "BEA": 101.58442,
+   "ALO": 101.46664,
+   "LAW": 101.49889,
+   "STR": 101.57047,
+   "ANT": 101.00381,
+   "ALB": 101.34732,
+   "OCO": 101.60894,
+   "HAD": 101.86891,
+   "COL": 102.2462,
+   "BOR": 101.80037,
+   "GAS": 102.27496,
+   "SAI": 101.58306
+  },
+  "drivers_without_own_level": [
+   "SAI"
+  ]
+ },
+ "pace_choice": {
+  "weight_on_qualifying": 0.25,
+  "training_error_s_by_weight": {
+   "0.0": [
+    0.331,
+    0.205,
+    0.293
+   ],
+   "0.25": [
+    0.279,
+    0.21,
+    0.317
+   ],
+   "0.5": [
+    0.264,
+    0.243,
+    0.359
+   ],
+   "0.75": [
+    0.273,
+    0.317,
+    0.408
+   ],
+   "1.0": [
+    0.285,
+    0.4,
+    0.457
+   ]
+  },
+  "median_level_over_pole_s": {
+   "2022": 10.09676,
+   "2023": 8.75036,
+   "2024": 8.93886
+  }
+ },
+ "monte_carlo": {
+  "stop_time_vs_race_median_fisk": [
+   4.22845,
+   -2.05385,
+   2.0727
+  ],
+  "lap_noise_s": 0.21858,
+  "start_noise_s": 0.95495
+ }
+}
