@@ -1,0 +1,3 @@
+Variant,Driver,PlacesGainedByStopping,SecondsGainedByStopping
+forecast,ALB,4,12.0
+insample,ALB,-4,-13.4

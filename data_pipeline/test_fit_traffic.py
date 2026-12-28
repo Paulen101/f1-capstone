@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from data_pipeline.fit_traffic import advantage, count_matching_threshold, measure
+from data_pipeline.fit_traffic import advantage, count_matching_threshold, free_air_time, measure
 
 TRACK = {"t_drseffect": -0.3, "t_gap_overtake_vel": -0.02, "t_gap_overtake": 2.0}
 RACE = {"drs_window": 1.0}
@@ -28,6 +28,14 @@ class TrafficTests(unittest.TestCase):
         adv = pd.Series([1.0, 0.6, 0.4, 0.2, -0.5])
         self.assertAlmostEqual(count_matching_threshold(adv, 2), 0.5)
         self.assertEqual(int((adv >= count_matching_threshold(adv, 2)).sum()), 2)
+
+    def test_quadratic_wear_counts_in_the_free_air_time(self):
+        fit = {"driver_level_s": {"A": 90.0}, "trend_s_per_lap": 0.0,
+               "tyres": {"HARD": {"k0_s": 0.0, "k1_s_per_lap": 0.1, "k2_s_per_lap2": 0.01}}}
+        laps = pd.DataFrame({"Driver": ["A"], "Compound": ["HARD"], "LapNumber": [11], "TyreLife": [11.0]})
+        self.assertAlmostEqual(free_air_time(laps, fit)[0], 90.0 + 0.1 * 10 + 0.01 * 100)
+        del fit["tyres"]["HARD"]["k2_s_per_lap2"]                # linear fits have no such value
+        self.assertAlmostEqual(free_air_time(laps, fit)[0], 91.0)
 
     def test_advantage_adds_drs_only_inside_the_window(self):
         p = pd.DataFrame({"pace_advantage_s": [0.5, 0.5], "gap_start_s": [0.8, 1.2],
