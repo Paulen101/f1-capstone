@@ -1,0 +1,122 @@
+Policy,Track,Races,PosDiff,PosDiff_SE,TimeDiff_s,TimeDiff_s_SE,Runs
+base: v4 + compound head,all,all,0.0,0.0,0.0,0.0,1600
+base: v4 + compound head,all,SC or VSC,0.0,0.0,0.0,0.0,600
+base: v4 + compound head,all,green only,0.0,0.0,0.0,0.0,1000
+base: v4 + compound head,Austin,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Catalunya,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Melbourne,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Monza,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Sakhir,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Singapore,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Spielberg,SC or VSC,0.0,0.0,0.0,0.0,75
+base: v4 + compound head,Suzuka,SC or VSC,0.0,0.0,0.0,0.0,75
+"hindsight, SC laps only",all,all,-0.1461,0.0154,-1.0698,0.2051,1600
+"hindsight, SC laps only",all,SC or VSC,-0.4011,0.04,-3.1092,0.5856,600
+"hindsight, SC laps only",all,green only,0.0,0.0,0.0,0.0,1000
+"hindsight, SC laps only",Austin,SC or VSC,-0.2239,0.0846,-4.3981,2.3942,75
+"hindsight, SC laps only",Catalunya,SC or VSC,-0.3881,0.0974,-2.6181,1.5938,75
+"hindsight, SC laps only",Melbourne,SC or VSC,-0.6418,0.1826,-1.5601,0.5667,75
+"hindsight, SC laps only",Monza,SC or VSC,-0.2239,0.0761,-1.6264,1.3537,75
+"hindsight, SC laps only",Sakhir,SC or VSC,-0.2985,0.0824,-3.677,2.1742,75
+"hindsight, SC laps only",Singapore,SC or VSC,-0.3731,0.106,-2.8389,1.8327,75
+"hindsight, SC laps only",Spielberg,SC or VSC,-0.7313,0.1269,-5.8901,1.6232,75
+"hindsight, SC laps only",Suzuka,SC or VSC,-0.3284,0.1006,-2.2294,0.8602,75
+  ... SC stop before the base stop,all,all,-0.0992,0.0131,-0.4546,0.1214,1600
+  ... SC stop before the base stop,all,SC or VSC,-0.2724,0.0348,-1.3126,0.3474,600
+  ... SC stop before the base stop,all,green only,0.0,0.0,0.0,0.0,1000
+  ... SC stop before the base stop,Austin,SC or VSC,-0.1642,0.0784,-0.4749,0.2604,75
+  ... SC stop before the base stop,Catalunya,SC or VSC,-0.3881,0.0974,-2.5641,1.5946,75
+  ... SC stop before the base stop,Melbourne,SC or VSC,-0.3582,0.1601,-0.0813,0.3732,75
+  ... SC stop before the base stop,Monza,SC or VSC,-0.1194,0.0656,-0.0467,0.1317,75
+  ... SC stop before the base stop,Sakhir,SC or VSC,-0.0448,0.0255,0.0202,0.054,75
+  ... SC stop before the base stop,Singapore,SC or VSC,-0.209,0.069,-1.3355,1.7643,75
+  ... SC stop before the base stop,Spielberg,SC or VSC,-0.5672,0.1207,-3.9772,1.1886,75
+  ... SC stop before the base stop,Suzuka,SC or VSC,-0.3284,0.1006,-2.1441,0.8615,75
+  ... SC stop after the base stop,all,all,-0.0353,0.0069,-0.3244,0.0946,1600
+  ... SC stop after the base stop,all,SC or VSC,-0.097,0.0186,-0.8985,0.2602,600
+  ... SC stop after the base stop,all,green only,0.0,0.0,0.0,0.0,1000
+  ... SC stop after the base stop,Austin,SC or VSC,-0.0149,0.0149,-0.2716,0.1539,75
+  ... SC stop after the base stop,Catalunya,SC or VSC,-0.0299,0.0299,-0.1422,0.1074,75
+  ... SC stop after the base stop,Melbourne,SC or VSC,-0.2836,0.1038,-1.4623,0.3966,75
+  ... SC stop after the base stop,Monza,SC or VSC,-0.1045,0.0432,-1.5189,1.2878,75
+  ... SC stop after the base stop,Sakhir,SC or VSC,-0.0896,0.0411,-0.356,0.1399,75
+  ... SC stop after the base stop,Singapore,SC or VSC,-0.0299,0.0209,-0.5546,0.3428,75
+  ... SC stop after the base stop,Spielberg,SC or VSC,-0.209,0.0722,-2.8629,1.5516,75
+  ... SC stop after the base stop,Suzuka,SC or VSC,-0.0149,0.0149,-0.0872,0.0586,75
+  ... second stop under SC,all,all,-0.0204,0.0057,-0.375,0.1406,1600
+  ... second stop under SC,all,SC or VSC,-0.056,0.0154,-1.031,0.3851,600
+  ... second stop under SC,all,green only,0.0,0.0,0.0,0.0,1000
+  ... second stop under SC,Austin,SC or VSC,-0.0448,0.0332,-3.4395,2.2169,75
+  ... second stop under SC,Catalunya,SC or VSC,0.0,0.0,-0.0009,0.0009,75
+  ... second stop under SC,Melbourne,SC or VSC,0.0,0.0,-0.2705,0.1871,75
+  ... second stop under SC,Monza,SC or VSC,0.0,0.0,0.0,0.0,75
+  ... second stop under SC,Sakhir,SC or VSC,-0.209,0.0753,-3.4757,2.0761,75
+  ... second stop under SC,Singapore,SC or VSC,-0.1642,0.0866,-0.9664,0.4465,75
+  ... second stop under SC,Spielberg,SC or VSC,-0.0299,0.0209,-0.1288,0.0798,75
+  ... second stop under SC,Suzuka,SC or VSC,0.0,0.0,-0.0028,0.0028,75
+"hindsight, any plan",all,all,-1.0707,0.0361,-7.4286,0.3297,1600
+"hindsight, any plan",all,SC or VSC,-1.319,0.0664,-9.4056,0.8092,600
+"hindsight, any plan",all,green only,-0.9284,0.0415,-6.2919,0.2217,1000
+"hindsight, any plan",Austin,SC or VSC,-0.9104,0.1306,-9.122,2.8545,75
+"hindsight, any plan",Catalunya,SC or VSC,-1.1045,0.1806,-9.0782,1.8014,75
+"hindsight, any plan",Melbourne,SC or VSC,-1.4478,0.2243,-5.9278,0.9393,75
+"hindsight, any plan",Monza,SC or VSC,-0.9552,0.1418,-6.9072,2.203,75
+"hindsight, any plan",Sakhir,SC or VSC,-1.3582,0.1373,-13.7303,3.318,75
+"hindsight, any plan",Singapore,SC or VSC,-1.791,0.2276,-12.6809,2.6261,75
+"hindsight, any plan",Spielberg,SC or VSC,-1.6716,0.2372,-9.0266,1.548,75
+"hindsight, any plan",Suzuka,SC or VSC,-1.3134,0.1677,-9.1362,2.1033,75
+"first stop under SC, progress >= 0.2",all,all,0.0,0.0,0.0,0.0,1600
+"first stop under SC, progress >= 0.2",all,SC or VSC,0.0,0.0,0.0,0.0,600
+"first stop under SC, progress >= 0.2",all,green only,0.0,0.0,0.0,0.0,1000
+"first stop under SC, progress >= 0.2",Austin,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Catalunya,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Melbourne,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Monza,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Sakhir,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Singapore,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Spielberg,SC or VSC,0.0,0.0,0.0,0.0,75
+"first stop under SC, progress >= 0.2",Suzuka,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",all,all,0.0,0.0,0.0,0.0,1600
+"second stop under SC, >= 40 laps left",all,SC or VSC,0.0,0.0,0.0,0.0,600
+"second stop under SC, >= 40 laps left",all,green only,0.0,0.0,0.0,0.0,1000
+"second stop under SC, >= 40 laps left",Austin,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Catalunya,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Melbourne,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Monza,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Sakhir,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Singapore,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Spielberg,SC or VSC,0.0,0.0,0.0,0.0,75
+"second stop under SC, >= 40 laps left",Suzuka,SC or VSC,0.0,0.0,0.0,0.0,75
+both,all,all,0.0,0.0,0.0,0.0,1600
+both,all,SC or VSC,0.0,0.0,0.0,0.0,600
+both,all,green only,0.0,0.0,0.0,0.0,1000
+both,Austin,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Catalunya,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Melbourne,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Monza,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Sakhir,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Singapore,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Spielberg,SC or VSC,0.0,0.0,0.0,0.0,75
+both,Suzuka,SC or VSC,0.0,0.0,0.0,0.0,75
+hold for SC up to 1 laps,all,all,0.0727,0.0215,0.2495,0.1211,1600
+hold for SC up to 1 laps,all,SC or VSC,0.0504,0.0374,-0.0307,0.2186,600
+hold for SC up to 1 laps,all,green only,0.0855,0.0262,0.4069,0.1437,1000
+hold for SC up to 1 laps,Austin,SC or VSC,-0.0149,0.1053,0.3566,0.36,75
+hold for SC up to 1 laps,Catalunya,SC or VSC,0.1343,0.1309,0.0012,0.3996,75
+hold for SC up to 1 laps,Melbourne,SC or VSC,0.0149,0.1053,-0.6497,0.3512,75
+hold for SC up to 1 laps,Monza,SC or VSC,0.0299,0.0424,-0.0125,0.2131,75
+hold for SC up to 1 laps,Sakhir,SC or VSC,0.0896,0.0759,0.0103,0.212,75
+hold for SC up to 1 laps,Singapore,SC or VSC,-0.0746,0.1553,-1.2695,0.5392,75
+hold for SC up to 1 laps,Spielberg,SC or VSC,0.1045,0.1128,0.0093,0.2343,75
+hold for SC up to 1 laps,Suzuka,SC or VSC,0.1194,0.081,1.3713,1.5096,75
+SC lowers the bar to 0.50,all,all,0.0319,0.0108,0.416,0.125,1600
+SC lowers the bar to 0.50,all,SC or VSC,0.0877,0.0296,1.1663,0.3483,600
+SC lowers the bar to 0.50,all,green only,0.0,0.0,0.0,0.0,1000
+SC lowers the bar to 0.50,Austin,SC or VSC,0.1194,0.081,1.5649,0.9557,75
+SC lowers the bar to 0.50,Catalunya,SC or VSC,0.0299,0.0299,0.7678,0.5596,75
+SC lowers the bar to 0.50,Melbourne,SC or VSC,-0.0597,0.1292,1.8188,0.8463,75
+SC lowers the bar to 0.50,Monza,SC or VSC,0.1045,0.0527,1.0431,0.4047,75
+SC lowers the bar to 0.50,Sakhir,SC or VSC,0.0,0.0,0.0186,0.0186,75
+SC lowers the bar to 0.50,Singapore,SC or VSC,0.403,0.1312,5.0618,2.0952,75
+SC lowers the bar to 0.50,Spielberg,SC or VSC,-0.0299,0.0704,-1.122,1.1314,75
+SC lowers the bar to 0.50,Suzuka,SC or VSC,0.1343,0.0733,0.4741,0.3329,75

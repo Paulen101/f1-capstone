@@ -1,0 +1,307 @@
+{
+ "Name": "pit_network_v11_pitlossnow_seed0",
+ "Tracks": [
+  "Austin",
+  "Catalunya",
+  "Melbourne",
+  "Monza",
+  "Sakhir",
+  "Singapore",
+  "Spielberg",
+  "Suzuka"
+ ],
+ "DriverRaces": 160,
+ "HeldOutFirstRun": 40,
+ "Settings": {
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Melbourne",
+   "Monza",
+   "Sakhir",
+   "Singapore",
+   "Spielberg",
+   "Suzuka"
+  ],
+  "runs": 50,
+  "start": "integration\\models\\pit_network_v1.npz",
+  "name": "pit_network_v11_pitlossnow_seed0",
+  "compounds": "stored",
+  "iterations": 4,
+  "hidden": [
+   64,
+   64
+  ],
+  "epochs": 40,
+  "patience": 5,
+  "batch": 4096,
+  "lr": 0.001,
+  "seed": 0,
+  "threads": 16,
+  "device": "auto",
+  "tyre_error": "moderate",
+  "rivals": "tum"
+ },
+ "References": [
+  {
+   "Policy": "fixed one-stop, any compound",
+   "MeanStopLap": 28.730625,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.0,
+    "PosDiff_SE": 0.0,
+    "TimeDiff_s": 0.0,
+    "TimeDiff_s_SE": 0.0,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "fixed best plan",
+   "MeanStopLap": 24.055,
+   "TwoStopShare": 0.444375,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.38315217391304346,
+    "PosDiff_SE": 0.030162135620479008,
+    "TimeDiff_s": -3.0039769949676605,
+    "TimeDiff_s_SE": 0.2136059354701401,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1)",
+   "MeanStopLap": 30.04125,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.3070652173913043,
+    "PosDiff_SE": 0.03685551793588586,
+    "TimeDiff_s": 1.8203180133432093,
+    "TimeDiff_s_SE": 0.3096316567758399,
+    "Runs": 1600
+   }
+  },
+  {
+   "Policy": "start (pit_network_v1), choosing compound",
+   "MeanStopLap": 30.04125,
+   "TwoStopShare": 0.0,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.3070652173913043,
+    "PosDiff_SE": 0.03685551793588586,
+    "TimeDiff_s": 1.8203180133432093,
+    "TimeDiff_s_SE": 0.3096316567758399,
+    "Runs": 1600
+   }
+  }
+ ],
+ "Iterations": [
+  {
+   "Policy": "iteration 1",
+   "MeanStopLap": 25.579375,
+   "TwoStopShare": 0.39625,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": 0.14266304347826086,
+    "PosDiff_SE": 0.03503648882206124,
+    "TimeDiff_s": 0.8701835535976482,
+    "TimeDiff_s_SE": 0.27733278510684056,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": 0.14266304347826086,
+    "PosDiff_SE": 0.03503648882206124,
+    "TimeDiff_s": 0.8701835535976482,
+    "TimeDiff_s_SE": 0.27733278510684056,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.5258152173913043,
+    "PosDiff_SE": 0.036056239144499666,
+    "TimeDiff_s": 4.143884758364322,
+    "TimeDiff_s_SE": 0.25922666269328565,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.1644021739130435,
+    "PosDiff_SE": 0.0420033223080494,
+    "TimeDiff_s": -1.1294441087613272,
+    "TimeDiff_s_SE": 0.3353437810290703,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.1644021739130435,
+    "PosDiff_SE": 0.0420033223080494,
+    "TimeDiff_s": -1.1294441087613272,
+    "TimeDiff_s_SE": 0.3353437810290703,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.4164402173913044,
+    "PosDiff_SE": 0.04365055267416501,
+    "TimeDiff_s": 9.951675138999214,
+    "TimeDiff_s_SE": 0.3293674854063242,
+    "Runs": 1600
+   },
+   "Iteration": 1,
+   "TrainRows": 4017940,
+   "Epochs": 13
+  },
+  {
+   "Policy": "iteration 2",
+   "MeanStopLap": 25.26375,
+   "TwoStopShare": 0.323125,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.2235054347826087,
+    "PosDiff_SE": 0.03867911418143456,
+    "TimeDiff_s": -2.29168649045523,
+    "TimeDiff_s_SE": 0.2953603535656864,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.2235054347826087,
+    "PosDiff_SE": 0.03867911418143456,
+    "TimeDiff_s": -2.29168649045523,
+    "TimeDiff_s_SE": 0.2953603535656864,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.15964673913043478,
+    "PosDiff_SE": 0.029586916589097994,
+    "TimeDiff_s": 0.9705681326604082,
+    "TimeDiff_s_SE": 0.24701633221079025,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.5305706521739131,
+    "PosDiff_SE": 0.04317664818290706,
+    "TimeDiff_s": -4.337861963190198,
+    "TimeDiff_s_SE": 0.33610556733656693,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.5305706521739131,
+    "PosDiff_SE": 0.04317664818290706,
+    "TimeDiff_s": -4.337861963190198,
+    "TimeDiff_s_SE": 0.33610556733656693,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.0502717391304348,
+    "PosDiff_SE": 0.03602587572645887,
+    "TimeDiff_s": 6.579333590733586,
+    "TimeDiff_s_SE": 0.28369379888810803,
+    "Runs": 1600
+   },
+   "Iteration": 2,
+   "TrainRows": 4017940,
+   "Epochs": 11
+  },
+  {
+   "Policy": "iteration 3",
+   "MeanStopLap": 24.246875,
+   "TwoStopShare": 0.44125,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.2139945652173913,
+    "PosDiff_SE": 0.040533845796814925,
+    "TimeDiff_s": -1.9605478325859482,
+    "TimeDiff_s_SE": 0.30295629116693285,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.2139945652173913,
+    "PosDiff_SE": 0.040533845796814925,
+    "TimeDiff_s": -1.9605478325859482,
+    "TimeDiff_s_SE": 0.30295629116693285,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.16915760869565216,
+    "PosDiff_SE": 0.02981546322413061,
+    "TimeDiff_s": 1.0895907780979937,
+    "TimeDiff_s_SE": 0.22893893345829014,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.5210597826086957,
+    "PosDiff_SE": 0.04417443021215201,
+    "TimeDiff_s": -3.8625810914680994,
+    "TimeDiff_s_SE": 0.3621957746395354,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.5210597826086957,
+    "PosDiff_SE": 0.04417443021215201,
+    "TimeDiff_s": -3.8625810914680994,
+    "TimeDiff_s_SE": 0.3621957746395354,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.059782608695652,
+    "PosDiff_SE": 0.03730100410751626,
+    "TimeDiff_s": 6.936820849420855,
+    "TimeDiff_s_SE": 0.31363635106968807,
+    "Runs": 1600
+   },
+   "Iteration": 3,
+   "TrainRows": 4017940,
+   "Epochs": 10
+  },
+  {
+   "Policy": "iteration 4",
+   "MeanStopLap": 24.09375,
+   "TwoStopShare": 0.385625,
+   "OtherCompoundShare": 0.0,
+   "Vs fixed one-stop": {
+    "PosDiff": -0.1949728260869565,
+    "PosDiff_SE": 0.03664084422502175,
+    "TimeDiff_s": -1.7006494845360884,
+    "TimeDiff_s_SE": 0.28707482841313087,
+    "Runs": 1600
+   },
+   "Vs fixed one-stop, any compound": {
+    "PosDiff": -0.1949728260869565,
+    "PosDiff_SE": 0.03664084422502175,
+    "TimeDiff_s": -1.7006494845360884,
+    "TimeDiff_s_SE": 0.28707482841313087,
+    "Runs": 1600
+   },
+   "Vs fixed best plan": {
+    "PosDiff": 0.18817934782608695,
+    "PosDiff_SE": 0.02939422848098754,
+    "TimeDiff_s": 1.3938907260963376,
+    "TimeDiff_s_SE": 0.23652167163177246,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1), choosing compound": {
+    "PosDiff": -0.5020380434782609,
+    "PosDiff_SE": 0.040774687402373395,
+    "TimeDiff_s": -3.7904958111195737,
+    "TimeDiff_s_SE": 0.3671950242928779,
+    "Runs": 1600
+   },
+   "Vs start (pit_network_v1)": {
+    "PosDiff": -0.5020380434782609,
+    "PosDiff_SE": 0.040774687402373395,
+    "TimeDiff_s": -3.7904958111195737,
+    "TimeDiff_s_SE": 0.3671950242928779,
+    "Runs": 1600
+   },
+   "Vs hindsight": {
+    "PosDiff": 1.078804347826087,
+    "PosDiff_SE": 0.03609361857110787,
+    "TimeDiff_s": 7.040851909586909,
+    "TimeDiff_s_SE": 0.31999633541487404,
+    "Runs": 1600
+   },
+   "Iteration": 4,
+   "TrainRows": 4017940,
+   "Epochs": 10
+  }
+ ],
+ "Best": 2,
+ "Seconds": 223
+}

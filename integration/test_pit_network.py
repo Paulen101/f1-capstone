@@ -10,8 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-from integration.pit_network import (FEATURES, FixedHead, NetworkVSE, PitNetwork, best_choice, degradation,
-                                     feature_vector, pit_now, tyre_features)
+from integration.pit_network import (FEATURES, EnsembleNetwork, FixedHead, NetworkVSE, PitNetwork, best_choice,
+                                     degradation, feature_vector, load_model, neutral_pit_savings, pit_now, save_ensemble,
+                                     tyre_features)
 
 ROOT = Path(__file__).resolve().parents[1]
 QUAD = {"tire_deg_model": "quad", "A3": {"k_0": 0.0, "k_1_quad": 0.02, "k_2_quad": 0.001},
@@ -85,6 +86,21 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual((v["GapBehind_s"], v["NoCarBehind"]), (30.0, 0.0))
         self.assertEqual((v["RelSoft"], v["RelHard"], v["FlagVSC"], v["FlagSC"]), (1.0, 0.0, 1.0, 0.0))
         self.assertEqual((v["CloseAheadPrevLap"], v["PursuerPittedPrevLap"]), (0.0, 1.0))
+        self.assertEqual(v["PitLossNow_s"], 20.0)          # no SC/VSC saving given: the green pit loss
+
+    def test_pit_loss_now_follows_the_flag(self):
+        track = {"t_pitdrive_inlap": 3.0, "t_pitdrive_outlap": 17.0, "t_pitdrive_inlap_sc": 1.0,
+                 "t_pitdrive_outlap_sc": 9.0, "t_pitdrive_inlap_fcy": 2.0, "t_pitdrive_outlap_fcy": 12.0}
+        savings = neutral_pit_savings(track)
+        self.assertEqual(savings, {"PitSaveSC_s": 10.0, "PitSaveVSC_s": 6.0})
+        base = {"RaceProgress": 0.5, "LapsRemaining": 30, "TyreAge": 30, "TyreAgeProgress": 0.5, "RelCompound": 1,
+                "Position": 5, "GapAhead_s": 1.0, "GapBehind_s": 2.0, "CloseAheadPrevLap": False,
+                "PursuerPittedPrevLap": False, "LocationCat": 2, "PitLoss_s": 22.0, "TyreDelta_s": 1.0,
+                "WearRate_s": 0.1, "StopWearRate_s": 0.05, "StayCost_s": 40.0, **savings}
+        for flag, expected in (("G", 22.0), ("SC", 12.0), ("VSC", 16.0)):
+            v = dict(zip(FEATURES, feature_vector({**base, "FlagState": flag})))
+            self.assertEqual(v["PitLossNow_s"], expected)
+            self.assertEqual(v["PitLoss_s"], 22.0)
 
     def test_decision_rule(self):
         self.assertTrue(pit_now(-0.5, 10.0))       # gains places: pit even if slower
@@ -104,6 +120,23 @@ class FeatureTests(unittest.TestCase):
             expected = (np.maximum(((x - mean) / std) @ w0.T + b0, 0) @ w1.T + b1) * [1.0, 10.0]
             np.testing.assert_allclose(PitNetwork(path).predict(x), expected)
 
+    def test_ensemble_averages_members(self):
+        rng = np.random.default_rng(1)
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for i in range(2):
+                paths.append(Path(folder) / ("m%d.npz" % i))
+                np.savez(paths[-1], features=np.array(FEATURES), x_mean=rng.normal(size=len(FEATURES)),
+                         x_std=np.abs(rng.normal(size=len(FEATURES))) + 0.5, y_scale=np.array([1.0, 10.0]),
+                         n_layers=np.array(2), w0=rng.normal(size=(4, len(FEATURES))), b0=rng.normal(size=4),
+                         w1=rng.normal(size=(2, 4)), b1=rng.normal(size=2))
+            save_ensemble(paths, Path(folder) / "ens.npz")
+            x = rng.normal(size=(3, len(FEATURES)))
+            ensemble = load_model(Path(folder) / "ens.npz")
+            self.assertIsInstance(ensemble, EnsembleNetwork)
+            np.testing.assert_allclose(ensemble.predict(x), (PitNetwork(paths[0]).predict(x)
+                                                             + PitNetwork(paths[1]).predict(x)) / 2)
+
 
 class SimulatorTests(unittest.TestCase):
     """One Monte Carlo Spielberg race with the adapter installed for VER."""
@@ -119,12 +152,12 @@ class SimulatorTests(unittest.TestCase):
         cls.tot = cls.pars["race_pars"]["tot_no_laps"]
 
     def race(self, network, seed=3, compound_choice=None, second_compound=None, other_compounds=None, head=None,
-             limits=None):
+             limits=None, driver="VER"):
         from racesim.src.race import Race
         random.seed(seed)
         np.random.seed(seed)
         race = Race(**self.pars, vse_paths=self.paths, use_prob_infl=True, create_rand_events=True)
-        race.vse = NetworkVSE(race.vse, race, "VER", network, None if compound_choice else "A3",
+        race.vse = NetworkVSE(race.vse, race, driver, network, None if compound_choice else "A3",
                               self.pars["vse_pars"]["location_cat"], 20.0, compound_choice=compound_choice,
                               second_compound=second_compound, other_compounds=other_compounds,
                               compound_head=head, limits=limits)
@@ -151,6 +184,25 @@ class SimulatorTests(unittest.TestCase):
         live = network.inputs
         self.assertEqual(len(live), self.tot - 1 - 2)      # laps 2 .. tot-2 asked; tot-1 is the forced stop
         for lap, x in zip(range(2, self.tot - 1), live):
+            recorded = feature_vector(vse.situation(lap))
+            for name, a, b in zip(FEATURES, x, recorded):
+                self.assertTrue(math.isclose(a, b, abs_tol=1e-9), "lap %d %s: live %s, after %s" % (lap, name, a, b))
+
+    def test_live_flag_under_safety_car_equals_the_recorded_one(self):
+        """Seed 5 has an SC on laps 45-51. The race writes flagstates[lap] after the decisions of that lap, so the
+        live flag must come from the FCY phase; for a front-runner (VER) the driver's own phase, which the adapter
+        uses, then equals the recorded (leader's) flag, SC laps included. (For lapped cars the two can differ by a
+        lap; the adapter keeps the driver's own phase because the pit loss follows it.)"""
+        for driver in ("VER",):
+            with self.subTest(driver=driver):
+                self.check_live_flag(driver)
+
+    def check_live_flag(self, driver):
+        network = StubNetwork(self.tot, pit_from=10 ** 6)
+        race, vse = self.race(network, seed=5, driver=driver)
+        neutral = [lap for lap in range(2, self.tot - 1) if race.flagstates[lap] in ("SC", "VSC")]
+        self.assertTrue(neutral)
+        for lap, x in zip(range(2, self.tot - 1), network.inputs):
             recorded = feature_vector(vse.situation(lap))
             for name, a, b in zip(FEATURES, x, recorded):
                 self.assertTrue(math.isclose(a, b, abs_tol=1e-9), "lap %d %s: live %s, after %s" % (lap, name, a, b))

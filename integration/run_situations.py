@@ -42,7 +42,7 @@ def main():
     parser.add_argument("--tracks", nargs="+", default=["Spielberg", "Monza", "Singapore", "Austin"])
     parser.add_argument("--drivers", nargs="+", help="default: every driver of the race")
     parser.add_argument("--runs", type=int, default=200)
-    parser.add_argument("--jobs", type=int, default=28)
+    parser.add_argument("--jobs", type=int, default=0, help="worker processes; 0 = as many as fit in free memory (integration/workers.py)")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for track in args.tracks:

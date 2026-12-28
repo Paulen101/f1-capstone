@@ -31,10 +31,15 @@ from data_pipeline.train_pit_network import TIME_CLIP_S, add_tyre_features, save
 from data_pipeline.train_stopping_network import decisions  # noqa: E402
 from data_pipeline.two_stop_labels import (G1, best_plan, choose_compound, compare, load_folders,  # noqa: E402
                                            outcomes, targets)
-from integration.pit_network import FEATURES, POSITION_TIE, PitNetwork, feature_vector  # noqa: E402
+from integration.pit_network import (FEATURES, POSITION_TIE, PitNetwork, feature_vector,  # noqa: E402
+                                     neutral_pit_savings)
+from integration.write_fitted_pars import parse_pars  # noqa: E402
 
 TWO_STOP = ROOT / "integration/output/two_stop"
 COMPOUND_RUNS = ROOT / "integration/output/compound_runs"
+# runs with every other driver on their real strategy, or reacting through TUM's VSE (--rivals tum of the generators)
+RUN_DIRS = {"real": (TWO_STOP, COMPOUND_RUNS),
+            "tum": (ROOT / "integration/output/two_stop_rivals_tum", ROOT / "integration/output/compound_runs_rivals_tum")}
 
 
 def first_stint_decisions(network, x1, t1, stored_only=False) -> np.ndarray:
@@ -52,6 +57,11 @@ def features(table: pd.DataFrame, tyre_error: str = None) -> np.ndarray:
     x = np.zeros((len(table), len(FEATURES)))
     has = table.HasSituation.to_numpy()
     situated = add_tyre_features(table[has].reset_index(), tyre_error)
+    savings = {race: neutral_pit_savings(parse_pars((ROOT / "integration/parameters" / race).read_bytes()
+                                                    .decode("utf-8"))["track_pars"])
+               for race in situated.Race.unique()}
+    situated = situated.merge(pd.DataFrame.from_dict(savings, orient="index").rename_axis("Race").reset_index(),
+                              on="Race", how="left", validate="many_to_one")
     x[situated["index"].to_numpy()] = np.array([feature_vector(r) for r in situated.to_dict("records")])
     return x
 
@@ -96,15 +106,22 @@ def main():
     parser.add_argument("--tyre-error", choices=["exact", "moderate", "large"], default="exact",
                         help="train and replay with tyre inputs from a wrong tyre model, drawn per run "
                              "(integration/tyre_uncertainty.py); outcomes stay those of the true model")
+    parser.add_argument("--rivals", choices=sorted(RUN_DIRS), default="real",
+                        help="train on the runs with real-strategy rivals or with rivals reacting through TUM's VSE")
+    parser.add_argument("--sc-weight", type=int, default=1,
+                        help="repeat every training row under SC/VSC this many times, so the rare neutralised laps "
+                             "count more in the loss (validation rows are not repeated)")
     args = parser.parse_args()
 
     started = time.perf_counter()
-    folders = sorted(p for track in args.tracks for p in TWO_STOP.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
+    two_stop, compound_runs = RUN_DIRS[args.rivals]
+    folders = sorted(p for track in args.tracks for p in two_stop.glob("%s_2019_fitted_*_mc%d" % (track, args.runs))
                      if (p / "manifest.json").is_file())
     tracks = sorted({p.name.split("_")[0] for p in folders})
-    t1, t2 = load_folders(folders, COMPOUND_RUNS if args.compounds == "all" else None)
+    t1, t2 = load_folders(folders, compound_runs if args.compounds == "all" else None)
     x1, x2 = features(t1, args.tyre_error), features(t2, args.tyre_error)
     has2 = t2.HasSituation.to_numpy()
+    neutral1, neutral2 = (t1.FlagState.isin(["SC", "VSC"]).to_numpy(), t2.FlagState.isin(["SC", "VSC"]).to_numpy())
     first_val = int(args.runs * 0.8)
     val1, val2 = (t1.Run >= first_val).to_numpy(), (t2.Run >= first_val).to_numpy()
     print("%s: %d driver-races; %d first-stint rows (%d onto other compounds) and %d second-stint rows (%.0f s)"
@@ -145,14 +162,18 @@ def main():
         y[:, 1] = np.clip(y[:, 1], -TIME_CLIP_S, TIME_CLIP_S)
         val = np.concatenate([val1[use1], val2[use2]])
         keep = ~np.isnan(y).all(1)
-        model, mean, std, history = train(x[keep & ~val], y[keep & ~val], x[keep & val], y[keep & val], args)
+        neutral = np.concatenate([neutral1[use1], neutral2[use2]])
+        repeats = np.where(keep & ~val, np.where(neutral, args.sc_weight, 1), 0)
+        rows = np.repeat(np.arange(len(x)), repeats)
+        model, mean, std, history = train(x[rows], y[rows], x[keep & val], y[keep & val], args)
         path = ROOT / "integration/models" / ("%s_iter%d.npz" % (args.name, iteration))
         save(model, mean, std, path)
         network = PitNetwork(path)
         pit1, pit2 = first_stint_decisions(network, x1, t1), decisions(network, x2, has2)
         outcome = held_out(outcomes(t1, t2, pit1, pit2))
         entry = summary("iteration %d" % iteration, outcome, refs)
-        entry.update({"Iteration": iteration, "TrainRows": int((keep & ~val).sum()), "Epochs": len(history)})
+        entry.update({"Iteration": iteration, "TrainRows": int((keep & ~val).sum()), "Epochs": len(history),
+                      "NeutralTrainRows": int((keep & ~val & neutral).sum())})
         report["Iterations"].append(entry)
         print("iteration %d: - fixed one-stop %+.3f, - fixed best plan %+.3f, - start %+.3f places; "
               "two-stop %.2f, other compound %.2f"

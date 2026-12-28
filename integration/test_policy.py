@@ -50,6 +50,16 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(adapter.decide_pitstop(cur_lap=31, **state), [None, None])
         self.assertEqual(adapter.decisions[0]["Lap"], 25)
 
+    def test_reacting_rivals_allowed_but_not_for_the_adapted_driver(self):
+        reacting = BackgroundVSE()
+        reacting.vse_pars = {"vse_type": {"VER": "realstrategy", "HAM": "supervised"}}
+        FixedLapVSE(reacting, "VER", FixedLapPolicy(25, "A3"))          # HAM reacts through TUM's VSE
+        with self.assertRaises(ValueError):
+            FixedLapVSE(reacting, "HAM", FixedLapPolicy(25, "A3"))      # the adapted driver must not
+        reacting.vse_pars = {"vse_type": {"VER": "realstrategy", "HAM": "basestrategy"}}
+        with self.assertRaises(ValueError):
+            FixedLapVSE(reacting, "VER", FixedLapPolicy(25, "A3"))
+
     def test_compound_must_be_available(self):
         with self.assertRaises(ValueError):
             FixedLapVSE(BackgroundVSE(), "VER", FixedLapPolicy(25, "A1"))

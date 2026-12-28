@@ -8,8 +8,8 @@ Each source is FOLDER:POLICY, FOLDER relative to integration/output/evaluation/.
 (label, tyre error) pair: the mean finishing-position difference to the base (TUM's VSE) with its standard error, the
 race-time difference, the split into green and SC/VSC races, the difference to the real strategies, the share of
 two-stop races and the position difference per track. --diff A-B adds rows for label A minus label B, paired by
-track, driver, run and tyre error. Negative is better for the first policy. Uses the pairing of
-summarise_evaluation.py.
+track, driver, run and tyre error. Negative is better for the first policy. --tracks keeps only those tracks in
+every source (for a policy raced on fewer tracks). Uses the pairing of summarise_evaluation.py.
 """
 import argparse
 from pathlib import Path
@@ -21,12 +21,12 @@ EVALUATION = ROOT / "integration/output/evaluation"
 from summarise_evaluation import describe, paired  # noqa: E402  (same folder)
 
 
-def load(sources, label):
+def load(sources, label, tracks=None):
     parts = []
     for source in sources:
         folder, policy = source.rsplit(":", 1)
         runs = pd.read_csv(EVALUATION / folder / "runs.csv")
-        runs = runs[runs.Policy == policy].copy()
+        runs = runs[(runs.Policy == policy) & (runs.Track.isin(tracks) if tracks else True)].copy()
         if runs.empty:
             raise SystemExit("no rows for policy %s in %s" % (policy, folder))
         runs["Policy"] = label
@@ -64,16 +64,17 @@ def main():
     parser.add_argument("--real", nargs="+", required=True, help="the real strategies, FOLDER:POLICY")
     parser.add_argument("--policy", nargs="+", required=True, action="append",
                         help="LABEL=FOLDER:POLICY [FOLDER:POLICY ...]; repeat the flag for more labels")
+    parser.add_argument("--tracks", nargs="+", help="keep only these tracks (default: every track in the sources)")
     parser.add_argument("--diff", nargs="*", default=[], help="LABEL_A-LABEL_B")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
 
-    base, real = load(args.base, "tum"), load(args.real, "real")
+    base, real = load(args.base, "tum", args.tracks), load(args.real, "real", args.tracks)
     tracks = sorted(set(base.Track))
     policies = {}
     for spec in args.policy:
         label, first = spec[0].split("=", 1)
-        policies[label] = load([first] + spec[1:], label)
+        policies[label] = load([first] + spec[1:], label, args.tracks)
 
     rows = []
     for label, runs in policies.items():
